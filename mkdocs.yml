@@ -400,6 +400,8 @@ nav:
           - Juicer: lifesciences/tutorials/juicer.md
         - Workflows:
           - nf-core on Open OnDemand: lifesciences/tutorials/nfcore-ondemand.md
+        - R and Bioconductor:
+          - R, RStudio and r-bioconductor: lifesciences/tutorials/r-bioconductor.md
     - Agentic AI:
       - agentic-ai/index.md
       - Acceptable Use & Etiquette: agentic-ai/acceptable_use.md

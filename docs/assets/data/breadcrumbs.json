@@ -1376,6 +1376,11 @@
     "Life Sciences",
     "nf-core on Open OnDemand"
   ],
+  "/lifesciences/tutorials/r-bioconductor/": [
+    "Home",
+    "Life Sciences",
+    "R, RStudio and r-bioconductor"
+  ],
   "/agentic-ai/": [
     "Home",
     "Agentic AI"
