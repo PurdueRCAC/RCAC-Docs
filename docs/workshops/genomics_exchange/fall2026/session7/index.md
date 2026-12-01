@@ -15,7 +15,7 @@ tags:
     - **Instructor:** Arun Seetharam
     - **Register:** [Register for Session 7 on Microsoft Teams](https://events.teams.microsoft.com/event/0197aa23-7795-4b2e-aff0-e7acf7669921@4130bd39-7c53-419c-b1e5-8758d6d63f21). The Teams join link is sent to registrants.
     - **Recording:** TBD
-    - **Materials:** TBD
+    - **Materials:** [Tutorial: R, RStudio and r-bioconductor on RCAC clusters](../../../../lifesciences/tutorials/r-bioconductor.md)
 
 <!-- TODO(arun): session description -->
 
