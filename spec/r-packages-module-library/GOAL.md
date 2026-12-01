@@ -77,13 +77,10 @@ and anchors to both pages keep working.
 - **R10** — The page SHALL link to the Session 7 tutorial
   (`../tutorials/r-bioconductor.md`) and SHALL tell readers to install packages themselves first
   and email rcac-help@purdue.edu only if a build fails.
-- **R11** — The page's handling of the `r-scrnaseq` module SHALL follow the cluster check:
-  WHERE `r-scrnaseq` exists on Negishi and Gautschi, the page SHALL keep a one-line mention of it;
-  IF it is gone, THEN the page SHALL drop the mention AND
-  `docs/workshops/hands_on_workshops/single-cell-rnaseq/index.md` line 45 SHALL no longer say the
-  page "includes the `r-scrnaseq` module".
-  [NEEDS CLARIFICATION: result of `module spider r-scrnaseq` on Negishi and Gautschi — EXISTS or GONE.
-  The approval message carried the placeholder `<EXISTS on Negishi and Gautschi, or GONE>`.]
+- **R11** — Because `r-scrnaseq` exists on Negishi and Gautschi, the page SHALL keep a one-line
+  mention of the `r-scrnaseq` module, so that
+  `docs/workshops/hands_on_workshops/single-cell-rnaseq/index.md` line 45 ("includes the
+  `r-scrnaseq` module") stays true without editing that page.
 
 **Build**
 
@@ -113,8 +110,9 @@ and anchors to both pages keep working.
 - **Q:** Extra verification? — **A:** Check the built HTML of the snippet inside the numbered list
   on `r-packages.md`; diff the built HTML of tutorial section 3 before and after; strict build at
   0 warnings and 0 errors (resolved 2026-12-01).
-- **Q:** Does `r-scrnaseq` still exist on Negishi and Gautschi? — **A:**
-  [NEEDS CLARIFICATION: cluster check result not yet supplied; blocks R11 and `/docs-plan`.]
+- **Q:** Does `r-scrnaseq` still exist on Negishi and Gautschi? — **A:** Yes, it exists on both
+  (cluster check reported by the human, resolved 2026-12-01). Keep a one-line mention; the
+  single-cell workshop page is not edited. R11 re-confirmed.
 
 ## Related materials
 
