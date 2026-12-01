@@ -55,8 +55,8 @@ phases:
     R packages$'' docs/lifesciences/guides/r-packages.md && git diff --quiet main
     -- mkdocs.yml docs/assets/data/breadcrumbs.json docs/workshops/hands_on_workshops/single-cell-rnaseq/index.md'
 review:
-  last_reviewed_commit: ''
-  verdict: none
+  last_reviewed_commit: 6a86194dee3535f8526a0e35c3228b1afad105be
+  verdict: approved
   blocked_reason: ''
 ---
 # TECH.md — Bring "Installing R packages" in line with the r-bioconductor 3.23-r-4.6.1 module
