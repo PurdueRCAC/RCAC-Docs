@@ -85,6 +85,13 @@ No CONFIRMED findings.
 - Three PLAUSIBLE HPC-accuracy items remain on a commonly used page → human triage recommended before
   any publish (merges to `main` auto-deploy within ~5 minutes).
 
+## Human triage (2026-12-01)
+
+- **`r-scrnaseq` cluster scope** — available on Negishi, Gautschi and Scholar; not on Gilbreth.
+  Left as is: Gilbreth is generally not used for this work. No change.
+- **DESeq2 example** — kept as is (R6 example). No change.
+- **Intro cluster scope (Anvil)** — not yet triaged.
+
 ## Optional completeness sub-pass (separate reviewer; may see TECH.md)
 
 - Not run.
