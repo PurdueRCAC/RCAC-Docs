@@ -1,38 +1,64 @@
 ---
 slug: r-packages-module-library
-title: "Bring Installing R packages in line with the r-bioconductor 3.23-r-4.6.1 module"
+title: Bring Installing R packages in line with the r-bioconductor 3.23-r-4.6.1 module
 kind: fix
 appetite: small
 status: in_progress
 branch: fix/r-packages-module-library
 base: main
-current_phase: P1
-last_updated: "2026-12-01"
+current_phase: P2
+last_updated: '2026-12-01'
 phases:
-  - id: P1
-    name: "Extract the library-locations snippet and include it in tutorial section 3"
-    status: pending
-    satisfies: [R1, R2, R12]
-    depends_on: []
-    parallel: false
-    hammerable: false
-    hill: uphill
-    verify: ".venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py && test -f docs/snippets/r-library-locations.md && ! grep -q '](' docs/snippets/r-library-locations.md && grep -q 'docs/snippets/r-library-locations.md' docs/lifesciences/tutorials/r-bioconductor.md && .venv/bin/python -I spec/r-packages-module-library/research/check_html.py s3"
-  - id: P2
-    name: "Rewrite r-packages.md around the module and include the snippet in its numbered list"
-    status: pending
-    satisfies: [R3, R4, R5, R6, R7, R8, R9, R10, R11, R12]
-    depends_on: [P1]
-    parallel: false
-    hammerable: false
-    hill: uphill
-    verify: ".venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py && .venv/bin/python -I spec/r-packages-module-library/research/check_html.py list && .venv/bin/python -I spec/r-packages-module-library/research/check_html.py s3 && ! grep -Eq ', lib=|R_LIBS_USER=|local/r_packages|ml purge|usethis|4[.]4[.]1' docs/lifesciences/guides/r-packages.md && grep -q 'module --force purge' docs/lifesciences/guides/r-packages.md && grep -q 'r-bioconductor/3.23-r-4.6.1' docs/lifesciences/guides/r-packages.md && grep -q 'r-scrnaseq' docs/lifesciences/guides/r-packages.md && grep -q '^## Using RStudio$' docs/lifesciences/guides/r-packages.md && grep -q '^title: Installing R packages$' docs/lifesciences/guides/r-packages.md && git diff --quiet main -- mkdocs.yml docs/assets/data/breadcrumbs.json docs/workshops/hands_on_workshops/single-cell-rnaseq/index.md"
+- id: P1
+  name: Extract the library-locations snippet and include it in tutorial section 3
+  status: done
+  satisfies:
+  - R1
+  - R2
+  - R12
+  depends_on: []
+  parallel: false
+  hammerable: false
+  hill: downhill
+  verify: .venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py
+    && test -f docs/snippets/r-library-locations.md && ! grep -q '](' docs/snippets/r-library-locations.md
+    && grep -q 'docs/snippets/r-library-locations.md' docs/lifesciences/tutorials/r-bioconductor.md
+    && .venv/bin/python -I spec/r-packages-module-library/research/check_html.py s3
+- id: P2
+  name: Rewrite r-packages.md around the module and include the snippet in its numbered
+    list
+  status: pending
+  satisfies:
+  - R3
+  - R4
+  - R5
+  - R6
+  - R7
+  - R8
+  - R9
+  - R10
+  - R11
+  - R12
+  depends_on:
+  - P1
+  parallel: false
+  hammerable: false
+  hill: uphill
+  verify: '.venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py
+    && .venv/bin/python -I spec/r-packages-module-library/research/check_html.py list
+    && .venv/bin/python -I spec/r-packages-module-library/research/check_html.py s3
+    && ! grep -Eq '', lib=|R_LIBS_USER=|local/r_packages|ml purge|usethis|4[.]4[.]1''
+    docs/lifesciences/guides/r-packages.md && grep -q ''module --force purge'' docs/lifesciences/guides/r-packages.md
+    && grep -q ''r-bioconductor/3.23-r-4.6.1'' docs/lifesciences/guides/r-packages.md
+    && grep -q ''r-scrnaseq'' docs/lifesciences/guides/r-packages.md && grep -q ''^##
+    Using RStudio$'' docs/lifesciences/guides/r-packages.md && grep -q ''^title: Installing
+    R packages$'' docs/lifesciences/guides/r-packages.md && git diff --quiet main
+    -- mkdocs.yml docs/assets/data/breadcrumbs.json docs/workshops/hands_on_workshops/single-cell-rnaseq/index.md'
 review:
-  last_reviewed_commit: ""
+  last_reviewed_commit: ''
   verdict: none
-  blocked_reason: ""
+  blocked_reason: ''
 ---
-
 # TECH.md — Bring "Installing R packages" in line with the r-bioconductor 3.23-r-4.6.1 module
 
 The **context engine and finite-state machine** for authoring this job. The YAML frontmatter
@@ -74,15 +100,15 @@ makes one atomic content+state commit. Run from the repo root.
 **Goal:** the library-locations block lives in one snippet, the tutorial includes it, and tutorial
 §3 renders byte-identically to before.
 
-- [ ] Create `docs/snippets/r-library-locations.md` with the tutorial's current lines 94–111
+- [x] Create `docs/snippets/r-library-locations.md` with the tutorial's current lines 94–111
       moved verbatim: the `text` `.libPaths()` block, the 4-row table, "R searches these in order
       and uses the first copy of a package it finds.", "Two things to keep in mind:", and the two
       bullets. No links, no front-matter, no section markers.
-- [ ] In `docs/lifesciences/tutorials/r-bioconductor.md` §3, replace those lines with
+- [x] In `docs/lifesciences/tutorials/r-bioconductor.md` §3, replace those lines with
       `--8<-- "docs/snippets/r-library-locations.md"` at column 0, keeping
       `## 3. Where your packages live`, the intro sentence, and one blank line on each side of the
       include. Change nothing else in the tutorial.
-- [ ] Build and run `check_html.py s3`; if it fails, fix blank lines/trailing newlines in the
+- [x] Build and run `check_html.py s3`; if it fails, fix blank lines/trailing newlines in the
       snippet or tutorial (never the baseline).
 - **Verify:** see `verify:` in the frontmatter (strict gate, snippet exists and has no links,
   tutorial references it, `check_html.py s3`).
