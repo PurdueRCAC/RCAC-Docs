@@ -90,7 +90,7 @@ No CONFIRMED findings.
 - **`r-scrnaseq` cluster scope** — available on Negishi, Gautschi and Scholar; not on Gilbreth.
   Left as is: Gilbreth is generally not used for this work. No change.
 - **DESeq2 example** — kept as is (R6 example). No change.
-- **Intro cluster scope (Anvil)** — not yet triaged.
+- **Intro cluster scope (Anvil)** — Anvil is out of scope for this page and the tutorial. Left as is. No change.
 
 ## Optional completeness sub-pass (separate reviewer; may see TECH.md)
 
