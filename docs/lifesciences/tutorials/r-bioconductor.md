@@ -216,15 +216,15 @@ For anything longer than a quick test, run your R script as a batch job instead 
 
 ### A single job
 
-First, make a working folder in scratch, copy your R script into it, and change to it:
+First, make a working folder in scratch, copy your R script and its input file into it, and change to it:
 
 ```bash
 mkdir -p "$RCAC_SCRATCH/r-analysis"
-cp analysis.R "$RCAC_SCRATCH/r-analysis/"
+cp analysis.R sample1.txt "$RCAC_SCRATCH/r-analysis/"
 cd "$RCAC_SCRATCH/r-analysis"
 ```
 
-Save this job script in that folder as `r-analysis.sh`, replacing `analysis.R` with your own script:
+Save this job script in that folder as `r-analysis.sh`, replacing `analysis.R` and `sample1.txt` with your own script and input file:
 
 ```bash
 #!/bin/bash
@@ -242,7 +242,7 @@ module load biocontainers
 module load r-bioconductor/3.23-r-4.6.1
 
 cd "$RCAC_SCRATCH/r-analysis"
-Rscript analysis.R
+Rscript analysis.R sample1.txt
 ```
 
 Match `--cpus-per-task` to the number of cores your script uses.
