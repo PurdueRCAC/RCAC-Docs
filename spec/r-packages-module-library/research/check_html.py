@@ -52,7 +52,10 @@ def numbered_list():
     if len(ols) != 1:
         fail(f"expected one numbered list before 'Using RStudio', found {len(ols)}")
     ol = ols[0]
-    if ol.count("<table>") != 1 or ol.count("<tr>") != 5:
+    # Code blocks render as <table class="highlighttable"> (linenums: true), so count only
+    # the rows of the plain data table.
+    tables = re.findall(r"<table>(.*?)</table>", ol, re.S)
+    if len(tables) != 1 or tables[0].count("<tr>") != 5:
         fail("library table (header + 4 rows) not rendered inside the numbered list")
     if "rcac-noble/3.23-4.6&quot;" not in ol or "<pre>" not in ol:
         fail(".libPaths() code block not rendered inside the numbered list")

@@ -3,10 +3,10 @@ slug: r-packages-module-library
 title: Bring Installing R packages in line with the r-bioconductor 3.23-r-4.6.1 module
 kind: fix
 appetite: small
-status: in_progress
+status: in_review
 branch: fix/r-packages-module-library
 base: main
-current_phase: P2
+current_phase: done
 last_updated: '2026-12-01'
 phases:
 - id: P1
@@ -27,7 +27,7 @@ phases:
 - id: P2
   name: Rewrite r-packages.md around the module and include the snippet in its numbered
     list
-  status: pending
+  status: done
   satisfies:
   - R3
   - R4
@@ -43,7 +43,7 @@ phases:
   - P1
   parallel: false
   hammerable: false
-  hill: uphill
+  hill: downhill
   verify: '.venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py
     && .venv/bin/python -I spec/r-packages-module-library/research/check_html.py list
     && .venv/bin/python -I spec/r-packages-module-library/research/check_html.py s3
@@ -119,18 +119,18 @@ makes one atomic content+state commit. Run from the repo root.
 **Goal:** `r-packages.md` teaches the `r-bioconductor/3.23-r-4.6.1` workflow, shares the snippet,
 and keeps its URL, title, nav label and `## Using RStudio` heading.
 
-- [ ] Keep the front-matter exactly as is. Replace the body per PLAN §2: intro paragraph with the
+- [x] Keep the front-matter exactly as is. Replace the body per PLAN §2: intro paragraph with the
       tutorial link; a four-item numbered list (load the module + `r-scrnaseq` line; see where your
       packages go + the include **indented four spaces**; install packages without `lib=` + the
       `.Renviron` note copied verbatim from tutorial §5; test the installation).
-- [ ] Replace the `## Using RStudio` body (heading unchanged): RStudio (bioconductor),
+- [x] Replace the `## Using RStudio` body (heading unchanged): RStudio (bioconductor),
       `R 4.6.1 / Bioconductor 3.23 (recommended)`, Negishi/Gautschi/Scholar, no setup, `.libPaths()`
       check, Gilbreth note, link to `../tutorials/r-bioconductor.md#4-rstudio-in-your-browser-open-ondemand`.
-- [ ] Keep `[Back to Life Sciences](../index.md){ .md-button }`.
-- [ ] Cross-check every command, path, module and app name against tutorial §2–§5 and FAQs 6–7
+- [x] Keep `[Back to Life Sciences](../index.md){ .md-button }`.
+- [x] Cross-check every command, path, module and app name against tutorial §2–§5 and FAQs 6–7
       (HPC accuracy, `hammerable: false`). Claim nothing about `r-scrnaseq` beyond its existence
       and `module spider r-scrnaseq`.
-- [ ] `.venv/bin/mkdocs serve` and eyeball both pages: list numbering 1–4, table and code block
+- [x] `.venv/bin/mkdocs serve` and eyeball both pages: list numbering 1–4, table and code block
       inside item 2, admonition inside item 3, tutorial §3 unchanged.
 - **Verify:** see `verify:` in the frontmatter (strict gate, `check_html.py list` and `s3`, removed-
   content guard, required strings, `mkdocs.yml`/breadcrumbs/single-cell page equal to `main`).
