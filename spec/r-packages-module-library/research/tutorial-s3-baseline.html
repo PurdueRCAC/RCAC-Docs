@@ -1,0 +1,48 @@
+<h2 id="3-where-your-packages-live">3. Where your packages live<a class="headerlink" href="#3-where-your-packages-live" title="Permanent link">&para;</a></h2>
+<p>R looks for packages in several libraries. Run <code>.libPaths()</code> in R, or <code>Rscript -e '.libPaths()'</code> at the prompt, to see them:</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a>[1] &quot;/home/&lt;username&gt;/R/rcac-noble/3.23-4.6&quot; &quot;/opt/R/host-site-library&quot;
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a>[3] &quot;/usr/local/lib/R/site-library&quot;            &quot;/usr/local/lib/R/library&quot;
+</span></code></pre></div></td></tr></table></div>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Location (<code>.libPaths()</code>)</th>
+<th>What it holds</th>
+<th>Can you install here?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>~/R/rcac-noble/3.23-4.6</code></td>
+<td>Your personal library for R 4.6.1</td>
+<td>Yes, this is the default</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>/opt/R/host-site-library</code></td>
+<td>RCAC extras library, maintained by RCAC staff</td>
+<td>No</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>/usr/local/lib/R/site-library</code></td>
+<td>Packages built into the image (about 400)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>/usr/local/lib/R/library</code></td>
+<td>Base R</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>R searches these in order and uses the first copy of a package it finds.</p>
+<p>Two things to keep in mind:</p>
+<ul>
+<li><strong>Your personal library is per cluster.</strong> The path <code>~/R/rcac-noble/3.23-4.6</code> is the same on every cluster, but each cluster has its own home directory. A package you install on Gautschi is not visible on Negishi; install it on each cluster you use.</li>
+<li><strong>Your personal library is per R version.</strong> R 4.6.1 uses <code>~/R/rcac-noble/3.23-4.6</code>. Older R versions use other folders; for example, the legacy R 4.6.0 option in the RStudio app uses <code>~/R/x86_64-pc-linux-gnu-library/4.6</code>, because packages built for one do not work in the other. When you change R version, reinstall the packages you need.</li>
+</ul>
