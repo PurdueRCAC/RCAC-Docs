@@ -11,7 +11,7 @@ search:
 # All software and versions on RCAC clusters
 
 ## Overview
-As of **November 30, 2026**, there have been a total of **287** applications with **2219** available versions deployed across **5** RCAC HPC clusters: **ANVIL, GAUTSCHI, GILBRETH, NEGISHI, SCHOLAR**.
+As of **December 02, 2026**, there have been a total of **286** applications with **2216** available versions deployed across **5** RCAC HPC clusters: **ANVIL, GAUTSCHI, GILBRETH, NEGISHI, SCHOLAR**.
 
 ## Applications Catalog
 
@@ -493,11 +493,6 @@ As of **November 30, 2026**, there have been a total of **287** applications wit
     <tr>
       <td><a href="../apps_md/hwloc"><strong>hwloc</strong></a></td>
       <td>Library</td>
-      <td>ANVIL</td>
-    </tr>
-    <tr>
-      <td><a href="../apps_md/hyper-shell"><strong>hyper-shell</strong></a></td>
-      <td>Math/Stat, Programming</td>
       <td>ANVIL</td>
     </tr>
     <tr>
