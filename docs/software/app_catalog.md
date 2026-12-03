@@ -11,7 +11,7 @@ search:
 # All software and versions on RCAC clusters
 
 ## Overview
-As of **December 02, 2026**, there have been a total of **286** applications with **2216** available versions deployed across **5** RCAC HPC clusters: **ANVIL, GAUTSCHI, GILBRETH, NEGISHI, SCHOLAR**.
+As of **December 03, 2026**, there have been a total of **286** applications with **2217** available versions deployed across **5** RCAC HPC clusters: **ANVIL, GAUTSCHI, GILBRETH, NEGISHI, SCHOLAR**.
 
 ## Applications Catalog
 
