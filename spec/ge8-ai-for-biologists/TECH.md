@@ -30,8 +30,8 @@ phases:
   verify: .venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py
     && grep -q 'ai-for-biologists.md' mkdocs.yml && ! grep -q -- '--mem' docs/lifesciences/guides/ai-for-biologists.md
 review:
-  last_reviewed_commit: ''
-  verdict: none
+  last_reviewed_commit: e2fdb871b7644a7013344ad084809c962c3c57e5
+  verdict: approved
   blocked_reason: ''
 ---
 # TECH.md — AI for Biologists on RCAC
