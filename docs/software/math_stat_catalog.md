@@ -11,7 +11,7 @@ Mathematics and statistics software packages provide algorithms for numerical co
 * [**gsl**](apps_md/gsl.md)
 * [**gstreamer**](apps_md/gstreamer.md)
 * [**gurobi**](apps_md/gurobi.md)
-* [**hyper-shell**](apps_md/hyper-shell.md)
+* [**hyper-shell**](apps_md/hypershell.md)
 * [**jupyter**](apps_md/jupyter.md)
 * [**launcher**](apps_md/launcher.md)
 * [**libxrender**](apps_md/libxrender.md)
