@@ -372,6 +372,7 @@ nav:
         - Running Bioinformatics on RCAC: lifesciences/guides/running-bioinformatics.md
         - Project Organization: lifesciences/guides/project-organization.md
         - Reproducible Genomics: lifesciences/guides/reproducibility.md
+        - AI for Biologists: lifesciences/guides/ai-for-biologists.md
       - Guides:
         - Nextflow and nf-core: lifesciences/guides/nextflow.md
         - Nextflow on Gautschi: lifesciences/guides/nextflow-gautschi.md
