@@ -15,7 +15,7 @@ tags:
     - **Instructor:** Arun Seetharam
     - **Register:** [Register for Session 8 on Microsoft Teams](https://events.teams.microsoft.com/event/d6344167-18ef-4c40-9ff4-703b209cd1db@4130bd39-7c53-419c-b1e5-8758d6d63f21). The Teams join link is sent to registrants.
     - **Recording:** TBD
-    - **Materials:** TBD
+    - **Materials:** [Guide: AI for Biologists on RCAC](../../../../lifesciences/guides/ai-for-biologists.md)
 
 <!-- TODO(arun): session description -->
 
