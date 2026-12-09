@@ -1271,6 +1271,11 @@
     "Life Sciences",
     "Reproducible Genomics"
   ],
+  "/lifesciences/guides/ai-for-biologists/": [
+    "Home",
+    "Life Sciences",
+    "AI for Biologists"
+  ],
   "/lifesciences/guides/nextflow/": [
     "Home",
     "Life Sciences",
@@ -1371,6 +1376,16 @@
     "Life Sciences",
     "Juicer"
   ],
+  "/lifesciences/tutorials/nfcore-ondemand/": [
+    "Home",
+    "Life Sciences",
+    "nf-core on Open OnDemand"
+  ],
+  "/lifesciences/tutorials/r-bioconductor/": [
+    "Home",
+    "Life Sciences",
+    "R, RStudio and r-bioconductor"
+  ],
   "/agentic-ai/": [
     "Home",
     "Agentic AI"
@@ -1462,6 +1477,11 @@
     "Home",
     "Purdue GenAI Studio",
     "MCP Integration"
+  ],
+  "/services/genai/user-tool-servers/": [
+    "Home",
+    "Purdue GenAI Studio",
+    "Personal Tool Servers"
   ],
   "/hubzero/": [
     "Home",

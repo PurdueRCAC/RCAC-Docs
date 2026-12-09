@@ -8,7 +8,7 @@
 | **Folder** | `/datasets/Covariates/CHELSA_Present_bio` |
 | **Discipline** | Covariates / Climate Sciences / Geography |
 | **DOI** | [10.1038/sdata.2017.122](https://doi.org/10.1038/sdata.2017.122) |
-| **Link** | [Access Data](https://chelsa-climate.org/bioclim/) |
+| **Link** | [Access Data](https://www.chelsa-climate.org/datasets/chelsa_bioclim) |
 | **Public** | `true` |
 | **Publication Date** | 2020-09-05 |
 | **Downloaded** | 2024-11-25 |

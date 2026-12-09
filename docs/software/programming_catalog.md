@@ -9,7 +9,7 @@ Programming-related tools include languages, runtimes, build systems, and develo
 * [**duckdb**](apps_md/duckdb.md)
 * [**gstreamer**](apps_md/gstreamer.md)
 * [**hadoop**](apps_md/hadoop.md)
-* [**hyper-shell**](apps_md/hyper-shell.md)
+* [**hyper-shell**](apps_md/hypershell.md)
 * [**java**](apps_md/java.md)
 * [**julia**](apps_md/julia.md)
 * [**jupyter**](apps_md/jupyter.md)
