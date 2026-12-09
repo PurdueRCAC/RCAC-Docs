@@ -36,7 +36,7 @@ Yes, any machines using HSI or HTAR must have all firewalls (local and departmen
 128.211.138.163
 ```
 
-Firewall issues may manifest with error messages like "[put: Error -50 on transfer](#hsihtar-put-error--5-on-transfer)." If you are unsure of how to modify your firewall settings, please consult with your department's IT support or the documentation for your operating system. Access to Fortress is restricted to on-campus networks. If you need to directly access Fortress from off-campus, please use the Purdue VPN service before connecting.
+Firewall issues may manifest with error messages like "[put: Error -50 on transfer](#hsihtar-put-error-5-on-transfer)." If you are unsure of how to modify your firewall settings, please consult with your department's IT support or the documentation for your operating system. Access to Fortress is restricted to on-campus networks. If you need to directly access Fortress from off-campus, please use the Purdue VPN service before connecting.
 
 !!!info
     The list of IP addresses changes occasionally as machines are added or retired. The list above is current, so if you have other IP addresses in your firewall, they can be safely removed. In particular, any IPs in the range 128.211.138.40-128.211.138.48 can be removed.

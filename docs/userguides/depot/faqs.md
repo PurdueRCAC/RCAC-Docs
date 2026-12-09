@@ -32,13 +32,13 @@ The Data Depot is a suite of file service tools, specifically targeted at the ne
 
 ### Do I need to do anything to my firewall to access Data Depot?
 
-No firewall changes are needed to access Data Depot. However, to access data through [Network Drives / CIFS](storage/transfer.md#windows-network-drive--smb) (i.e., CIFS, "Z: Drive"), you must be on a Purdue campus network or connected through [VPN](https://it.purdue.edu/services/vpn.php).
+No firewall changes are needed to access Data Depot. However, to access data through [Network Drives / CIFS](storage/transfer.md#windows-network-drive-smb) (i.e., CIFS, "Z: Drive"), you must be on a Purdue campus network or connected through [VPN](https://it.purdue.edu/services/vpn.php).
 
 ### What is the best way to mount Data Depot in my lab?
 
-You can mount your Data Depot space via [Network Drives / CIFS](storage/transfer.md#windows-network-drive--smb) using your Purdue Career Account credentials.
+You can mount your Data Depot space via [Network Drives / CIFS](storage/transfer.md#windows-network-drive-smb) using your Purdue Career Account credentials.
 
-See the [Windows Network Drive / SMB](storage/transfer.md#windows-network-drive--smb) documentation for step-by-step instructions for Windows, Mac OS X, and Linux.
+See the [Windows Network Drive / SMB](storage/transfer.md#windows-network-drive-smb) documentation for step-by-step instructions for Windows, Mac OS X, and Linux.
 
 ### How do Data Depot, Fortress, and PURR relate to each other?
 

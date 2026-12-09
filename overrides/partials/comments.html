@@ -1,4 +1,4 @@
-{% if page.file.src_uri.startswith('blog/posts') %}
+{% if page.config is defined and page.config.date is defined and page.config.date.created %}
         <script src="https://giscus.app/client.js"
                 data-repo="PurdueRCAC/RCAC-Docs"
                 data-repo-id="R_kgDOPimO-Q"

@@ -12,7 +12,7 @@ draft: false
 
 You may also search through the snapshots by hand on the Data Depot filesystem if you are not sure what date you lost the file or would like to browse by hand. Snapshots can be browsed from any RCAC resource. If you do not have access to a compute cluster, any Data Depot user may use an SSH client to connect to `datadepot.rcac.purdue.edu` and browse from there. The snapshots are located at `/depot/.snapshots` on these resources.
 
-You can also mount the snapshot directory over Samba (or SMB, CIFS) on Windows or Mac OS X. Mount (or map) the snapshot directory in the [same way](../storage/transfer.md#windows-network-drive--smb) as you did for your main Data Depot space substituting the server name and path for `\\datadepot.rcac.purdue.edu\depot\.winsnaps` (Windows) or `smb://datadepot.rcac.purdue.edu/depot/.winsnaps` (Mac OS X).
+You can also mount the snapshot directory over Samba (or SMB, CIFS) on Windows or Mac OS X. Mount (or map) the snapshot directory in the [same way](../storage/transfer.md#windows-network-drive-smb) as you did for your main Data Depot space substituting the server name and path for `\\datadepot.rcac.purdue.edu\depot\.winsnaps` (Windows) or `smb://datadepot.rcac.purdue.edu/depot/.winsnaps` (Mac OS X).
 
 Once connected to the snapshot directory through SSH or Samba, you will see something similar to this. Snapshots folders may look slightly differently when accessed via SSH on `datadepot.rcac.purdue.edu` or via Samba on `datadepot.rcac.purdue.edu`. Here are examples of both.
 

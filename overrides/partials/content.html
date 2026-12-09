@@ -1,0 +1,25 @@
+{#-
+  RCAC override of the zensical-ui 0.0.45 template of the same name (Zensical 0.1.6).
+  Keep in step with upstream: copy the new upstream file and re-apply the RCAC
+  changes (diff this file against zensical_ui/templates to see them).
+-#}
+{#- RCAC: HUBzero review-status banner/stamp, see partials/hubzero-status.html -#}
+{% import "partials/hubzero-status.html" as hubzero %}
+{% set hz = page.meta.hubzero if page.meta and page.meta.hubzero is mapping else none %}
+{% set hz_banner = hubzero.banner(hz) | trim if hz else "" %}
+{% set hz_stamp = hubzero.stamp(hz) | trim if hz else "" %}
+{% include "partials/actions.html" %}
+{% if "\u003ch1" not in page.content %}
+  <h1>{{ page.title | d(config.site_name, true)}}</h1>
+  {{ hz_banner | safe }}
+  {{ page.content }}
+{% elif hz_banner %}
+  {{ page.content | replace("\u003c/h1>", "\u003c/h1>" ~ hz_banner) | safe }}
+{% else %}
+  {{ page.content }}
+{% endif %}
+{{ hz_stamp | safe }}
+{% include "partials/tags.html" %}
+{% include "partials/source-file.html" %}
+{% include "partials/feedback.html" %}
+{% include "partials/comments.html" %}

@@ -3,13 +3,13 @@ name: docs-draft
 description: >-
   Resume and execute a documentation job's phased roadmap. Discovers spec/{slug}/TECH.md from the
   current feature/fix/refactor branch, reads the FSM via next_phase.py, authors the next phase
-  (default one at a time), runs that phase's verify command (mkdocs --strict + nav/render checks),
+  (default one at a time), runs that phase's verify command (zensical build gate + nav/render checks),
   updates state via set_phase.py, and makes one atomic content+state commit. May amend TECH.md freely
   as reality dictates; only a GOAL.md contradiction forces a stop. The resume-and-write driver of the
   documentation factory (see .agents/factory/methodology.md).
 disable-model-invocation: true
 argument-hint: "[status | dry run | phase P3 | through P5 | next 2 | skip review]"
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(git status *), Bash(git branch *), Bash(git rev-parse *), Bash(git log *), Bash(git diff *), Bash(git add *), Bash(git commit *), Bash(uv *), Bash(.venv/bin/python *), Bash(.venv/bin/mkdocs *), Bash(.venv/bin/python .agents/factory/bin/*), Bash(python3 -c *), Bash(grep *)
+allowed-tools: Read, Write, Edit, Grep, Glob, Bash(git status *), Bash(git branch *), Bash(git rev-parse *), Bash(git log *), Bash(git diff *), Bash(git add *), Bash(git commit *), Bash(uv *), Bash(.venv/bin/python *), Bash(.venv/bin/zensical *), Bash(.venv/bin/python .agents/factory/bin/*), Bash(python3 -c *), Bash(grep *)
 ---
 
 # docs-draft — execute the roadmap
@@ -60,9 +60,9 @@ Execute every `[ ]` step to the archetype conventions (`style-guide.md`) and the
 ## Step 4 — Verify gate
 
 Run the phase's `verify:` command — at minimum
-`.venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py`
-plus any nav/front-matter check. When layout matters, also `.venv/bin/mkdocs serve` and eyeball the
-rendered page. **A non-zero verify (a new `--strict` warning, a build ERROR, or a failed check) is a
+`.venv/bin/zensical build --clean 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py`
+plus any nav/front-matter check. When layout matters, also `.venv/bin/zensical serve` and eyeball the
+rendered page. **A non-zero verify (a new build warning, a build error, or a failed check) is a
 STOP condition — do not advance the phase.**
 
 ## Step 5 — Update the FSM

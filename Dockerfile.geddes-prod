@@ -7,10 +7,12 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
+# CI=true enables the git-revision-date-localized dates (see mkdocs.yml)
 ENV CI=true
-# Override site_url for the Geddes production deployment
+# Override site_url for the Geddes production deployment.
+# Zensical reads mkdocs.yml natively and writes the static site to ./site.
 RUN sed -i 's|site_url:.*|site_url: https://docs.rcac.purdue.edu|' mkdocs.yml && \
-    mkdocs build --verbose
+    zensical build --clean
 
 # Serve stage
 FROM nginx:alpine

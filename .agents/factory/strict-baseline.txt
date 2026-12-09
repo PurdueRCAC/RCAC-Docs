@@ -1,14 +1,16 @@
-# mkdocs --strict warning baseline for the RCAC-Docs documentation factory.
+# Build-warning baseline for the RCAC-Docs documentation factory.
 #
 # WHAT THIS IS
-#   `mkdocs build --strict` promotes build WARNINGs (broken internal links,
-#   missing targets, nav orphans) to hard errors. CI builds with `--verbose`,
-#   NOT `--strict`, so such warnings would otherwise ship to production silently.
-#   The factory's build-integrity gate runs `--strict` and blocks on any warning
-#   that is NOT already listed below — i.e. a regression your change introduced.
+#   Zensical reports broken internal links and missing anchors as warnings but
+#   still exits 0, and the production image builds without `--strict`, so such
+#   warnings would otherwise ship to production silently. The factory's
+#   build-integrity gate builds the site and blocks on any warning that is NOT
+#   already listed below — i.e. a regression your change introduced.
+#   Entries are normalized by strict_check.py to `<message> [<page>]`, e.g.
+#   `anchor does not exist [userguides/depot/faqs.md]`.
 #
 # HOW IT IS USED
-#   .venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py
+#   .venv/bin/zensical build --clean 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py
 #   Exit 0 = you introduced no new warnings (PASS).
 #   Exit 1 = new warning(s) attributable to your change (STOP; fix or justify).
 #   Lines starting with '#' and blank lines are ignored by the checker.
@@ -18,6 +20,9 @@
 #   fixed upstream on `main` (commit 4f3e3574, "Fix warnings for --strict
 #   building") and deleted here on 2026-07-15 in the same spirit the MAINTENANCE
 #   note prescribes — a clean `--strict` build now emits no warnings at all.
+#   On the move to Zensical (2026-12) its stricter anchor checking surfaced six
+#   more broken links (MkDocs only logged them at INFO); they were fixed in the
+#   migration, so the baseline stays empty.
 #   With an empty baseline, ANY warning fails the gate.
 #
 # MAINTENANCE

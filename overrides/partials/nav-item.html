@@ -1,5 +1,7 @@
 {#-
-  This file was automatically generated - do not edit
+  RCAC override of the zensical-ui 0.0.45 template of the same name (Zensical 0.1.6).
+  Keep in step with upstream: copy the new upstream file and re-apply the RCAC
+  changes (diff this file against zensical_ui/templates to see them).
 -#}
 {% macro render_status(nav_item, type) %}
   {% set class = "md-status md-status--" ~ type %}
@@ -10,31 +12,39 @@
     <span class="{{ class }}"></span>
   {% endif %}
 {% endmacro %}
+{% macro render_title(nav_item, ref) %}
+  {% set ref = ref or nav_item %}
+  {{ ref.title or nav_item.title }}
+{% endmacro %}
 {% macro render_content(nav_item, ref) %}
   {% set ref = ref or nav_item %}
   {% if nav_item.meta and nav_item.meta.icon %}
     {% include ".icons/" ~ nav_item.meta.icon ~ ".svg" %}
   {% endif %}
   <span class="md-ellipsis">
-    {{ ref.title }}
+    {{ render_title(nav_item, ref) }}
     {% if nav_item.meta and nav_item.meta.subtitle %}
       <br>
       <small>{{ nav_item.meta.subtitle }}</small>
     {% endif %}
   </span>
+  {% if nav_item.meta and nav_item.encrypted %}
+    {{ render_status(nav_item, "encrypted") }}
+  {% endif %}
   {% if nav_item.meta and nav_item.meta.status %}
     {{ render_status(nav_item, nav_item.meta.status) }}
   {% endif %}
 {% endmacro %}
-{% macro render_pruned(nav_item, ref) %}
+{% macro render_pruned(nav_item, ref, content) %}
   {% set ref = ref or nav_item %}
-  {% set first = nav_item.children | first %}
+  {% set content = content or ref %}
+  {% set first = content if content.is_index else nav_item.children | first %}
   {% if first and first.children %}
-    {{ render_pruned(first, ref) }}
+    {{ render_pruned(first, ref, content) }}
   {% else %}
     <a href="{{ first.url | url }}" class="md-nav__link">
-      {{ render_content(ref) }}
-      {% if nav_item.children | length > 0 %}
+      {{ render_content(content, ref) }}
+      {% if not content.is_index or nav_item.children | length > 1 %}
         <span class="md-nav__icon md-icon"></span>
       {% endif %}
     </a>
@@ -97,7 +107,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         {% else %}
-          {% set class = "md-nav__link--active" if index == page %}
+          {% set class = "md-nav__link--active" if index.active %}
           <div class="md-nav__link md-nav__container">
             <a href="{{ index.url | url }}" class="md-nav__link {{ class }}">
               {{ render_content(index, nav_item) }}
@@ -110,27 +120,31 @@
             {% endif %}
           </div>
         {% endif %}
-        <nav class="md-nav" data-md-level="{{ level }}" aria-labelledby="{{ path }}_label" aria-expanded="{{ nav_item.active | tojson }}">
-          <div class="md-nav__title" role="button" tabindex="0" onclick="var t=document.getElementById('{{ path }}');if(t)t.checked=false;" onkeydown="if(event.key==='Enter'||event.key===' '){var t=document.getElementById('{{ path }}');if(t)t.checked=false;}">
-            <span class="md-nav__icon md-icon"></span>
-            {{ nav_item.title }}
-          </div>
-          <ul class="md-nav__list" data-md-scrollfix>
-            {% for item in nav_item.children %}
-              {% if not index or item != index %}
-                {{ render(item, path ~ "_" ~ loop.index, level + 1, nav_item) }}
-              {% endif %}
-            {% endfor %}
-          </ul>
-        </nav>
+        {% if not index or nav_item.children | length > 1 %}
+          <nav class="md-nav" data-md-level="{{ level }}" aria-labelledby="{{ path }}_label" aria-expanded="{{ nav_item.active | tojson }}">
+            <div class="md-nav__title" role="button" tabindex="0" onclick="var t=document.getElementById('{{ path }}');if(t)t.checked=false;" onkeydown="if(event.key==='Enter'||event.key===' '){var t=document.getElementById('{{ path }}');if(t)t.checked=false;}">
+              <span class="md-nav__icon md-icon"></span>
+              {{ render_title(nav_item) }}
+            </div>
+            <ul class="md-nav__list" data-md-scrollfix>
+              {% for item in nav_item.children %}
+                {% if not index or item != index %}
+                  {{ render(item, path ~ "_" ~ loop.index, level + 1, nav_item) }}
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </nav>
+        {% endif %}
       {% else %}
-        {{ render_pruned(nav_item) }}
+        {{ render_pruned(nav_item, none, index) }}
       {% endif %}
     </li>
-  {% elif nav_item == page %}
+  {% elif nav_item.active %}
     <li class="{{ class }}">
       {% set toc = page.toc %}
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      {% if config.theme.variant == "classic" %}
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      {% endif %}
       {% set first = toc | first %}
       {% if first and first.level == 1 %}
         {% set toc = first.children %}

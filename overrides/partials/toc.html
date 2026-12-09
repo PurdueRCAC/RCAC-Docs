@@ -1,25 +1,19 @@
-<!-- Determine title -->
+{#-
+  RCAC override of the zensical-ui 0.0.45 template of the same name (Zensical 0.1.6).
+  Keep in step with upstream: copy the new upstream file and re-apply the RCAC
+  changes (diff this file against zensical_ui/templates to see them).
+-#}
+{% import "partials/language.html" as lang with context %}
 {% set title = lang.t("toc") %}
 {% if config.mdx_configs.toc and config.mdx_configs.toc.title %}
   {% set title = config.mdx_configs.toc.title %}
 {% endif %}
-
-<!-- Table of contents -->
 <nav class="md-nav md-nav--secondary" aria-label="{{ title | e }}">
   {% set toc = page.toc %}
-
-  <!--
-    Check whether the content starts with a level 1 headline. If it does, the
-    top-level anchor must be skipped, since it would be redundant to the link
-    to the current page that is located just above the anchor. Therefore we
-    directly continue with the children of the anchor.
-  -->
   {% set first = toc | first %}
   {% if first and first.level == 1 %}
     {% set toc = first.children %}
   {% endif %}
-
-  <!-- Table of contents title and list -->
   {% if toc %}
     <div class="md-nav__title" role="button" tabindex="0" onclick="var t=document.getElementById('__toc');if(t)t.checked=false;" onkeydown="if(event.key==='Enter'||event.key===' '){var t=document.getElementById('__toc');if(t)t.checked=false;}">
       <span class="md-nav__icon md-icon"></span>
@@ -29,16 +23,6 @@
       {% for toc_item in toc %}
         {% include "partials/toc-item.html" %}
       {% endfor %}
-    <!-- <br>
-    <li class="md-nav__item">
-    <hr>
-    <a href="https://github.com/Guangzhen-Jin/rcac-docs/issues/new/choose" class="md-nav__link">
-        <span class="md-ellipsis">
-        <strong>Found something wrong?<br>Open an Issue on GitHub</strong>
-        </span>
-    </a>   
-    </li> -->
     </ul>
   {% endif %}
 </nav>
-

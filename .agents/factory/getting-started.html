@@ -366,7 +366,7 @@
     <div class="arrow">→</div>
     <div class="step"><div class="n">02</div><div class="t">Reason</div><div class="d">decide the next concrete action</div></div>
     <div class="arrow">→</div>
-    <div class="step"><div class="n">03</div><div class="t">Act</div><div class="d">edit Markdown, update nav, run mkdocs</div></div>
+    <div class="step"><div class="n">03</div><div class="t">Act</div><div class="d">edit Markdown, update nav, run zensical</div></div>
     <div class="arrow">→</div>
     <div class="step"><div class="n">04</div><div class="t">Observe</div><div class="d">read the result, then loop</div></div>
   </div>
@@ -389,7 +389,7 @@ you   ❯ <span class="c"># you paste it, the build</span>
       <h4>Agent</h4>
       <pre style="margin:0"><code><span class="k">agent</span> ❯ read userguides/gautschi/run_jobs
 <span class="k">agent</span> ❯ edit: add a <span class="v">#SBATCH</span> example
-<span class="k">agent</span> ❯ run: <span class="f">mkdocs build --strict</span>
+<span class="k">agent</span> ❯ run: <span class="f">zensical build --clean</span>
 <span class="k">agent</span> ❯ <span class="c"># warn → fix link → clean → commit</span></code></pre>
     </div>
   </div>
@@ -419,7 +419,7 @@ you   ❯ <span class="c"># you paste it, the build</span>
         <li><strong>The repository</strong> — every page, read on demand, searched, navigated.</li>
         <li><strong>Project memory</strong> — an <code><a href="../../AGENTS.md">AGENTS.md</a></code>
           that states the conventions and invariants of <em>this</em> site.</li>
-        <li><strong>Tools</strong> — the shell, <code>mkdocs</code>, git, the web.</li>
+        <li><strong>Tools</strong> — the shell, <code>zensical</code>, git, the web.</li>
         <li><strong>Skills</strong> — packaged procedures the agent can invoke by name.</li>
       </ul>
     </div>
@@ -572,16 +572,16 @@ you   ❯ <span class="c"># you paste it, the build</span>
     <span class="v">hammerable</span>: <span class="n">false</span>          <span class="c"># HPC accuracy — review may not cut this</span>
     <span class="v">hill</span>: downhill            <span class="c"># uphill=figuring out · downhill=writing</span>
     <span class="v">status</span>: done
-    <span class="v">verify</span>: <span class="s">".venv/bin/mkdocs build --strict 2>&amp;1 | .venv/bin/python .agents/factory/bin/strict_check.py"</span></code></pre>
+    <span class="v">verify</span>: <span class="s">".venv/bin/zensical build --clean 2>&amp;1 | .venv/bin/python .agents/factory/bin/strict_check.py"</span></code></pre>
   <p>A pair of small helper scripts (<code><a href="bin/next_phase.py">next_phase.py</a></code> /
     <code><a href="bin/set_phase.py">set_phase.py</a></code>) read and update this block, so the agent
     never hand-edits fragile YAML.</p>
 
   <div class="tip">
-    <div class="h">Why <code>--strict</code></div>
-    <p>Production CI builds with <code>mkdocs build --verbose</code>, so a broken internal link or a
-      page missing from the nav ships silently. The factory's verify gate runs
-      <code>mkdocs build --strict</code> and blocks only on warnings not already in
+    <div class="h">Why a build gate</div>
+    <p>Production builds with a plain <code>zensical build</code>, which only <em>warns</em> about a
+      broken internal link, so it ships silently. The factory's verify gate runs
+      <code>zensical build --clean</code> through <code>strict_check.py</code> and blocks only on warnings not already in
       <code><a href="strict-baseline.txt">strict-baseline.txt</a></code> — catching regressions before
       they reach readers.</p>
   </div>
@@ -880,10 +880,10 @@ you   ❯ <span class="c"># you paste it, the build</span>
       <tr><td><code><a href="templates/META.md">templates/META.md</a></code></td><td>Skeleton for the per-job harness-retrospective log — the <code>F#</code> finding format and the bar for recording one.</td></tr>
       <tr><td><code><a href="bin/next_phase.py">bin/next_phase.py</a></code></td><td>Reads &amp; validates a TECH.md; prints the next actionable phase as JSON.</td></tr>
       <tr><td><code><a href="bin/set_phase.py">bin/set_phase.py</a></code></td><td>Advances FSM state by regenerating the front-matter (no fragile hand-edits).</td></tr>
-      <tr><td><code><a href="bin/strict_check.py">bin/strict_check.py</a></code></td><td>Gates a <code>mkdocs --strict</code> log against the warning baseline (fails only on regressions).</td></tr>
+      <tr><td><code><a href="bin/strict_check.py">bin/strict_check.py</a></code></td><td>Gates a <code>zensical build</code> log against the warning baseline (fails only on regressions).</td></tr>
       <tr><td><code><a href="bin/meta_status.py">bin/meta_status.py</a></code></td><td>Enumerates a <code>META.md</code>'s findings as JSON (by status / severity / id), so <code>/docs-publish</code> and <code>/docs-harness</code> never hand-parse the log.</td></tr>
       <tr><td><code><a href="bin/_fsm.py">bin/_fsm.py</a></code></td><td>Shared parse / validate / serialize helpers for the scripts above.</td></tr>
-      <tr><td><code><a href="strict-baseline.txt">strict-baseline.txt</a></code></td><td>The known pre-existing <code>--strict</code> warnings the build gate ignores.</td></tr>
+      <tr><td><code><a href="strict-baseline.txt">strict-baseline.txt</a></code></td><td>The known pre-existing build warnings the build gate ignores.</td></tr>
       <tr><td><code><a href="harness-log.md">harness-log.md</a></code></td><td>The cross-job ledger of applied / rejected self-improvement fixes — anti-thrash memory, read before applying a finding.</td></tr>
     </tbody>
   </table>

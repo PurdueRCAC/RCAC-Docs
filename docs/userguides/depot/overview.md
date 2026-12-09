@@ -22,7 +22,7 @@ The Data Depot offers research groups in need of centralized data storage unique
 
 - **Accessible**
 
-    - As a [Windows or Mac OS X network drive](storage/transfer.md#windows-network-drive--smb) on personal and lab computers on campus.
+    - As a [Windows or Mac OS X network drive](storage/transfer.md#windows-network-drive-smb) on personal and lab computers on campus.
     - Directly on Community Cluster nodes.
     - From other universities or labs [through Globus](./storage/transfer.md#globus).
 

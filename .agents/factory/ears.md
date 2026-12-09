@@ -21,7 +21,7 @@ For documentation, keep the pieces concrete:
 - `<subject>` is a real part of the site — a page, a nav entry, a table, a code block, a
   macro/snippet, the search index, the build.
 - `<outcome>` is **observable**: the page renders, the link resolves, the nav contains the
-  entry, the table lists the right values, `mkdocs build --strict` stays clean, an image
+  entry, the table lists the right values, the build gate stays clean, an image
   has alt text. If the reviewer cannot check it by rendering the site or reading the diff,
   it is too vague.
 
@@ -41,11 +41,11 @@ For documentation, keep the pieces concrete:
 - **R1 (event):** *When* a reader opens the Gautschi "Running Jobs" page, the page *shall*
   show a complete, copy-pasteable `#SBATCH` batch-script example for the `cpu` partition.
 - **R2 (ubiquitous):** The new tutorial *shall* appear under Workshops in `mkdocs.yml`
-  `nav:` and resolve from the Workshops hub without a `--strict` nav warning.
+  `nav:` and resolve from the Workshops hub without a nav orphan (`grep` of `mkdocs.yml`).
 - **R3 (state):** *While* viewed on the Gautschi guide, every SSH instruction *shall* be
   rendered from the shared `ssh_keys_snippet(resource)` macro (no hardcoded hostname).
 - **R4 (unwanted):** *If* a reader follows any internal link added by this change, *then*
-  `mkdocs build --strict` *shall* report no new broken-link warning for it.
+  the Zensical build *shall* report no new broken-link warning for it.
 - **R5 (optional-feature):** *Where* the page includes screenshots, each image *shall*
   carry descriptive `alt` text and use an absolute `/assets/images/...` path.
 - **R6 (ubiquitous):** The Negishi partition table *shall* list sub-clusters A, B, and G

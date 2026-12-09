@@ -37,7 +37,7 @@ module load r
 R --vanilla --no-save < myjob.R
 ```
 
-[Submit the Job and view the results](/docs/userguides/gautschi/run_jobs/index.md)
+[Submit the Job and view the results](../index.md)
 
 For other examples or R jobs:
 
