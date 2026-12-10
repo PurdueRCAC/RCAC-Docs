@@ -9,8 +9,30 @@ hide:
 
 # Welcome to RCAC Documentation
 
+<!-- The invisible anchor below will make sure the outage widget only anchors to homepage. -->
+<div id="outage-widget-anchor"></div>
+
 !!! Danger "DEV WEBSITE"
     **This is a dev site.** You are visiting a demo site designed for testing purposes only. Contents on this website may not reflect production RCAC resources. Check [rcac.purdue.edu :octicons-link-external-16:](https://www.rcac.purdue.edu) for official information.
+    
+??? info "Important: Gautschi Scheduler Changes Coming November 2: Shorter Waits, New Burst QOS"
+    As Gautschi's utilization has ramped up, the RCAC team reached out to researchers to understand their workflows and collect feedback to guide the evolution of this resource. While the AI partition's near 100% utilization is a success by many metrics, many of you have pointed out that jobs using the normal QOS have begun to experience longer-than-expected wait times and that preemptible jobs are unlikely to start due to the near 100% occupancy of normal QOS jobs. To make sure that the Gautschi AI cluster delivers a positive experience while providing the desired AI cycles, we're making a set of scheduler changes to shorten waits, make capacity more predictable, enable new ways to get whole-node access when you need it, and make checkpointing easier to perform when using the preemptible QOS. This blog post will provide some of the data driving the decisions that we are making.
+
+    ## What's Changing
+
+    The following changes will take effect on **Monday, November 2, 2026**.
+
+    1. **Proportional GPU Limits:** The per-account limit of 24 GPUs is being reduced to **double the number of GPUs purchased or 2 GPUs, whichever is larger**.
+    2. **Reduced Max Walltimes:** The current two-week max walltime for normal QOS jobs is being reduced to **4 days**.
+    3. **New burst QOS:** A new quality of service will be created called burst with the following policies:
+        - Jobs using the burst QOS can use up to **8 GPUs** at once for up to **8 hours** at a time.
+        - Jobs with this QOS will have the highest priority on the cluster for more immediate start time, however they will only be able to preempt preemptible jobs. Normal QOS jobs will remain unaffected.
+        - Only one job from each account on the cluster can use this QOS at a time.
+        - Jobs using this QOS will be **charged at 2x the rate for the GPU hours** consumed by their job.
+    4. **New Preemptible Features:**
+        - Preemptible jobs will have a **GraceTime value of 10 minutes** which will allow preemptible jobs a guaranteed 10 minutes to clean-up and checkpoint their work before being interrupted.
+    
+    Please also feel free to contact us at [rcac-help@purdue.edu](mailto:rcac-help@purdue.edu) if you have any questions or need support and visit [our post at RCAC website](https://www.rcac.purdue.edu/news/7941) for additional details.
 
 ## :material-rocket-launch: New to RCAC?
 
