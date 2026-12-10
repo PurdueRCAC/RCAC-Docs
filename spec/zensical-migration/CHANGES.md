@@ -106,7 +106,8 @@ broken links:
 - Search is Zensical's button-style search dialog (Ctrl+K).
 - None for page tags: Zensical renders them below the content by default, but
   `overrides/partials/content.html` moves them back above the title, where Material put them.
-- Edit/view-source buttons include screen-reader text.
+- Edit/view-source buttons carry an `aria-label` (`overrides/partials/actions.html`); upstream's
+  visually-hidden text inherited the faint icon colour and failed contrast checks.
 
 ## Open items / risks
 1. **`dev` branch deploy.** After merge, `sync_main_to_dev.yml` brings the Zensical-only
