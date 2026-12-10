@@ -104,8 +104,8 @@ broken links:
 ## Visible differences after the switch
 - The blog intro post (`pin: true`) is pinned to the top; Material 9.6.16 community ignored `pin`.
 - Search is Zensical's button-style search dialog (Ctrl+K).
-- Page tags render below the content instead of above the title (Zensical's default; movable
-  in `overrides/partials/content.html`).
+- None for page tags: Zensical renders them below the content by default, but
+  `overrides/partials/content.html` moves them back above the title, where Material put them.
 - Edit/view-source buttons include screen-reader text.
 
 ## Open items / risks
