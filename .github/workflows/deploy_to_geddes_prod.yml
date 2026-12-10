@@ -21,6 +21,9 @@ permissions:
 
 jobs:
   deploy:
+    # Production is built only from main. Guards a manual run started on dev,
+    # which would otherwise push the dev (Zensical) build as the prod image.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
