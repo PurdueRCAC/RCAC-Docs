@@ -56,7 +56,8 @@ for breadcrumbs.
 ## §4 — Navigation is manual
 
 Every new page **must** be added to `nav:` in `mkdocs.yml`, or it is orphaned (unreachable
-except by search/direct URL) and `mkdocs build --strict` warns "not included in nav".
+except by search/direct URL). The build does **not** warn about it (neither Zensical nor the
+old MkDocs `--strict` did), so check with `grep -q '<page>.md' mkdocs.yml`.
 Section hubs use an `index.md` (the `navigation.indexes` feature). After a `nav:` change,
 breadcrumbs regenerate (`python tools/generate_breadcrumbs.py`; CI also does this on
 `mkdocs.yml` change). Preserve per-cluster nav parallelism (§10).
@@ -64,7 +65,7 @@ breadcrumbs regenerate (`python tools/generate_breadcrumbs.py`; CI also does thi
 ## §5 — Links relative, assets absolute
 
 Page-to-page markdown links are **relative** to the current file
-(`[Overview](overview.md)`, `[Back](../index.md)`) so `mkdocs build --strict` can validate
+(`[Overview](overview.md)`, `[Back](../index.md)`) so the build gate can validate
 them and they survive moves. Static assets (images, PDFs, JS/CSS) use **absolute**
 site-root paths (`/assets/images/userguides/foo.png`). Getting `../` depth wrong is the
 single most common broken-link bug here (see `strict-baseline.txt` for live examples).
@@ -86,23 +87,25 @@ Match the archetype's front-matter contract (full detail in `style-guide.md`):
 Cluster-variable content is produced by macros in `main.py` (`{{ ssh_keys_snippet(resource) }}`,
 inline `{{ resource }}`) — don't hardcode what a macro supplies. File includes use
 `--8<-- "docs/snippets/…"` (repo-root-relative); `snippets/` is `exclude_docs` — snippets
-are includes, not linkable pages. The macros plugin evaluates Jinja: any **literal**
+are includes, not linkable pages. The macros pass (Zensical's native `macros`) evaluates Jinja: any **literal**
 `{{` or `{%` in prose or a code block (e.g. a Slurm array `${SLURM_...}` is fine, but
 `{{ … }}` templating shown as an example) must be wrapped in `{% raw %}…{% endraw %}` or
 the build breaks.
 
 ## §8 — Build integrity (hammerable: false)
 
-`mkdocs build --strict` must introduce **no new warnings** versus `strict-baseline.txt`,
-**and must not fail** (no build `ERROR`s or tracebacks). CI builds with `--verbose`, not
-`--strict`, so broken links and nav orphans would otherwise ship silently. Gate with:
-`.venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py`
-— the checker fails on new warnings **and** on any `ERROR`/traceback (e.g. an unescaped
-`{{`/`{%` in published content hitting the macros pass). Do **not** add `pipefail`: under
-`--strict` mkdocs aborts non-zero on *any* warning, including the tolerated baseline ones, so
-`strict_check.py` — not the exit code — is the arbiter.
+A Zensical build must introduce **no new warnings** versus `strict-baseline.txt`,
+**and must not fail** (no build errors, tracebacks or failed macros). Zensical reports broken
+links/anchors as warnings but still exits 0, and the production image builds without
+`--strict`, so they would otherwise ship silently. Gate with:
+`.venv/bin/zensical build --clean 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py`
+— the checker fails on new warnings **and** on any error/traceback/`Macro rendering failed`
+line (e.g. an unescaped `{{`/`{%` in published content hitting the macros pass; Zensical logs
+it and ships the page with the macro unrendered). Do **not** pass `--strict` to the gate build
+(Zensical's strict mode aborts at the *first* warning, hiding the rest and failing on tolerated
+baseline debt) and do not rely on the exit code: `strict_check.py` is the arbiter.
 
-**`--strict` does not catch everything.** A mistyped `pymdownx.snippets` include
+**The build gate does not catch everything.** A mistyped `pymdownx.snippets` include
 (`--8<-- "…"`) fails **silently** (`check_paths: false` → an empty block, no warning). When a
 page embeds a verbatim file, also **eyeball the render** or grep the built `site/` for a known
 token. This is a correctness gate, not a nicety — do not scope-hammer it.

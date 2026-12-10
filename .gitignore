@@ -1,5 +1,6 @@
-# MkDocs build output
+# Zensical build output and build cache
 /site/
+/.cache/
 
 # Python bytecode & caches
 __pycache__/

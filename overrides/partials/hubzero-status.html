@@ -1,0 +1,44 @@
+{#-
+  RCAC: HUBzero review-status banner and stamp (docs/hubzero/**).
+
+  Rendered from front-matter `hubzero.status`, so maintainers change a page's
+  status by editing one field. Wording mirrors hubzero-cms
+  gh-pages/build_site.py (build_status_banner / build_review_stamp); see
+  spec/hubzero-docs/research/04-importer-design.md. This replaces the former
+  `on_post_page_macros` hook in main.py, which Zensical does not call.
+-#}
+{% set hubzero_version = "2.4" %}
+{% macro banner(hz) -%}
+  {%- set status = hz.status | d("", true) | string | trim -%}
+  {%- if status in ["imported", "merged"] -%}
+    {%- set source = hz.source | d("", true) | string | trim -%}
+    {%- set link = source if (source is startingwith "http://" or source is startingwith "https://") else "https://help.hubzero.org" -%}
+    {%- set modified = hz.modified | d("", true) | string | trim -%}
+    {%- set merged_from = hz["merged-from"] | d("", true) | string | trim -%}
+    <div class="admonition warning">
+      <p class="admonition-title">Not yet reviewed</p>
+      <p>This page was imported from <a href="{{ link | e }}">help.hubzero.org</a> and has not been checked against Hubzero {{ hubzero_version }}.
+        {%- if modified[:2] in ["19", "20"] %} It was last edited there in {{ modified[:4] }}.{% endif %}
+        {%- if (hz["source-state"] | d("", true) | string | trim) == "unpublished" %} It was never published there, so read it as a draft.{% endif %}
+        {%- if merged_from %} It exists only in the {{ merged_from | e }} documentation and was merged in from there.{% endif -%}
+      </p>
+    </div>
+  {%- elif status == "draft" -%}
+    <div class="admonition warning">
+      <p class="admonition-title">Draft</p>
+      <p>This page is still being written.</p>
+    </div>
+  {%- endif -%}
+{%- endmacro %}
+{% macro stamp(hz) -%}
+  {%- set status = hz.status | d("", true) | string | trim -%}
+  {%- set against = hz["reviewed-against"] | d("", true) | string | trim -%}
+  {%- set when = hz.reviewed | d("", true) | string | trim -%}
+  {%- if status == "generated" -%}
+    <p><em>Generated from the source tree{% if against %} at <code>{{ against | e }}</code>{% endif %}.</em></p>
+  {%- elif status in ["reviewed", "rewritten"] -%}
+    <p><em>{{ "Reviewed" if status == "reviewed" else "Rewritten and checked" }}
+      {%- if against %} against <code>{{ against | e }}</code>{% endif %}
+      {%- if when %} on {{ when | e }}{% endif %}.</em></p>
+  {%- endif -%}
+{%- endmacro %}

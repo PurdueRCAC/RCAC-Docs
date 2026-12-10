@@ -1,0 +1,37 @@
+{#-
+  RCAC override of the zensical-ui 0.0.45 template of the same name (Zensical 0.1.6).
+  Keep in step with upstream: copy the new upstream file and re-apply the RCAC
+  changes (diff this file against zensical_ui/templates to see them).
+  RCAC: the edit/view links are named with aria-label instead of a
+  .md-visually-hidden span, which inherits the icon's faint colour and is
+  flagged by contrast checkers (WAVE, axe).
+-#}
+{% if "content.action.copy" in features and page.markdown_url %}
+  <button type="button" title="{{ lang.t('action.copy') }}" aria-label="{{ lang.t('action.copy') }}" class="md-content__button md-icon" data-md-copy-url="{{ page.markdown_url | url }}">
+    {% set icon = config.theme.icon.copy or "material/content-copy" %}
+    {% include ".icons/" ~ icon ~ ".svg" %}
+  </button>
+{% endif %}
+{% if page.edit_url %}
+  {% if "content.action.edit" in features %}
+    <a href="{{ page.edit_url }}" title="{{ lang.t('action.edit') }}" aria-label="{{ lang.t('action.edit') }}" class="md-content__button md-icon" rel="edit">
+      {% set icon = config.theme.icon.edit or "material/file-edit-outline" %}
+      <span aria-hidden="true">
+        {% include ".icons/" ~ icon ~ ".svg" %}
+      </span>
+    </a>
+  {% endif %}
+  {% if "content.action.view" in features %}
+    {% if "/blob/" in page.edit_url %}
+      {% set part = "/blob/" %}
+    {% else %}
+      {% set part = "/edit/" %}
+    {% endif %}
+    <a href="{{ page.edit_url | replace(part, '/raw/') }}" title="{{ lang.t('action.view') }}" aria-label="{{ lang.t('action.view') }}" class="md-content__button md-icon">
+      {% set icon = config.theme.icon.view or "material/file-eye-outline" %}
+      <span aria-hidden="true">
+        {% include ".icons/" ~ icon ~ ".svg" %}
+      </span>
+    </a>
+  {% endif %}
+{% endif %}

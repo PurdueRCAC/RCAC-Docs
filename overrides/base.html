@@ -1,7 +1,11 @@
 {#-
-  This file was automatically generated - do not edit
+  RCAC override of the zensical-ui 0.0.45 template of the same name (Zensical 0.1.6).
+  Keep in step with upstream: copy the new upstream file and re-apply the RCAC
+  changes (diff this file against zensical_ui/templates to see them).
 -#}
 {% import "partials/language.html" as lang with context %}
+{% set revision_date = config.plugins["git-revision-date-localized"] %}
+{% set timeago = revision_date and revision_date.config.enabled and revision_date.config.type == "timeago" %}
 <!doctype html>
 <html lang="{{ lang.t('language') }}" class="no-js">
   <head>
@@ -9,9 +13,9 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       {% if page.meta and page.meta.description %}
-        <meta name="description" content="{{ page.meta.description }}">
+        <meta name="description" content="{{ page.meta.description | e }}">
       {% elif config.site_description %}
-        <meta name="description" content="{{ config.site_description }}">
+        <meta name="description" content="{{ config.site_description | e }}">
       {% endif %}
       {% if page.meta and page.meta.author %}
         <meta name="author" content="{{ page.meta.author }}">
@@ -21,18 +25,38 @@
       {% if page.canonical_url %}
         <link rel="canonical" href="{{ page.canonical_url }}">
       {% endif %}
+      {% for rss in config.plugins.rss.config %}
+        {% if rss.config.enabled %}
+          {% if rss.config.rss_feed_enabled %}
+            <link rel="alternate" type="application/rss+xml" title="{{ lang.t('rss.created') | e }}" href="{{ rss.config.feeds_filenames.rss_created | url }}">
+            <link rel="alternate" type="application/rss+xml" title="{{ lang.t('rss.updated') | e }}" href="{{ rss.config.feeds_filenames.rss_updated | url }}">
+          {% endif %}
+          {% if rss.config.json_feed_enabled %}
+            <link rel="alternate" type="application/feed+json" title="JSON feed" href="{{ rss.config.feeds_filenames.json_created | url }}">
+            <link rel="alternate" type="application/feed+json" title="JSON feed of updated content" href="{{ rss.config.feeds_filenames.json_updated | url }}">
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+      {% if config.plugins.llmstxt and config.plugins.llmstxt.config.enabled %}
+        <link rel="describedby" href="{{ 'llms.txt' | url }}">
+        {% if page.markdown_url %}
+          <link rel="alternate" type="text/markdown" href="{{ page.markdown_url | url }}">
+        {% endif %}
+      {% endif %}
       {% if page.previous_page %}
         <link rel="prev" href="{{ page.previous_page.url | url }}">
       {% endif %}
       {% if page.next_page %}
         <link rel="next" href="{{ page.next_page.url | url }}">
       {% endif %}
-      {% if "rss" in config.plugins %}
-        <link rel="alternate" type="application/rss+xml" title="{{ lang.t('rss.created') }}" href="{{ 'feed_rss_created.xml' | url }}">
-        <link rel="alternate" type="application/rss+xml" title="{{ lang.t('rss.updated') }}" href="{{ 'feed_rss_updated.xml' | url }}">
+      {% if config.extra.alternate is iterable %}
+        {% for alt in config.extra.alternate %}
+          <link rel="alternate" href="{{ alt.link | url }}" hreflang="{{ alt.lang | d(lang.t('language')) }}">
+        {% endfor %}
       {% endif %}
-      <link rel="icon" href="{{ config.theme.favicon | url }}">
-      <meta name="generator" content="mkdocs-{{ mkdocs_version }}, mkdocs-material-9.6.16">
+      {% set href = config.theme.favicon | d("assets/images/favicon.png") %}
+      <link rel="icon" href="{{ href | url }}">
+      <meta name="generator" content="{{ generator }}">
     {% endblock %}
     {% block htmltitle %}
       {% if page.meta and page.meta.title %}
@@ -44,10 +68,22 @@
       {% endif %}
     {% endblock %}
     {% block styles %}
-      <link rel="stylesheet" href="{{ 'assets/stylesheets/main.7e37652d.min.css' | url }}">
+      {% if config.theme.variant == "modern" %}
+        {% set href = 'assets/stylesheets/modern/main.66234c7e.min.css' | url %}
+      {% else %}
+        {% set href = 'assets/stylesheets/classic/main.616b03a6.min.css' | url %}
+      {% endif %}
+      <link rel="stylesheet" href="{{ href }}">
       {% if config.theme.palette %}
-        {% set palette = config.theme.palette %}
-        <link rel="stylesheet" href="{{ 'assets/stylesheets/palette.06af60db.min.css' | url }}">
+        {% if config.theme.variant == "modern" %}
+          {% set href = 'assets/stylesheets/modern/palette.b60ce83d.min.css' | url %}
+        {% else %}
+          {% set href = 'assets/stylesheets/classic/palette.813d4b3f.min.css' | url %}
+        {% endif %}
+        <link rel="stylesheet" href="{{ href }}">
+      {% endif %}
+      {% if timeago %}
+        <link rel="stylesheet" href="{{ 'assets/stylesheets/git-revision-date-localized.50f6a369.min.css' | url }}">
       {% endif %}
       {% include "partials/icons.html" %}
     {% endblock %}
@@ -62,9 +98,9 @@
         {% set code = config.theme.font.code | d("Roboto Mono", true) %}
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family={{
-            text | replace(' ', '+') + ':300,300i,400,400i,700,700i%7C' +
+            text | replace(' ', '+') + ':300,300i,400,400i,500,500i,700,700i%7C' +
             code | replace(' ', '+') + ':400,400i,700,700i'
-          }}&display=fallback">
+          }}&amp;display=fallback">
         <style>:root{--md-text-font:"{{ text }}";--md-code-font:"{{ code }}"}</style>
       {% endif %}
     {% endblock %}
@@ -75,11 +111,6 @@
     {% block analytics %}
       {% include "partials/integrations/analytics.html" %}
     {% endblock %}
-    {% if page.meta and page.meta.meta %}
-      {% for tag in page.meta.meta %}
-        <meta {% for key, value in tag | items %} {{ key }}="{{value}}" {% endfor %}>
-      {% endfor %}
-    {% endif %}
     {% block extrahead %}{% endblock %}
   </head>
   {% set direction = config.theme.direction or lang.t("direction") %}
@@ -98,14 +129,11 @@
     {% set features = config.theme.features or [] %}
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <div class="md-overlay" role="button" tabindex="0" aria-label="Close navigation" onclick="var t=document.getElementById('__drawer');if(t)t.checked=false;" onkeydown="if(event.key==='Enter'||event.key===' '){var t=document.getElementById('__drawer');if(t)t.checked=false;}"></div>
+    <div class="md-overlay" aria-label="Close navigation" role="button" tabindex="0" onclick="var t=document.getElementById('__drawer');if(t)t.checked=false;" onkeydown="if(event.key==='Enter'||event.key===' '){var t=document.getElementById('__drawer');if(t)t.checked=false;}"></div>
     <div data-md-component="skip">
-      {% if page.toc | first is defined %}
-        {% set skip = page.toc | first %}
-        <a href="{{ skip.url | url }}" class="md-skip">
-          {{ lang.t("action.skip") }}
-        </a>
-      {% endif %}
+      <a href="#__skip" class="md-skip">
+        {{ lang.t("action.skip") }}
+      </a>
     </div>
     <div data-md-component="announce">
       {% if self.announce() %}
@@ -170,6 +198,19 @@
               {% endif %}
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" {{ hidden }}>
                 <div class="md-sidebar__scrollwrap">
+                  {% if config.theme.variant != "classic" %}
+                    {% set toc = page.toc %}
+                    {% set first = toc | first %}
+                    {% if first and first.level == 1 %}
+                      {% set toc = first.children %}
+                    {% endif %}
+                    {% if toc %}
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    {% endif %}
+                  {% endif %}
                   <div class="md-sidebar__inner">
                     {% include "partials/toc.html" %}
                   </div>
@@ -179,7 +220,11 @@
           {% endblock %}
           {% block container %}
             <div class="md-content" data-md-component="content">
+              {% if "navigation.path" in features %}
+                {% include "partials/path.html" %}
+              {% endif %}
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 {% block content %}
                   {% include "partials/content.html" %}
                 {% endblock %}
@@ -196,7 +241,7 @@
         {% include "partials/footer.html" %}
       {% endblock %}
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     {% if "navigation.instant.progress" in features %}
@@ -215,7 +260,14 @@
     {% endif %}
     {% block config %}
       {% set _ = namespace() %}
+      {% set _.annotate = config.extra.annotate %}
       {% set _.tags = config.extra.tags %}
+      {% if "redirects" in config.plugins %}
+        {% set redirects = config.plugins["redirects"] | attr("config") %}
+        {% if redirects.enabled %}
+          {% set _.redirect = "redirect.json" | url %}
+        {% endif %}
+      {% endif %}
       {%- if config.extra.version -%}
         {%- set mike = config.plugins.mike -%}
         {%- if not mike or mike.config.version_selector -%}
@@ -229,6 +281,7 @@
           "translations": {
             "clipboard.copy": lang.t("clipboard.copy"),
             "clipboard.copied": lang.t("clipboard.copied"),
+            "clipboard.error": lang.t("clipboard.error"),
             "search.result.placeholder": lang.t("search.result.placeholder"),
             "search.result.none": lang.t("search.result.none"),
             "search.result.one": lang.t("search.result.one"),
@@ -238,14 +291,19 @@
             "search.result.term.missing": lang.t("search.result.term.missing"),
             "select.version": lang.t("select.version")
           },
-          "search": "assets/javascripts/workers/search.d50fe291.min.js" | url,
+          "search": "assets/javascripts/workers/search.719e0d91.min.js" | url,
+          "redirect": _.redirect or none,
+          "annotate": _.annotate or none,
           "tags": _.tags or none,
           "version": _.version or none
         } | tojson -}}
       </script>
     {% endblock %}
     {% block scripts %}
-      <script src="{{ 'assets/javascripts/bundle.50899def.min.js' | url }}"></script>
+      <script src="{{ 'assets/javascripts/bundle.6e080b7b.min.js' | url }}"></script>
+      {% if timeago %}
+        <script src="{{ 'assets/javascripts/git-revision-date-localized.592bf61f.min.js' | url }}"></script>
+      {% endif %}
       {% for script in config.extra_javascript %}
         {{ script | script_tag }}
       {% endfor %}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-{% if page and page.is_homepage %}
+{% if page and (page.is_homepage or page.url == "") %}
 <!-- Hero Banner -->
 <section class="hero-banner">
   <div class="hero-image" style="background-image: url('{{ config.site_url }}assets/images/hero.jpg');">

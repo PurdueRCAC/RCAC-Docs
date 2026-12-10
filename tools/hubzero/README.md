@@ -37,7 +37,7 @@ From the repository root:
 export HUBZERO_CMS=~/Software/github.com/hubzero/hubzero-cms
 .venv/bin/python tools/hubzero/import_docs.py import
 .venv/bin/python tools/generate_breadcrumbs.py
-.venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py
+.venv/bin/zensical build --clean 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py
 .venv/bin/python tools/hubzero/import_docs.py check            # after the build
 .venv/bin/python tools/hubzero/import_docs.py check --final    # all books, 416 pages, home card
 ```
@@ -83,9 +83,10 @@ hubzero.github.io shows:
   source page (upstream's generated status page) map through `pages_targets` in
   `import.yml`. `check` flags any reference that survives.
 
-The review-status banner and stamp are **not** in the page body. `main.py`
-(`on_post_page_macros`) renders them from `hubzero.status` at build time, so a
-maintainer changes a page's status by editing that one field.
+The review-status banner and stamp are **not** in the page body. The theme
+partial `overrides/partials/hubzero-status.html` renders them from
+`hubzero.status` at build time, so a maintainer changes a page's status by
+editing that one field.
 
 ## Lifecycle
 

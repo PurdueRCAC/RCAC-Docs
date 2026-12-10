@@ -13,7 +13,7 @@ cannot (technical accuracy, prose accessibility) it is surfaced for a human, not
 
 - ✅ `GOAL.md` (the locked contract — the `R#` IDs)
 - ✅ the branch diff (`git diff main...HEAD`) + `git log --oneline main..HEAD` + the full
-  runnable repo (can `mkdocs build`/`serve`)
+  runnable repo (can `zensical build`/`serve`)
 - ✅ `invariants.md`, `style-guide.md`, `ears.md`, `strict-baseline.txt`
 - ❌ **NOT** `PLAN.md`, `TECH.md`, or `research/` (for the correctness pass)
 - A separate, later **completeness sub-pass** *may* read `TECH.md` to ask "did every planned
@@ -23,7 +23,7 @@ cannot (technical accuracy, prose accessibility) it is surfaced for a human, not
 ## Scope — flag ONLY these
 
 1. **Content defects** — wrong or broken rendered output: a broken internal link, a nav
-   orphan, a `--strict` regression, malformed front-matter, an unescaped `{{`/`{%` that
+   orphan, a build-gate regression, malformed front-matter, an unescaped `{{`/`{%` that
    breaks the build, a table that doesn't render, a missing/empty `alt`.
 2. **HPC technical inaccuracy** — a wrong `#SBATCH` flag, a non-existent partition/module,
    an incorrect path/quota/spec, a stale gateway URL.
@@ -39,10 +39,10 @@ clean diff is a valid, valuable result.**
 ## Refutation protocol — try to disprove each finding first
 
 1. **Reproduce it.** Run the command or render the page that would reveal it:
-   - build/nav/link/front-matter/`--strict` →
-     `.venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py`
+   - build/nav/link/front-matter/build gate →
+     `.venv/bin/zensical build --clean 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py`
      and inspect the log for the specific file;
-   - rendering/a11y-structure → `mkdocs serve` and view the page (or inspect the built
+   - rendering/a11y-structure → `zensical serve` and view the page (or inspect the built
      HTML under `site/`);
    - requirement coverage → read the diff for the `R#`'s implementing change.
 2. Classify the outcome (below).

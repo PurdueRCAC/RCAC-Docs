@@ -29,8 +29,8 @@ directly testable — but plain, unambiguous prose is acceptable where EARS woul
 reader-facing outcomes, not implementation (which macro/file is design → `PLAN.md`).
 
 - **R1** — WHEN <a reader does X>, the <page/nav/table> SHALL <observable outcome>.
-- **R2** — The <page> SHALL <ubiquitous requirement, e.g. appear in nav and build clean under `--strict`>.
-- **R3** — IF <a reader follows a link added here>, THEN `mkdocs build --strict` SHALL <report no new warning>.
+- **R2** — The <page> SHALL <ubiquitous requirement, e.g. appear in nav and build clean under the build gate>.
+- **R3** — IF <a reader follows a link added here>, THEN the Zensical build SHALL <report no new warning>.
 - **R4** — WHERE <the page includes screenshots>, each image SHALL <have alt text and an absolute asset path>.
 
 ## Non-goals (no-gos)

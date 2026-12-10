@@ -16,9 +16,10 @@ lockstep; if it drifts, this file wins.
 
 ## Project
 
-This is the MkDocs Material documentation website for the **Rosen Center for Advanced
-Computing (RCAC)** at Purdue University — user guides, references, software/dataset catalogs,
-blog articles, and workshop/training material for RCAC's HPC clusters and storage services.
+This is the documentation website for the **Rosen Center for Advanced Computing (RCAC)** at
+Purdue University — user guides, references, software/dataset catalogs, blog articles, and
+workshop/training material for RCAC's HPC clusters and storage services. It is built with
+**Zensical** (the successor to Material for MkDocs), which reads the existing `mkdocs.yml` natively.
 
 - **Production URL:** <https://docs.rcac.purdue.edu> (served from the Geddes Kubernetes cluster).
 - **Source repo:** <https://github.com/PurdueRCAC/RCAC-Docs>.
@@ -28,7 +29,7 @@ blog articles, and workshop/training material for RCAC's HPC clusters and storag
 ## Environment & working rules
 
 - **Setup — one supported way: a `uv`-managed virtualenv synced from `requirements.txt`.** Do
-  **not** run `mkdocs` or the factory scripts against the system Python (it lacks the pinned deps).
+  **not** run `zensical` or the factory scripts against the system Python (it lacks the pinned deps).
   This bootstrap is idempotent — safe to re-run to resync:
   ```bash
   # uv-first (recommended):
@@ -39,7 +40,7 @@ blog articles, and workshop/training material for RCAC's HPC clusters and storag
   #   .venv/bin/python -m pip install -r requirements.txt
   ```
   Then **invoke every tool through `.venv/bin/…` — no `activate` needed** (this explicit form is
-  unambiguous and is what the factory scripts and `verify:` gates assume): `.venv/bin/mkdocs …`,
+  unambiguous and is what the factory scripts and `verify:` gates assume): `.venv/bin/zensical …`,
   `.venv/bin/python …`. The project is `requirements.txt`-managed — there is no `pyproject.toml`
   and no `uv.lock`.
 - **Always run tooling from the repo root** (and via `.venv/bin/`). The macros module (`main.py`)
@@ -58,10 +59,10 @@ blog articles, and workshop/training material for RCAC's HPC clusters and storag
 
 ```bash
 # All tooling runs through the uv-synced .venv (see Setup) — no activation needed.
-.venv/bin/mkdocs serve                     # local preview at http://localhost:8000
-.venv/bin/mkdocs serve -a localhost:8080   # custom port
-.venv/bin/mkdocs build                     # build the static site into ./site (gitignored)
-.venv/bin/mkdocs build --strict            # promote link/nav warnings to errors — USE THIS to verify (CI does not)
+.venv/bin/zensical serve                     # local preview at http://localhost:8000
+.venv/bin/zensical serve -a localhost:8080   # custom port
+.venv/bin/zensical build                     # build the static site into ./site (gitignored; cache in ./.cache)
+.venv/bin/zensical build --clean 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py   # USE THIS to verify
 
 cd tools && make                           # regenerate the software & dataset catalogs (see Automation)
 .venv/bin/python tools/generate_breadcrumbs.py   # regenerate docs/assets/data/breadcrumbs.json after a nav change
@@ -70,9 +71,10 @@ cd tools && make                           # regenerate the software & dataset c
 docker build -f Dockerfile.geddes-prod -t rcac-docs-prod:local . && docker run --rm -p 8080:80 rcac-docs-prod:local
 ```
 
-**Stack:** MkDocs 1.6.1 · Material for MkDocs 9.6.16 (custom_dir `overrides`) · Python 3.11 in
-the prod image · pinned in `requirements.txt`. Plugins: `search`, `blog`, `tags`,
-`git-revision-date-localized`, `rss`, `macros` (see `main.py`). Markdown extensions: `toc`
+**Stack:** Zensical 0.1.6 (zensical-ui 0.0.45 templates, `theme.variant: classic`, custom_dir
+`overrides`) · Python 3.11 in the prod image · pinned in `requirements.txt`. Config stays in
+`mkdocs.yml`. Plugins (Zensical's native re-implementations, not the MkDocs packages): `search`,
+`blog`, `tags`, `git-revision-date-localized`, `rss`, `macros` (see `main.py`). Markdown extensions: `toc`
 (permalink), `tables`, `attr_list`, `md_in_html`, `admonition`, and `pymdownx.*` (`details`,
 `blocks.caption`, `emoji`, `snippets`, `highlight`, `inlinehilite`, `superfences`, `tabbed`).
 
@@ -80,7 +82,7 @@ the prod image · pinned in `requirements.txt`. Plugins: `search`, `blog`, `tags
 
 | Path | Responsibility |
 |------|----------------|
-| `docs/` | All published content (the only directory MkDocs builds). |
+| `docs/` | All published content (the only directory the site build reads). |
 | `docs/userguides/<cluster>/` | Per-cluster/storage guides (anvil, gautschi, gilbreth, negishi, scholar, geddes, hammer; storage: depot, fortress, boxfolder, reedfolder). Consistent chapter set across clusters. |
 | `docs/blog/posts/` | Blog posts (Material blog plugin); authors in `docs/blog/.authors.yml`. |
 | `docs/software/`, `docs/datasets/` | **Auto-generated** catalog pages (see Automation) — do not hand-edit. |
@@ -88,11 +90,11 @@ the prod image · pinned in `requirements.txt`. Plugins: `search`, `blog`, `tags
 | `docs/snippets/` | Reusable includes (`--8<--`); `exclude_docs` — not pages. |
 | `docs/assets/` | Images, JS, CSS, data (`assets/data/breadcrumbs.json` is generated), PDFs, fonts. |
 | `mkdocs.yml` | Config, theme, plugins, markdown extensions, and the **manually curated `nav:`**. |
-| `main.py` | `mkdocs-macros` module — the `{{ … }}` macros/snippets (SSH, accounts, Slurm, storage, containers, …). |
-| `overrides/`, `docs/stylesheets/` | Material theme overrides + custom CSS (much of it dev-only a11y layer — see below). |
+| `main.py` | Macros module (Zensical's native `macros`; only `define_env` is called) — the `{{ … }}` macros/snippets (SSH, accounts, Slurm, storage, containers, …). |
+| `overrides/`, `docs/stylesheets/` | Theme overrides (zensical-ui templates + RCAC changes; MiniJinja) + custom CSS (much of it dev-only a11y layer — see below). |
 | `tools/` | Catalog generators (`Makefile`, `generate_*`/`update_*`) and `generate_breadcrumbs.py`. |
 | `modulefiles/` | HPC module files that seed the software-catalog generator. |
-| `hooks/` | MkDocs hooks (`socialmedia.py`, currently disabled in `mkdocs.yml`). |
+| `hooks/` | MkDocs hooks (`socialmedia.py`, disabled; Zensical does not support `hooks:`). |
 | `Dockerfile.geddes-prod`, `k8s/geddes-prod/` | Production image (builder → nginx) and Kubernetes manifests. |
 | `.github/workflows/` | CI/CD (deploy, catalog rebuild, breadcrumbs, branch sync/guard). |
 | **`.agents/`** | The spec-driven **documentation factory** (`docs-*` lifecycle skills + the `docs-harness` self-improvement skill + `factory/` methodology, invariants, style guide, EARS, review rubric, templates, `harness-log.md`, and `bin/` FSM scripts). `.claude` symlinks here. |
@@ -129,7 +131,7 @@ review). The headlines:
 5. **Links relative, assets absolute.**
 6. **Front-matter per archetype** (blog `categories` from the allowed set; `<!-- more -->`).
 7. **Macros/snippets + Jinja escaping.**
-8. **Build integrity** — `mkdocs build --strict` introduces no new warnings **and no build
+8. **Build integrity** — the Zensical build introduces no new warnings **and no build
    errors** vs the baseline (`hammerable: false`).
 9. **Content-level WCAG 2.1 accessibility** (`hammerable: false`).
 10. **Per-cluster parallelism** — keep the shared chapter set/order.
@@ -153,7 +155,7 @@ review). The headlines:
   accepted, the endgame is a deliberate, curated PR of the theme layer — never an automatic merge.
 
 **Deploy chain:** push/merge to `main` → `deploy_to_geddes_prod.yml` builds `Dockerfile.geddes-prod`
-(`python:3.11-slim` → `mkdocs build --verbose` → `nginx:alpine`) and pushes
+(`python:3.11-slim` → `zensical build --clean` → `nginx:alpine`) and pushes
 `ghcr.io/purduercac/rcac-docs-prod:latest` → the in-cluster `rcac-docs-prod-restart` CronJob
 (every 5 min) rolls the deployment (`imagePullPolicy: Always`). Manifests live in `k8s/geddes-prod/`
 (`deployment/service/ingress/cronjob/nginx.conf`).
@@ -168,16 +170,24 @@ review). The headlines:
   regenerates and bot-commits these when `modulefiles/**` or `tools/**` change.
 - **Breadcrumbs** — `python tools/generate_breadcrumbs.py` writes `docs/assets/data/breadcrumbs.json`
   from the nav; `update_breadcrumbs.yml` regenerates and bot-commits it when `mkdocs.yml` changes.
-- **CI is not `--strict`.** The prod build uses `mkdocs build --verbose`, so broken internal links
-  and nav orphans deploy silently. The factory's verify gate runs `--strict` to catch them; see
+- **CI does not gate on warnings.** The prod build is a plain `zensical build`: broken internal
+  links/anchors are only warnings and nav orphans are not reported, so both deploy silently. The
+  factory's verify gate (`strict_check.py`) catches the former; see
   `.agents/factory/strict-baseline.txt` for the known pre-existing warnings.
 
 ## Special features
 
-- **Macros (`main.py`):** `mkdocs-macros` functions for reusable, cluster-variable content —
+- **Macros (`main.py`):** macro functions for reusable, cluster-variable content —
   SSH/keys/X11/ThinLinc, accounts, Slurm overviews, storage/scratch/quota, transfers
   (scp/sftp/globus/htar/hsi), containers (apptainer/biocontainers/rocm), compile, recovery, etc.
-  Read `main.py` for the current list and signatures before hardcoding anything.
+  Read `main.py` for the current list and signatures before hardcoding anything. Zensical renders
+  each page in a fresh macros environment and never calls `on_post_page_macros`/`on_pre_page_macros`
+  hooks — page-level post-processing belongs in a theme partial (see `overrides/partials/hubzero-status.html`).
+- **Templates are MiniJinja, not Jinja2.** No Python method calls in `overrides/` (use tests such
+  as `x is startingwith "y"`), and chained lookups on an undefined value error out instead of
+  being falsy — guard with `is defined`. Zensical pages have no `page.file` or `page.is_homepage`
+  (use `page.url == ""`). When upgrading Zensical, re-diff each override against the new
+  `zensical_ui/templates` file and re-apply the RCAC changes.
 - **Theme:** Purdue branding, light/dark/auto palette, custom CSS in `docs/stylesheets/extra.css`,
   custom JS in `docs/assets/js/` (tablefilter, breadcrumbs, external-links, outage-widget).
 - **Analytics & feedback:** Google Analytics; a thumbs up/down page-feedback widget.
@@ -199,8 +209,8 @@ review). The headlines:
   `[harness]` commits, logged in `factory/harness-log.md`). It never auto-weakens a `hammerable:false`
   gate and never writes findings itself. See methodology.md → "The self-improvement loop".
 - **Verify by rendering, not asserting.** After a change, run
-  `.venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py` (no new
-  warnings **and no build errors**), confirm the page is in `nav:`, and `.venv/bin/mkdocs serve` to
+  `.venv/bin/zensical build --clean 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py` (no new
+  warnings **and no build errors**), confirm the page is in `nav:`, and `.venv/bin/zensical serve` to
   eyeball the render — the concurrency and link/nav behavior are where documentation bugs hide.
 - **Put content where it belongs:** new pages under `docs/…` + a `nav:` entry; cluster-variable
   content via `main.py` macros (extend the macro, don't fork the prose); generated catalogs via

@@ -123,7 +123,7 @@ file in **after** — so literal `{{ … }}` / `{% … %}` in the included file 
 cannot break the build (pasting the same body directly would need `{% raw %}…{% endraw %}` and
 duplicates the content). One on-disk file = one source of truth, syntax-highlighted, copyable.
 **Footgun:** `pymdownx.snippets` runs with `check_paths: false`, so a **mistyped include path fails
-silently** — an empty code block, and `--strict` does *not* warn. Always eyeball the render (or grep
+silently** — an empty code block, and the build does *not* warn. Always eyeball the render (or grep
 the built `site/` for a known token) after adding one.
 
 **Code blocks** — always tag the language; show interactive prompts with `$`. Extras:
@@ -155,7 +155,7 @@ Simple Icons (`:simple-nvidia:`), octicons for arrows.
 ## Links & assets
 
 - **Page-to-page links: relative** (`[Overview](overview.md)`, `[Back](../index.md)`) so
-  `--strict` validates them. Getting `../` depth wrong is the #1 broken-link bug — count
+  the build gate validates them. Getting `../` depth wrong is the #1 broken-link bug — count
   directory levels carefully.
 - **Static assets: absolute** site-root (`![Cluster](/assets/images/userguides/gautschi/rack.png)`).
   Add a title where useful: `![alt](/assets/…/plot.png "Sine and Cosine")`.

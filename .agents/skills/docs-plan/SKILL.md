@@ -8,7 +8,7 @@ description: >-
   (see .agents/factory/methodology.md).
 disable-model-invocation: true
 argument-hint: "[appetite small|big] [skip research] [status]"
-allowed-tools: Read, Write, Edit, Grep, Glob, Agent, AskUserQuestion, WebSearch, WebFetch, Bash(git status *), Bash(git branch *), Bash(git rev-parse *), Bash(git log *), Bash(git add *), Bash(git commit *), Bash(uv *), Bash(.venv/bin/python *), Bash(.venv/bin/mkdocs *), Bash(.venv/bin/python .agents/factory/bin/*), Bash(python3 -c *)
+allowed-tools: Read, Write, Edit, Grep, Glob, Agent, AskUserQuestion, WebSearch, WebFetch, Bash(git status *), Bash(git branch *), Bash(git rev-parse *), Bash(git log *), Bash(git add *), Bash(git commit *), Bash(uv *), Bash(.venv/bin/python *), Bash(.venv/bin/zensical *), Bash(.venv/bin/python .agents/factory/bin/*), Bash(python3 -c *)
 ---
 
 # docs-plan — research → PLAN → TECH
@@ -36,7 +36,7 @@ bracket the design so it can't drift from the constitution.
   uv pip install -q -r requirements.txt --python .venv/bin/python
   # fallback without uv: [ -x .venv/bin/python ] || python3 -m venv .venv; .venv/bin/python -m pip install -q -r requirements.txt
   ```
-  Confirm it works: `.venv/bin/python -c "import yaml, mkdocs"`.
+  Confirm it works: `.venv/bin/python -c "import yaml, zensical"`.
 - Read `spec/{slug}/GOAL.md`, `.agents/factory/invariants.md`, `.agents/factory/style-guide.md`,
   and `AGENTS.md`. GOAL.md must be committed with **no unresolved `[NEEDS CLARIFICATION]`** — if any
   remain, STOP and return to `/docs-feature`.
@@ -80,7 +80,7 @@ Research is the one place we parallelize; drafting never is.
 From `.agents/factory/templates/PLAN.md`: summary; design at the right altitude (archetype, page
 structure/outline, exact `nav:` placement, macros/snippets to reuse, assets, cross-links, a11y
 plan); a **requirement → design map** covering every R-ID; rabbit holes resolved; risks/open
-questions; and a **verification strategy** that seeds each phase's `verify:` (the `--strict` gate
+questions; and a **verification strategy** that seeds each phase's `verify:` (the build gate
 plus nav/front-matter/render checks).
 
 ## Step 5 — Invariant gate #2 (post-design)
@@ -104,7 +104,7 @@ cross-cutting section has no single `resource`), then dependent pages, then a fi
   `true` for genuinely independent sibling pages that touch no shared surface. When unsure, `false`.
 - **`verify:` is hand-written YAML — the #1 FSM-corruption risk.** Quote the whole value and keep
   single-quotes *inside* it (it contains pipes/colons). Vetted recipe:
-  `".venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py && grep -q '<page>.md' mkdocs.yml"`
+  `".venv/bin/zensical build --clean 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py && grep -q '<page>.md' mkdocs.yml"`
   — for a page embedding a verbatim `--8<--` file, append `&& grep -rq '<sentinel>' site/<path>/`
   (the gate cannot see a silently-empty include).
 - **Phase-count circuit-breaker:** more than ~8 phases usually means the GOAL is too big — flag it to

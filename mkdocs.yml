@@ -8,6 +8,8 @@ edit_uri: edit/main/docs/
 
 theme:
   name: material
+  # Zensical: the classic (Material for MkDocs) look; docs/stylesheets/*.css target it.
+  variant: classic
   logo: assets/purdue.png
   favicon: assets/purdue_favicon.png
   custom_dir: overrides
@@ -56,6 +58,8 @@ extra_javascript:
   - assets/js/breadcrumbs.js
   - assets/js/external-links.js
   - assets/js/a11y.js
+  - assets/js/outage-widget.js
+  - assets/js/workshop-banner.js
 
 plugins:
   - search
@@ -929,8 +933,8 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.blocks.caption
   - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
   - pymdownx.snippets
   - pymdownx.highlight:
       anchor_linenums: true

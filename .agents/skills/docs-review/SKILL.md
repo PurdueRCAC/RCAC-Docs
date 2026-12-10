@@ -4,7 +4,7 @@ description: >-
   Adversarial QA of a completed documentation branch. Delegates the correctness pass to a FRESH
   reviewer subagent that sees only GOAL.md + the branch diff + the invariants + the style guide + the
   runnable repo — NOT PLAN.md/TECH.md (avoids grading-its-own-homework). The reviewer verifies by
-  building (mkdocs --strict), rendering, and checking links/nav/front-matter/a11y; classifies each
+  building (zensical build gate), rendering, and checking links/nav/front-matter/a11y; classifies each
   finding CONFIRMED (machine-checked) or PLAUSIBLE (HPC accuracy / prose a11y → human). CONFIRMED
   findings loop back to /docs-draft; high-impact files force a human gate. Fourth step of the
   documentation factory (see .agents/factory/review-rubric.md).
@@ -34,7 +34,7 @@ Spawn a fresh `Agent` (general-purpose) given **inline, ONLY**:
 - the full text of `.agents/factory/invariants.md`, `.agents/factory/review-rubric.md`,
   `.agents/factory/style-guide.md`, and `.agents/factory/strict-baseline.txt`;
 - instructions to work in the runnable repo (project env active) and **verify by executing**:
-  `.venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py`, `mkdocs serve`
+  `.venv/bin/zensical build --clean 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py`, `zensical serve`
   + view changed pages, nav/front-matter/a11y checks;
 - an explicit instruction to **NOT read `PLAN.md`, `TECH.md`, `research/`, or `META.md`** (the last
   can leak author intent and would break blindness).

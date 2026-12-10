@@ -1,103 +1,41 @@
 # main.py
-
-import re as _re
+# Naming conventions for variables in `main.py`:
+# - `resource`: name for cluster (lower case), e.g. `gilbreth`
+# {resource.title()} will transform this to title case, e.g. `Gilbreth`
 
 # HUBzero pages (docs/hubzero/**): the review-status banner and stamp are
-# rendered from front-matter `hubzero.status`, so maintainers change a page's
-# status by editing one field. The wording mirrors hubzero-cms
-# gh-pages/build_site.py (build_status_banner / build_review_stamp).
-# See spec/hubzero-docs/research/04-importer-design.md.
-HUBZERO_VERSION = "2.4"
-_HZ_FENCE = _re.compile(r"^\s*(`{3,}|~{3,})")
-
-
-def _hubzero_banner(hz):
-    status = str(hz.get("status", "")).strip()
-    if status in ("imported", "merged"):
-        source = str(hz.get("source", "")).strip()
-        link = source if source.startswith(("http://", "https://")) else "https://help.hubzero.org"
-        text = (f"This page was imported from [help.hubzero.org]({link}) and has not been "
-                f"checked against Hubzero {HUBZERO_VERSION}.")
-        modified = str(hz.get("modified", "")).strip()
-        if modified[:4].isdigit():
-            text += f" It was last edited there in {modified[:4]}."
-        if str(hz.get("source-state", "")).strip() == "unpublished":
-            text += " It was never published there, so read it as a draft."
-        merged_from = str(hz.get("merged-from", "")).strip()
-        if merged_from:
-            text += f" It exists only in the {merged_from} documentation and was merged in from there."
-        return f'!!! warning "Not yet reviewed"\n    {text}\n'
-    if status == "draft":
-        return '!!! warning "Draft"\n    This page is still being written.\n'
-    return ""
-
-
-def _hubzero_stamp(hz):
-    status = str(hz.get("status", "")).strip()
-    against = str(hz.get("reviewed-against", "")).strip()
-    when = str(hz.get("reviewed", "")).strip()
-    if status == "generated":
-        return f"*Generated from the source tree{f' at `{against}`' if against else ''}.*\n"
-    if status in ("reviewed", "rewritten"):
-        lead = "Reviewed" if status == "reviewed" else "Rewritten and checked"
-        text = lead + (f" against `{against}`" if against else "") + (f" on {when}" if when else "")
-        return f"*{text}.*\n"
-    return ""
-
-
-def on_post_page_macros(env):
-    """Add the HUBzero review-status banner (after the H1) and stamp (at the end)."""
-    page = getattr(env, "page", None)
-    hz = (getattr(page, "meta", None) or {}).get("hubzero")
-    if not isinstance(hz, dict):
-        return
-    banner, stamp = _hubzero_banner(hz), _hubzero_stamp(hz)
-    if not banner and not stamp:
-        return
-    lines = env.markdown.split("\n")
-    if banner:
-        at, fence = 0, None
-        for i, line in enumerate(lines):
-            m = _HZ_FENCE.match(line)
-            if m:
-                fence = None if fence and m.group(1)[0] == fence else (fence or m.group(1)[0])
-            elif fence is None and line.startswith("# "):
-                at = i + 1
-                break
-        lines[at:at] = ["", *banner.rstrip("\n").split("\n"), ""]
-    text = "\n".join(lines).rstrip("\n") + "\n"
-    if stamp:
-        text += "\n" + stamp
-    env.markdown = text
+# rendered by the theme from front-matter `hubzero.status`; see
+# overrides/partials/hubzero-status.html. (They used to be added here by an
+# `on_post_page_macros` hook, which Zensical's native macros do not call.)
 
 
 def define_env(env):
-    @env.macro
-    def login_snippet(host,cluster):
-        return f"""
-**Logging In**
+#     @env.macro
+#     def login_snippet(host,cluster):
+#         return f"""
+# **Logging In**
 
-{cluster} accepts standard SSH connections with public keys-based authentication to {host} using your {cluster} username:
+# {cluster} accepts standard SSH connections with public keys-based authentication to {host} using your {cluster} username:
 
-**SSH Login**
-```bash
-$ ssh -l my-username {host}
-```
-"""
+# **SSH Login**
+# ```bash
+# $ ssh -l my-username {host}
+# ```
+# """
 
-    @env.macro
-    def account_snippet(host,cluster):
-        return f"""
-**Get an account on {cluster} cluster**
+#     @env.macro
+#     def account_snippet(host,cluster):
+#         return f"""
+# **Get an account on {cluster} cluster**
 
-Contact RCAC help to get your account set on `{host}`.
-"""
+# Contact RCAC help to get your account set on `{host}`.
+# """
     @env.macro
     def ssh_keys_snippet(resource):
         return f"""
 ### SSH Keys general overview
 
-To connect to {resource} using SSH keys, you must follow three high-level steps:
+To connect to {resource.title()} using SSH keys, you must follow three high-level steps:
 
 1. Generate a key pair consisting of a private and a public key on your local machine.
 2. Copy the public key to the cluster and append it to `$HOME/.ssh/authorized_keys` file in your account.
@@ -110,11 +48,11 @@ Detailed steps for different operating systems and specific SSH client softwares
 1. Run `ssh-keygen` in a terminal on your local machine. You may supply a filename and a passphrase for protecting your private key, but it is not mandatory. To accept the default settings, press Enter without specifying a filename.
 
     !!! note
-        If you do not protect your private key with a passphrase, anyone with access to your computer could SSH to your account on {resource}.
+        If you do not protect your private key with a passphrase, anyone with access to your computer could SSH to your account on {resource.title()}.
 
 2. By default, the key files will be stored in `~/.ssh/id_rsa` and `~/.ssh/id_rsa.pub` on your local machine.
 
-3. Copy the contents of the public key into `$HOME/.ssh/authorized_keys` on the cluster with the following command. When asked for a password, type your password followed by "`,push`". Your Purdue Duo client will receive a notification to approve the login.
+3. Copy the contents of the public key into `$HOME/.ssh/authorized_keys` on the cluster with the following command. When asked for a password, type your Purdue password. Your Purdue MFA client will receive a notification to approve the login.
 
     ```bash
     ssh-copy-id -i ~/.ssh/id_rsa.pub username@{resource}.rcac.purdue.edu
@@ -165,7 +103,7 @@ Windows SSH Instructions
     Use the **Save private key** button to save the private key, e.g. `Documents\SSH_Keys\mylaptop_private_key.ppk`. When saving the private key, you can also choose a reminder comment, as well as an optional passphrase to protect your key, as shown in the image below. 
     
     !!! note
-        If you do not protect your private key with a passphrase, anyone with access to your computer could SSH to your account on {resource}.
+        If you do not protect your private key with a passphrase, anyone with access to your computer could SSH to your account on {resource.title()}.
 
     <figure style="text-align: center;">
         ![PuTTY Key Generator form with the passphrase and comment fields highlighted](/assets/images/userguides/keygen2.png)
@@ -185,14 +123,14 @@ Windows SSH Instructions
 
     Navigate back to *"Session"* on the left panel. Highlight *"Default Settings"* and click the "Save" button to ensure the change in place.
 
-4. Connect to the cluster. When asked for a password, type your password followed by "`,push`". Your Purdue Duo client will receive a notification to approve the login. Copy the contents of public key from *PuTTYgen* as shown below and paste it into `$HOME/.ssh/authorized_keys`. Please double-check that your text editor did not wrap or fold the pasted value (it should be one very long line).
+4. Connect to the cluster. When asked for a password, type your Purdue password. Your Purdue MFA client will receive a notification to approve the login. Copy the contents of public key from *PuTTYgen* as shown below and paste it into `$HOME/.ssh/authorized_keys`. Please double-check that your text editor did not wrap or fold the pasted value (it should be one very long line).
 
     <figure style="text-align: center;">
         ![PuTTY Key Generator form with the generated key highlighted](/assets/images/userguides/keygen4.png)
         <figcaption>The "Public key" will look like a long string of random letters and numbers in a text box at the top of the window.</figcaption>
     </figure>
 
-5. Test by connecting to the cluster. If successful, you will **not** be prompted for a password or receive a Duo notification. If you protected your private key with a passphrase in step 2, you **will** instead be prompted to enter your chosen passphrase when connecting.
+5. Test by connecting to the cluster. If successful, you will **not** be prompted for a password or receive a MFA notification. If you protected your private key with a passphrase in step 2, you **will** instead be prompted to enter your chosen passphrase when connecting.
 
 """
     
@@ -246,26 +184,26 @@ The native ThinLinc client will offer the best experience especially over off-ca
 
 * Download the ThinLinc client from the [ThinLinc website](https://www.cendio.com/thinlinc/download).
 * Start the ThinLinc client on your computer.
-* In the client's login window, use `desktop.{resource}.rcac.purdue.edu` as the Server. Use your Purdue Career Account username and password, but append "`,push`" to your password.
+* In the client's login window, use `desktop.{resource}.rcac.purdue.edu` as the Server. Use your Purdue Career Account username and password.
 * Click the Connect button.
-* Your Purdue Login Duo will receive a notification to approve your login.
-* Continue to following section on connecting to {resource} from ThinLinc.
+* Your Purdue Login MFA will receive a notification to approve your login.
+* Continue to following section on connecting to {resource.title()} from ThinLinc.
 
 ### Using ThinLinc through your web browser
 
 The ThinLinc service can be accessed from your web browser as a convenience to installing the native client. This option works with no set up and is a good option for those on computers where you do not have privileges to install software. All that is required is an up-to-date web browser. Older versions of Internet Explorer may not work.
 
 * Open a web browser and navigate to [`desktop.{resource}.rcac.purdue.edu`.](https://desktop.{resource}.rcac.purdue.edu).
-* Log in with your Purdue Career Account username and password, but append "`,push`" to your password.
+* Log in with your Purdue Career Account username and password.
 * You may safely proceed past any warning messages from your browser.
-* Your Purdue Login Duo will receive a notification to approve your login.
-* Continue to the following section on connecting to {resource} from ThinLinc.
+* Your Purdue Login MFA will receive a notification to approve your login.
+* Continue to the following section on connecting to {resource.title()} from ThinLinc.
 
-### Connecting to {resource} from ThinLinc
+### Connecting to {resource.title()} from ThinLinc
 
 * Once logged in, you will be presented with a remote Linux desktop running directly on a cluster front-end.
 * Open the terminal application on the remote desktop.
-* Once logged in to the {resource} head node, you may use graphical editors, debuggers, software like Matlab, or run graphical interactive jobs. For example, to test the X forwarding connection issue the following command to launch the graphical editor `gedit`:
+* Once logged in to the {resource.title()} head node, you may use graphical editors, debuggers, software like Matlab, or run graphical interactive jobs. For example, to test the X forwarding connection issue the following command to launch the graphical editor `gedit`:
 
   ```
   $ gedit
@@ -300,7 +238,10 @@ The ThinLinc service can be accessed from your web browser as a convenience to i
     </figure>
 
   * Click OK to return to the ThinLinc Client login window. You should now see a Key field in place of the Password field.
-  * In the Key field, type the path to your locally stored private key or click the `...` button to locate and select the key on your local system. **Note:** If *PuTTY* is used to generate the SSH Key pairs, please choose the private key in the openssh format.
+  * In the Key field, type the path to your locally stored private key or click the `...` button to locate and select the key on your local system. 
+      
+    !!! note
+        If *PuTTY* is used to generate the SSH Key pairs, please choose the private key in the openssh format.
 
     <figure style="text-align: center;">
         ![ThinLinc Options window](/assets/images/userguides/thinlinc3.png)
@@ -309,29 +250,29 @@ The ThinLinc service can be accessed from your web browser as a convenience to i
 """
     
     @env.macro
-    def slurm_general_overview(host, hostname):
+    def slurm_general_overview(resource):
         return f"""
 ## Overview / Slurm Basics
 
-{hostname.title()} uses the [Slurm Workload Manager](https://slurm.schedmd.com/) for job scheduling and management. With Slurm, a user requests resources and submits a job to a queue. The system takes jobs from queues, allocates the necessary compute nodes, and executes them.
+{resource.title()} uses the [Slurm Workload Manager](https://slurm.schedmd.com/) for job scheduling and management. With Slurm, a user requests resources and submits a job to a queue. The system takes jobs from queues, allocates the necessary compute nodes, and executes them.
 
-!!! note "SSHing into {hostname.title()} lands on login node"
-    Users will typically SSH to {hostname.title()} (`<username>@{host}`) but note this lands you on a **login node**. Slurm should always be used to submit work as a job rather than running jobs directly on a login node.
+!!! note "SSHing into {resource.title()} lands on login node"
+    Users will typically SSH to {resource.title()} (`<username>@{resource}.rcac.purdue.edu`) but note this lands you on a **login node**. Slurm should always be used to submit work as a job rather than running jobs directly on a login node.
 
-On { hostname.title() }, you do not run programs directly on the system. Instead, you submit jobs to a queue. A queue is simply a waiting line for computing resources. When you submit a job, you tell the scheduler:
+On {resource.title()}, you do not run programs directly on the system. Instead, you submit jobs to a queue. A queue is simply a waiting line for computing resources. When you submit a job, you tell the scheduler:
 
 - How many resources you need (cores, GPUs, memory, etc.)
 - How long the job will run
 - What type of hardware you need
 
-!!! warning "Running jobs on login node is against {hostname.title()} policy"
-    All users share the login nodes, and running anything but the smallest test job will negatively impact everyone's ability to use {hostname.title()}.
+!!! warning "Running jobs on login node is against {resource.title()} policy"
+    All users share the login nodes, and running anything but the smallest test job will negatively impact everyone's ability to use {resource.title()}.
 
 The scheduler places your job in the appropriate queue and runs it when the requested resources become available. Different queues exist because different types of jobs have different needs. For example, some jobs need GPUs, some need large memory, and some only run for a short time. Separating these helps the system run efficiently and fairly for everyone.
 """
     
     @env.macro
-    def slurm_general_jobs(host, hostname):
+    def slurm_general_jobs(resource):
         return f"""
 
 ### Job Submission Script
@@ -402,7 +343,7 @@ $ sbatch --nodes=1 --ntasks=1 -t 1:30:00 myjobsubmissionfile
 
 **Multi-Node Jobs**
 
-Each compute node in { hostname.title() } has 128 processor cores. In some cases, you may want to request multiple nodes. To utilize multiple nodes, you will need to have a program or code that is specifically programmed to use multiple nodes such as with MPI. Simply requesting more nodes will not make your work go faster. Your code must utilize all the cores to support this ability. To request 2 compute nodes with 256 tasks:
+Each compute node in {resource.title()} has 128 processor cores. In some cases, you may want to request multiple nodes. To utilize multiple nodes, you will need to have a program or code that is specifically programmed to use multiple nodes such as with MPI. Simply requesting more nodes will not make your work go faster. Your code must utilize all the cores to support this ability. To request 2 compute nodes with 256 tasks:
 
 ```shell-session
 
@@ -495,7 +436,7 @@ $ scontrol release job  myjobid
 """
     
     @env.macro
-    def sftp_snippet(hostname):
+    def sftp_snippet(resource):
         return f"""
 *SFTP* (Secure File Transfer Protocol) is a reliable way of transferring files between two machines. SFTP is available as a protocol choice in some graphical file transfer programs and also as a command-line program on most Linux, Unix, and Mac OS X systems. SFTP has more features than SCP and allows for other operations on remote files, remote directory listing, and resuming interrupted transfers. Command-line SFTP cannot recursively copy directory contents; to do so, try using SCP or graphical SFTP client.
 
@@ -503,7 +444,7 @@ Command-line usage:
 
 ```
 
-$ sftp -B buffersize USERNAME@{ hostname }.rcac.purdue.edu
+$ sftp -B buffersize USERNAME@{resource}.rcac.purdue.edu
 
       (to a remote system from local)
 sftp> put sourcefile somedir/destinationfile
@@ -535,49 +476,49 @@ Mac OS X:
 """
     
     @env.macro
-    def scp_snippet(hostname):
+    def scp_snippet(resource):
         return f"""
 **SCP (Secure CoPy)** is a simple way of transferring files between two machines that use the SSH protocol. SCP is available
 as a protocol choice in some graphical file transfer programs and also as a command line program on most Linux, Unix, and Mac OS X
 systems. SCP can copy single files, but will also recursively copy directory contents if given a directory name. An SSH key is
-required for SCP. Following is an example of transferring `test.txt` file from { hostname.title() } home directory to your local
+required for SCP. Following is an example of transferring `test.txt` file from {resource.title()} home directory to your local
 machine, make sure to use your username `USERNAME`:
 
 ```
-localhost> scp USERNAME@{ hostname }.rcac.purdue.edu:/home/USERNAME/test.txt .
+localhost> scp USERNAME@{resource}.rcac.purdue.edu:/home/USERNAME/test.txt .
 Warning: Permanently added the xxxxxxx host key for IP address 'xxx.xxx.xxx.xxx' to the list of known hosts.
 test.txt                                                                    100%    0     0.0KB/s   00:00
 ```
 """
     
     @env.macro
-    def accounts_md_snippet(host,cluster):
+    def accounts_md_snippet(resource):
         return f"""
-# Accounts on {cluster}
+# Accounts on {resource.title()}
 ### Obtaining an Account
 
-To obtain an account, you must be part of a research group which has purchased access to {cluster}. Refer to the [Accounts / Access](https://www.rcac.purdue.edu/account/request) page for more details on how to request access.
+To obtain an account, you must be part of a research group which has purchased access to {resource.title()}. Refer to the [Accounts / Access](https://www.rcac.purdue.edu/account/request) page for more details on how to request access.
 
 !!! note
-    External (non-Purdue) collaborators can be granted access to {cluster}, provided the collaborator has a valid Purdue career account. If the collaborator does not have a Purdue career account, a current Purdue faculty or staff member must file a [Request for Privileges (R4P)](https://www.purdue.edu/apps/account/r4p) to have the career account created.
+    External (non-Purdue) collaborators can be granted access to {resource.title()}, provided the collaborator has a valid Purdue career account. If the collaborator does not have a Purdue career account, a current Purdue faculty or staff member must file a [Request for Privileges (R4P)](https://www.purdue.edu/apps/account/r4p) to have the career account created.
 
-## Logging In To {cluster}
-There are several ways to login to {cluster}:
+## Logging In To {resource.title()}
+There are several ways to login to {resource.title()}:
 
 ### Thinlinc web client
-One can login to the {cluster} front-end with a full desktop environment via the [Thinlinc web client](https://desktop.{host}).
+One can login to the {resource.title()} front-end with a full desktop environment via the [Thinlinc web client](https://desktop.{resource}.rcac.purdue.edu).
 
 !!! important
-    Your full password,push Duo passphrase is needed to trigger the Duo notification that is sent to your phone for approval.
+    Your full password is needed to trigger the MFA notification that is sent to your phone for approval.
 
 ### Gateway / OnDemand
-One can login to {cluster}'s [Gateway](https://gateway.{host}) to manage files in your home/scratch/depot directories and start Slurm jobs for supported OnDemand applications.
+One can login to {resource.title()}'s [Gateway](https://gateway.{resource}.rcac.purdue.edu) to manage files in your home/scratch/depot directories and start Slurm jobs for supported OnDemand applications.
 
 ### SSH
 *Secure Shell* or *SSH* is a way of establishing a secure connection between two computers. It uses public-key cryptography to authenticate the user with the remote computer and to establish a secure connection. Its usual function involves logging in to a remote machine and executing commands. There are many SSH clients available for all operating systems.
 
 !!! note
-    {cluster} supports either Purdue's Duo two-factor authentication or SSH keys.
+    {resource.title()} supports either Purdue's MFA two-factor authentication or SSH keys.
 
 #### SSH Client Software
 Linux / Solaris / AIX / HP-UX / Unix:
@@ -590,21 +531,22 @@ Microsoft Windows:
 
 Mac OS X:
 
-- The `ssh` command is pre-installed. You may start a local terminal window from "Applications->Utilities". Log in by typing the command `ssh username@{host}`.
+- The `ssh` command is pre-installed. You may start a local terminal window from "Applications->Utilities". Log in by typing the command `ssh username@{resource}.rcac.purdue.edu`.
 
 !!! important
-    When prompted to enter a password, enter your Purdue career account password **followed by "**`,push` **"**. Your Duo app will then receive a notification to approve the login.
+    When prompted to enter a password, enter your Purdue career account password. Your MFA app will then receive a notification to approve the login.
 """
     
-    @env.macro
-    def todo_file_recovery_snippet(host, hostname):
-        return f"""
+#     @env.macro
+#     def todo_file_recovery_snippet(host, hostname):
+#         return f"""
 
-"""
+# """
+
     @env.macro
-    def module_system(cluster):
+    def module_system(resource):
         return f"""
-The {cluster} cluster uses **Lmod** to manage the user environment, so users have access to the necessary software packages and versions to conduct their research activities. The associated `module` command can be used to load applications and compilers, making the corresponding libraries and environment variables automatically available in the user environment.
+The {resource.title()} cluster uses **Lmod** to manage the user environment, so users have access to the necessary software packages and versions to conduct their research activities. The associated `module` command can be used to load applications and compilers, making the corresponding libraries and environment variables automatically available in the user environment.
 
 Lmod is a hierarchical module system, meaning a module can only be loaded after loading the necessary compilers and MPI libraries that it depends on. This helps avoid conflicting libraries and dependencies being loaded at the same time. A list of all available modules on the system can be found with the `module spider` command:
 
@@ -648,7 +590,7 @@ $ module spider intel/19.1.3.304 # additional details on a specific module
       Intel Parallel Studio.
 ```
 
-When users log into {cluster}, a default compiler (GCC), MPI libraries (OpenMPI), and runtime environments (e.g., Cuda on GPU-nodes) are automatically loaded into the user environment. It is recommended that users explicitly specify which modules and which versions are needed to run their codes in their job scripts via the `module load` command. Users are advised not to insert `module load` commands in their bash profiles, as this can cause issues during initialization of certain software (e.g. Thinlinc).
+When users log into {resource.title()}, a default compiler (GCC), MPI libraries (OpenMPI), and runtime environments (e.g., Cuda on GPU-nodes) are automatically loaded into the user environment. It is recommended that users explicitly specify which modules and which versions are needed to run their codes in their job scripts via the `module load` command. Users are advised not to insert `module load` commands in their bash profiles, as this can cause issues during initialization of certain software (e.g. Thinlinc).
 
 When users load a module, the module system will automatically replace or deactivate modules to ensure the packages you have loaded are compatible with each other. Following example shows that the module system automatically unload the default Intel compiler version to a user-specified version:
 
@@ -666,7 +608,7 @@ The following have been reloaded with a version change:
   1) intel/19.0.5.281 => intel/19.1.3.304
 ```
 
-Most modules on {cluster} include extensive help messages, so users can take advantage of the `module help APPNAME` command to find information about a particular application or module. Every module also contains two environment variables named `$RCAC_APPNAME_ROOT` and `$RCAC_APPNAME_VERSION` identifying its installation prefix and its version. This information can be found by `module show APPNAME`. Users are encouraged to use generic environment variables such as CC, CXX, FC, MPICC, MPICXX etc. available through the compiler and MPI modules while compiling their code.
+Most modules on {resource.title()} include extensive help messages, so users can take advantage of the `module help APPNAME` command to find information about a particular application or module. Every module also contains two environment variables named `$RCAC_APPNAME_ROOT` and `$RCAC_APPNAME_VERSION` identifying its installation prefix and its version. This information can be found by `module show APPNAME`. Users are encouraged to use generic environment variables such as CC, CXX, FC, MPICC, MPICXX etc. available through the compiler and MPI modules while compiling their code.
 
 **Some other common module commands:**
 
@@ -694,57 +636,165 @@ To display information about a specified module, including environment changes, 
 $ module show mymodulename
 ```
 """
-    # Below are two sample snippets for contionally changing content based on cluster.
-    @env.macro
-    def storage_conditonal(cluster):
-        paths = {
-            "anvil": {
-                "home":    "/home/x-username",
-                "scratch": "/anvil/scratch/x-username",
-                "project": "/anvil/projects/tdm/username",
-            },
-            "gautschi": {
-                "home":    "/home/username",
-                "scratch": "/scratch/gautschi/username",
-                "depot": "/depot/mylab/username",
-            },
-        }
-        p = paths.get(cluster, paths[cluster.lower()])
-        if cluster == "anvil":
-            return f"""
-| Directory | Path |
-|-----------|------|
-| Home      | `{p['home']}` |
-| Scratch   | `{p['scratch']}` |
-| Project   | `{p['project']}` |
-"""
-        elif cluster == "gautschi":
-            return f"""
-| Directory      | Path |
-|----------------|------|
-| Home           | `{p['home']}` |
-| Scratch        | `{p['scratch']}` |
-| Depot (if any) | `{p['depot']}` |
-"""
 
     @env.macro
-    def login_conditonal(cluster):
-        if cluster == "anvil":
-            hostname = "anvil.rcac.purdue.edu"
-            note = "Use your ACCESS username (e.g., `x-myusername`)."
-        elif cluster == "gautschi":
-            hostname = "gautschi.rcac.purdue.edu"
-            note = "Use your Purdue career account username."
+    def scp_file_snippet(resource):
+        with open("docs/snippets/scp.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
 
-        return f"""
-To log in, connect via SSH:
+    @env.macro
+    def ftp_sftp_snippet(resource):
+        with open("docs/snippets/ftp_sftp.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
 
-```bash
-ssh username@{hostname}
-```
+    @env.macro
+    def compile_gpu_snippet(resource):
+        with open("docs/snippets/compile_gpu.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
 
-!!! note
-    {note}
+    @env.macro
+    def htar_snippet(resource):
+        with open("docs/snippets/htar.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
 
-For graphical access, use ThinLinc.
-"""
+    @env.macro
+    def hsi_snippet(resource):
+        with open("docs/snippets/hsi.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def windows_network_drive(resource):
+        with open("docs/snippets/windows_network_drive.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def sharing_snippet(resource):
+        with open("docs/snippets/sharing.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def globus_snippet(resource):
+        with open("docs/snippets/globus.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def environment_variables(resource):
+        with open("docs/snippets/environment_variables.md", "r") as f:
+            content = f.read()
+        return content.replace("{cluster}", resource.lower())
+
+    @env.macro
+    def storage_quota(resource):
+        with open("docs/snippets/storage_quota.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def scratch_space(resource):
+        with open("docs/snippets/scratch_space.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+    
+    @env.macro
+    def apptainer_snippet(resource):
+        with open("docs/snippets/examples/apps/apptainer.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def biocontainers_snippet(resource):
+        with open("docs/snippets/examples/apps/biocontainers.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def rocmcontainers_snippet(resource):
+        with open("docs/snippets/examples/apps/rocmcontainers.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def recover_flost_snippet(resource):
+        with open("docs/snippets/recover_flost.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def recover_mac_snippet(resource):
+        with open("docs/snippets/recover_mac.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def recover_windows_snippet(resource):
+        with open("docs/snippets/recover_windows.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def recover_manual_snippet(resource):
+        with open("docs/snippets/recover_manual.md", "r") as f:
+            content = f.read()
+        return content.replace("{CLUSTER}", resource.title()).replace("{cluster}", resource.lower())
+
+    @env.macro
+    def resource_use(resource):
+        with open("docs/snippets/resourceuse.md", "r") as f:
+            lines = f.readlines()
+        if resource.lower() == "anvil":
+            del lines[4:6]
+        return "".join(lines)
+
+    @env.macro
+    def scratch_purge(resource):
+        with open("docs/snippets/scratchpurge.md", "r") as f:
+            content = f.read()
+        content = content.replace("{cluster}", resource.lower())
+        if resource.lower() == "anvil":
+            content = content.replace("60 days", "30 days")
+        if resource.lower() == "anvil":
+            content = content.replace(
+                "\n**Removal of purge warning emails**\n\nRCAC previously sent warning emails shortly before eligible files were purged from scratch. This notification mechanism is no longer supported and should not be considered an operational safeguard. Users are solely responsible for monitoring and managing their own data in scratch, and data may be deleted due to age at any time, without prior notice.\n\nYou can use the `purgelist` command to see a list of all your files which are currently scheduled for removal:\n\n```bash\n$ purgelist\n\nThe next purge run for scratch file systems is scheduled for Tue Apr 15, 2014.\nThe following files owned by myusername will be removed from /scratch/" + resource.lower() + ":\n\n/scratch/" + resource.lower() + "/myusername/foo\n/scratch/" + resource.lower() + "/myusername/bar\n```\n\nFiles listed by `purgelist` will be permanently removed on the date shown. Deletion of files begins on the morning of the date shown by `purgelist` shortly after midnight. If you need to keep any of these files, please copy them elsewhere. Remember to account for transfer time of your files and do not wait until the last minute to copy files off scratch space.",
+                ""
+            )
+            content = content.replace(
+                "such as Data Depot or Fortress.",
+                "such as your project space."
+            )
+            content = content.replace(
+                "Data Depot is storage suitable for active research data, while Fortress is a large, long-term archival system optimized for data that must be saved but is not accessed or used frequently.",
+                " "
+            )
+            content = content.replace(
+                "(e.g., home directory, Data Depot, or Fortress)",
+                "(e.g., home directory or project space)"
+            )
+            content = content.replace(
+                "Data Depot, project space, or Fortress",
+                "project space"
+            )
+            content = content.replace(
+                "Data Depot or Fortress",
+                "your project space"
+            )
+            content = content.replace(
+                "[Fortress HPSS Archive](https://www.rcac.purdue.edu/storage/fortress)",
+                "your project space"
+            )
+            content = content.replace(
+                " (for example, using hsi, htar, or other transfer tools)",
+                ""
+            )
+            content = content.replace(
+                "and, where available, use tools such as `purgelist` to see which files are currently candidates for removal and proactively move or delete them",
+                "and proactively move or delete old files"
+            )
+        return content

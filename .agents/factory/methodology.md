@@ -84,7 +84,7 @@ open"), retained on merge like an ADR — not a doc to keep updating.
    decisions about voice, structure, and nav. (This factory itself was *researched* in
    parallel and *written* serially, for exactly this reason.)
 4. **Blind, externally-verified review beats self-review.** The reviewer is denied the
-   author's PLAN/TECH rationale and must cite evidence — a `mkdocs build --strict` run, a
+   author's PLAN/TECH rationale and must cite evidence — a build-gate run, a
    rendered page, a resolved link — not an assertion. Enforced by spawning a fresh
    subagent, not by trusting a human to `/clear`.
 5. **Ceremony scales to appetite.** The worst anti-pattern is a uniform heavyweight
@@ -119,15 +119,16 @@ may never trim them to "fit the appetite":
 
 - **HPC technical accuracy** — commands, flags, partition/sub-cluster names, paths, specs.
 - **WCAG 2.1 content-level accessibility** — alt text, heading order, link text, tables.
-- **Build integrity** — `mkdocs build --strict` introduces no new warnings (see below).
+- **Build integrity** — the Zensical build introduces no new warnings (see below).
 
 ## Verify by rendering, not asserting
 
-CI builds with `mkdocs build --verbose`, **not** `--strict` — so broken internal links and
-nav orphans deploy silently today. The factory closes that gap: every phase's `verify:`
-runs `mkdocs build --strict` piped through `.agents/factory/bin/strict_check.py`, which
-blocks only on warnings not already in `strict-baseline.txt`. Beyond the build, verify by
-*looking*: render the page (`mkdocs serve`), confirm it appears in the nav, check that
+The production image builds with a plain `zensical build`, which reports broken internal links
+as warnings but still succeeds — so they deploy silently, and nav orphans are not reported at
+all. The factory closes that gap: every phase's `verify:` runs `zensical build --clean` piped
+through `.agents/factory/bin/strict_check.py`, which blocks only on warnings not already in
+`strict-baseline.txt` (plus a `grep` of `mkdocs.yml` for nav membership). Beyond the build, verify by
+*looking*: render the page (`zensical serve`), confirm it appears in the nav, check that
 links resolve, that front-matter matches the archetype, and that images have alt text.
 
 ## Where things live
@@ -139,7 +140,7 @@ links resolve, that front-matter matches the archetype, and that images have alt
   factory/
     methodology.md   invariants.md   ears.md   style-guide.md   review-rubric.md
     getting-started.html            # human onboarding
-    strict-baseline.txt             # known pre-existing --strict warnings
+    strict-baseline.txt             # known pre-existing build warnings
     harness-log.md                  # cross-job ledger of applied/rejected self-improvement fixes
     templates/                      # GOAL.md PLAN.md TECH.md REVIEW.md META.md skeletons
     bin/                            # next_phase.py, set_phase.py, strict_check.py, meta_status.py, _fsm.py
