@@ -14,8 +14,8 @@ COMSOL Multiphysics is a simulation platform for modeling designs, devices, and 
 
 |Cluster|Versions|
 |---|---|
-**GAUTSCHI**|6.2, 6.3, 6.4
-**GILBRETH**|6.4
+**GAUTSCHI**|v2027, 6.2, 6.3, 6.4
+**GILBRETH**|v2027, 6.4
 **NEGISHI**|6.0, 6.1, 6.2, 6.3, 6.4
 **SCHOLAR**|6.2
 
