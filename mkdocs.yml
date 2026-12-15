@@ -235,6 +235,13 @@ nav:
         - Common Scenarios: userguides/depot/permissions/scenarios.md
         - Unix Groups: userguides/depot/permissions/unixgroups.md
       - Frequently Asked Questions: userguides/depot/faqs.md
+    - Depot Object Storage:
+      - userguides/depot/object/index.md
+      - Overview: userguides/depot/object/overview.md
+      - Object Storage Concepts: userguides/depot/object/concepts.md
+      - Getting Access and Connecting: userguides/depot/object/access.md
+      - Credentials and Access Control: userguides/depot/object/acl.md
+      - User Tools: userguides/depot/object/usertools.md
     - Fortress:
       - userguides/fortress/index.md
       - Overview: userguides/fortress/overview.md
