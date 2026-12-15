@@ -27,6 +27,8 @@ This page is for Purdue researchers who already run an analysis by hand, as a sh
 - Experience running an nf-core pipeline on a cluster, as covered in [Session 4, Running nf-core pipelines on clusters](../session4/index.md)
 - A shell, R, or Python analysis you already run by hand
 
-**Next session:** Tuesday, November 17, 2026, 11:00 AM EST. [nf-core on Open OnDemand](../session6/index.md). [Register on Microsoft Teams](https://events.teams.microsoft.com/event/08b0b31b-8f2c-48b0-9174-df305a1c3640@4130bd39-7c53-419c-b1e5-8758d6d63f21).
+**Next session:** Tuesday, December 1, 2026, 11:00 AM EST. [R/RStudio and r-bioconductor on RCAC clusters](../session7/index.md).
+
+Session 6, [nf-core on Open OnDemand](../session6/index.md), was held on November 17, 2026.
 
 [Back to Fall 2026](../index.md)
