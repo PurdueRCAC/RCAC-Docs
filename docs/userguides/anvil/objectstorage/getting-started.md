@@ -44,7 +44,7 @@ The Anvil Object Storage service provides several critical features for high-per
 - **Integrated with Anvil AI:** The storage is directly accessible from Anvil’s nodes (including NVIDIA A100 and H100 nodes), facilitating rapid data ingestion for AI training and model hosting.
 
 !!! warning "No backups"
-    Buckets in Anvil Object Storage are **not backed up**. Objects that you delete or overwrite cannot be recovered, so keep a separate copy of any data you cannot afford to lose.
+    Buckets in Anvil Object Storage are **not backed up**. Keep a separate copy of any data you cannot afford to lose. You can [turn on versioning](usertools.md#turn-on-versioning) for a bucket to help recover from mistakes, but versioning is not a backup; see [Object Storage Concepts](concepts.md#storage-comparison-when-to-use-s3).
 
 ---
 

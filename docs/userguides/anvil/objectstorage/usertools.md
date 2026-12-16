@@ -148,6 +148,23 @@ rclone sync mydir anvil-s3:bucketname/mydir
 !!! warning "Warning"
     `sync` will delete files at the destination that do not exist in the source.
 
+### Turn on versioning
+
+Versioning keeps earlier versions of objects in a bucket when they are overwritten or deleted. It is not a backup; see [Object Storage Concepts](concepts.md#storage-comparison-when-to-use-s3). Turning on versioning requires `rclone` 1.59 or later, so load the module first:
+
+```bash
+module load rclone
+rclone backend versioning anvil-s3:bucketname Enabled
+```
+
+To check the versioning status of a bucket, run the command without a state. It prints `Unversioned`, `Enabled`, or `Suspended`:
+
+```bash
+rclone backend versioning anvil-s3:bucketname
+```
+
+Once versioning is turned on, it cannot be turned off, only suspended with `Suspended`. Earlier versions that are already stored remain until you delete them.
+
 ---
 
 #### Example configuration file

@@ -32,7 +32,7 @@ Check whether `rclone` is available as a module on your cluster:
 module avail rclone
 ```
 
-If it is listed, load it with `module load rclone`. Otherwise, or on your own computer, [download and install `rclone`](https://rclone.org/downloads/). Confirm it works with `rclone version`.
+If it is listed, load it with `module load rclone`, even if an `rclone` command is already available. The system copy of `rclone` on some clusters is older and lacks some features, such as [versioning](#turn-on-versioning). Otherwise, or on your own computer, [download and install `rclone`](https://rclone.org/downloads/). Confirm it works with `rclone version`.
 
 !!! note
     `rclone` is not installed on the Data Depot server, `data.rcac.purdue.edu`. If you work from that server, use [`s3cmd`](#s3cmd) instead.
@@ -93,6 +93,23 @@ chmod 600 ~/.config/rclone/rclone.conf
 
 !!! warning
     `rclone sync` deletes files at the destination that do not exist in the source. Run it with `--dry-run` first to preview the changes.
+
+### Turn on versioning
+
+Versioning keeps earlier versions of objects in a bucket when they are overwritten or deleted. It is not a backup; see [Object Storage Concepts](concepts.md#when-to-use-depot-object). Turning on versioning requires `rclone` 1.59 or later, so load the module first:
+
+```bash
+module load rclone
+rclone backend versioning depot-s3:bucketname Enabled
+```
+
+To check the versioning status of a bucket, run the command without a state. It prints `Unversioned`, `Enabled`, or `Suspended`:
+
+```bash
+rclone backend versioning depot-s3:bucketname
+```
+
+Once versioning is turned on, it cannot be turned off, only suspended with `Suspended`. Earlier versions that are already stored remain until you delete them.
 
 ## s3cmd
 

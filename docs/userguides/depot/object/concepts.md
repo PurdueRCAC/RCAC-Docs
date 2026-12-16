@@ -23,10 +23,12 @@ Object storage works differently from the Data Depot filesystem, home, and scrat
 | **Best for** | Datasets, models, and raw data used by programs and pipelines; workflows that span Purdue and cloud platforms | Shared group files, software, scripts, and documents | High-speed working space for running jobs |
 | **Access method** | S3 tools and SDKs (`rclone`, `s3cmd`, `boto3`) | Native OS commands, network drive | Native OS commands |
 | **Reachable from** | Any Purdue network | Community cluster nodes, campus network drive, Globus | Cluster nodes |
-| **Retention** | Persistent (never purged) | Persistent (never purged) | Subject to purge |
+| **Retention** | Persistent (never purged); no snapshots or backup | Persistent (never purged) | Subject to purge |
 
 !!! warning "No backups"
-    Depot Object buckets are not backed up. Objects that you delete or overwrite cannot be recovered, so keep a separate copy of any data you cannot afford to lose.
+    Depot Object buckets have no snapshots and are not backed up. Unless you [turn on versioning](usertools.md#turn-on-versioning) for a bucket, objects that you delete or overwrite cannot be recovered. Keep a separate copy of any data you cannot afford to lose.
+
+    **Versioning** is an optional S3 feature that you can turn on for a bucket. It keeps earlier versions of an object when the object is overwritten or deleted, so you can recover from mistakes. Versioning is **not a backup**: earlier versions are stored in the same bucket on the same system, and each version is a full copy that uses storage space. To turn it on, see [Turn on versioning](usertools.md#turn-on-versioning). For background, see [Ceph's versioning and object lock overview](https://ceph.io/en/news/blog/2025/rgw-deep-dive-3/).
 
 !!! tip
     If your application needs a regular filesystem, for example to modify files in place, use the [Data Depot filesystem](../overview.md) instead. Object storage is best when your code reads and writes whole objects through the S3 API.

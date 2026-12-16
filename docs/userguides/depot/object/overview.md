@@ -48,7 +48,7 @@ The Depot Object Store offers research groups that need centralized S3 object st
     The Depot Object Store is redundant and protected against hardware failures by Ceph replication and erasure coding.
 
     !!! warning "No backups"
-        Buckets in the Depot Object Store are **not backed up**. Replication protects against hardware failure, but it does not protect against accidental deletion or overwriting. Objects that you delete or overwrite cannot be recovered, so keep a separate copy of any data you cannot afford to lose.
+        Buckets in the Depot Object Store are **not backed up**. Replication protects against hardware failure, but it does not protect against accidental deletion or overwriting. Keep a separate copy of any data you cannot afford to lose. You can [turn on versioning](usertools.md#turn-on-versioning) for a bucket to help recover from mistakes, but versioning is not a backup; see [Object Storage Concepts](concepts.md#when-to-use-depot-object).
 
 - **Restricted Data**
 
