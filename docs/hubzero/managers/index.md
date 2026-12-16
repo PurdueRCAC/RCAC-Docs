@@ -3,8 +3,8 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/managers/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/managers/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
@@ -18,39 +18,34 @@ extensions, and keeps the site healthy. Almost all of that happens in the
 administrator interface at `/administrator`, which this book walks through
 screen by screen.
 
-It is written for whoever ended up running the hub, which is usually not a
-full-time administrator: a researcher, a lab manager, somebody who inherited
-the site along with three other jobs. So each chapter says what a screen is
-for before it says what fields it has, and it says where a change is hard to
-undo, reaches people who are already using the hub, or cannot be tried out
-first. Where something does not work — an inert button, a dead filter, a
-setting nothing reads — it says that too, rather than describing the intention.
+You do not need to write PHP or administer a server to use this book. You
+need an account allowed into the administrator interface; an ordinary member
+account may not have that permission. Each chapter explains what a screen
+does before listing its fields, and identifies changes that delete content,
+send messages, or affect people already using the hub.
 
 This book is not a field-by-field reference; that is the generated
 [configuration reference](../reference/configuration/index.md). It is not
 about writing code for a hub, which is [Developers](../developers/index.md).
 
-The exception is the first step. [Installing a hub](installing.md) is
-being rewritten for the new web installer; everything after a hub is
-running is covered here and current.
+It starts from a hub that is installed and answering. Putting one on a
+server, and upgrading it later, is
+[System administrators](../sysadmins/index.md).
 
 ## Where to start
 
-If the hub is new, read
-[The administrator interface](getting-started.md#the-administrator-interface) and then
-[The first week with a new hub](getting-started.md#the-first-week-with-a-new-hub). The first
-covers the login and the back end's menus; the second is the ordered path
-through the choices that are hard to change later — mail, registration,
-access, the front page, and the scheduled jobs — with a link to the chapter
-covering each. [Configuring](configuring/index.md) has the settings
-screens in full.
+For a new hub, or if you are new to Hubzero, read these in order:
 
-If the screens make sense one at a time but not together, read
-[How a hub fits together](getting-started.md#how-a-hub-fits-together). It is the
-mental model the rest of this book takes for granted — the two halves of the
-application, how a page is built from a component, a template and its
-modules, what lives in the database and what lives on disk, and what a
-manager can and cannot break.
+1. [How a hub fits together](getting-started/how-a-hub-fits-together.md)
+    explains the public site, administrator interface, and the extensions
+    that build a page. It also explains where the hub stores its content.
+2. [The administrator interface](getting-started/administrator-interface.md)
+    covers signing in, the menus, and the controls shared by many screens.
+3. [The first week with a new hub](getting-started/first-week.md)
+    takes you through mail, registration, access, the front page, and
+    scheduled jobs, with links to the detailed settings chapters.
+
+[Configuring](configuring/index.md) covers the settings screens in full.
 
 If you are taking over a running hub, start with
 [Daily maintenance](maintenance/index.md) and
@@ -58,13 +53,13 @@ If you are taking over a running hub, start with
 
 If you are here because something has gone wrong, try
 [Frequently asked questions](faq.md) first, then the chapter for the
-screen in question. A hub that has just become public and is suddenly full of
-junk accounts and junk posts wants [Spam](spam.md), which is worth reading
-before that happens rather than during.
+screen in question. If a hub that has just gone public fills up with junk
+accounts and posts, read [Spam](spam.md). Better still, read it before
+that happens.
 
 ## In this book
 
-- [Getting started](getting-started.md) — the administrator
+- [Getting started](getting-started/index.md) — the administrator
     interface and the first configuration.
 - [Integrations](advancedsetup.md) — connecting the hub to analytics,
     Google Drive, the rich text editor, and CAPTCHA.
@@ -82,7 +77,7 @@ before that happens rather than during.
 - [Extensions](extensions/index.md) — the extension, module, template,
     and plugin managers.
 - [Spam](spam.md) — the spam filters and how to tune them.
-- [Security](security.md) — hardening the operating system and the
+- [Security](security/index.md) — hardening the operating system and the
     CMS.
 
 Every parameter you can set is also listed in the generated
@@ -90,9 +85,9 @@ Every parameter you can set is also listed in the generated
 
 !!! note
     Where this book gives a default, it is the value a hub installed
-    from the shipped data actually has, which is not always the default a
-    component's manifest declares — and the generated reference is built from
-    those manifests. Where the two disagree, the stored value wins and this book
+    from the shipped data actually has. That is not always the default a
+    component's manifest declares, and the generated reference is built from
+    the manifests. Where the two disagree, the stored value wins and this book
     says so. Check the setting on your own hub before relying on either.
     The two clearest cases are in
-    [Check the default, do not trust it](getting-started.md#check-the-default-do-not-trust-it).
+    [Check the default, do not trust it](getting-started/first-week.md#check-the-default-do-not-trust-it).

@@ -4,12 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/05-configuring/01-hub.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/240/managers/configuring/hub
+  screenshots: ok
 ---
 
 # Global configuration
@@ -75,6 +74,8 @@ someone in a group is done from
 ## The screen
 
 Open **Site > Global Configuration** from the administrator menu.
+
+![Global Configuration open on its Site tab: Site Settings down the left, SEO Settings and Cookie Settings down the right, and the Site, System, Server, API, Permissions and Text Filters tabs above them](/assets/images/hubzero/managers/media/config-global.png)
 
 ### Toolbar
 
@@ -257,9 +258,9 @@ used by the background workers.
 | **Entire Site** | Both the administrator interface and the site | Yes |
 
 The redirects are in
-[`Administrator/Providers/RouterServiceProvider.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/Administrator/Providers/RouterServiceProvider.php)
+[`Administrator/Providers/RouterServiceProvider.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/Administrator/Providers/RouterServiceProvider.php)
 and
-[`Site/Providers/RouterServiceProvider.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/Site/Providers/RouterServiceProvider.php),
+[`Site/Providers/RouterServiceProvider.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/Site/Providers/RouterServiceProvider.php),
 and the cookie flag is set in the two session providers beside them. Note the
 asymmetry: the cookie flag arrives only at **Entire Site**, so a hub set to
 **Administrator Only** redirects the back end but still sends its session
@@ -374,7 +375,7 @@ submit.
     library in the tree consults it when content is saved, so **No Filtering**
     and **Default Black List** are indistinguishable in effect. The screen
     looks like the most important one here and it is not a control at all. See
-    [Security](../security.md#text-filters).
+    [Security](../security/hardening-the-cms.md#text-filters).
 
 ## What moved where
 
@@ -419,6 +420,8 @@ view:
 3. Set **Logout Redirect** in the same place if you want a different
     destination after signing out.
 
+![The login menu item open for editing, with Login Redirect at the top of its Basic Options](/assets/images/hubzero/managers/media/config-login-menu-item.png)
+
 A path that starts with `/` is treated as internal and the hub prefixes the
 site root. The same menu item also carries the login and logout
 descriptions and images.
@@ -442,19 +445,3 @@ descriptions and images.
 		}
 		$defaultReturn = base64_encode($defaultReturn);
 ```
-
-## Older screenshots
-
-!!! note
-    The four images below came from the imported version of this
-    page. They show the retired **Hub** component and its parameters pop-up,
-    which no longer exist in Hubzero 2.4. They are kept only until the
-    screenshot pass replaces them; do not follow the steps they show.
-
-![The Components menu with the retired Hub component selected](/assets/images/hubzero/managers/media/hub-edit-registration-01.png)
-
-![The Parameters button in the retired Hub component's toolbar](/assets/images/hubzero/managers/media/hub-edit-hubconfig-00.png)
-
-![The retired Hub parameters pop-up showing a Login Return URL field](/assets/images/hubzero/managers/media/hub-edit-hubconfig-02.png)
-
-![The retired Hub parameters pop-up with the Save button](/assets/images/hubzero/managers/media/hub-edit-hubconfig-03.png)

@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/07-extensions/03-languages.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/extensions/languages
-  source-id: '3469'
-  imported: '2026-09-09'
-  source-state: unpublished
 ---
 
 # Languages
@@ -205,7 +201,7 @@ sentence. That fails quietly, and it fails hardest on the paths nobody
 exercises.
 
 ```bash
-php docs/_tools/lint/undefined-language-keys.php core/components/com_example
+php core/bin/lint/undefined-language-keys.php core/components/com_example
 ```
 
 That reports every literal key the code asks for that no `en-GB` file

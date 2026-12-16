@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/events/editors-xtd.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: Event::trigger('editors-xtd.*') call sites and core/plugins/editors-xtd/
 ---
@@ -19,7 +19,7 @@ No call site in the CMS fires this event; the listener may answer an event fired
 
 Listeners:
 
-- `plg_editors-xtd_article` — [`onDisplay($name)`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/editors-xtd/article/article.php)
-- `plg_editors-xtd_image` — [`onDisplay($name, $asset, $author)`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/editors-xtd/image/image.php)
-- `plg_editors-xtd_pagebreak` — [`onDisplay($name)`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/editors-xtd/pagebreak/pagebreak.php)
-- `plg_editors-xtd_readmore` — [`onDisplay($name)`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/editors-xtd/readmore/readmore.php)
+- `plg_editors-xtd_article` — [`onDisplay($name)`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/editors-xtd/article/article.php)
+- `plg_editors-xtd_image` — [`onDisplay($name, $asset, $author)`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/editors-xtd/image/image.php)
+- `plg_editors-xtd_pagebreak` — [`onDisplay($name)`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/editors-xtd/pagebreak/pagebreak.php)
+- `plg_editors-xtd_readmore` — [`onDisplay($name)`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/editors-xtd/readmore/readmore.php)

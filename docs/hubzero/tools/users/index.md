@@ -3,16 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/tools/users/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/tools/users/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ e097e0236d
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/platform_2_4/users
-  source-id: '3751'
-  modified: '2017-02-09'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Tool users
@@ -40,7 +36,7 @@ the people who build tools and the people who run the hub.
 - [Sharing a session](../../users/tools.md#sharing-a-session) with other
     members or with a group, read-only or not.
 
-![A tool session running in a browser](/assets/images/hubzero/tools/media/users-tools2.gif)
+![A tool session running in a browser: the tool's own desktop inside the session frame on the hub's page](/assets/images/hubzero/users/media/tools-session.png)
 
 The animation shows a tool session in an older hub interface; the surrounding
 page looks different now, but the arrangement — the tool in a frame, its

@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/tools/developers/08-fileinout.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: reviewed
   reviewed-against: 2.4-main @ e097e0236d
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/platform_2_4/tooldevs/fileinout
-  source-id: '3553'
-  modified: '2015-02-18'
-  imported: '2026-09-09'
 ---
 
 # Getting files in and out of a tool session
@@ -75,14 +71,14 @@ template-overridable. `com_tools` answers `/tools/assets/css/<file>.css` by
 looking for the named stylesheet in three places, in order:
 
 1. the active site template's `css` directory,
-2. the component's [`site/assets/css`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/site/assets/css) directory,
+2. the component's [`site/assets/css`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/site/assets/css) directory,
 3. the component's `site/css` directory.
 
 The first one that exists is returned as `text/css`; if none exists the
 request gets a 404. The component ships
-[`upload.css`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/site/assets/css/upload.css)
+[`upload.css`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/site/assets/css/upload.css)
 and
-[`download.css`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/site/assets/css/download.css)
+[`download.css`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/site/assets/css/download.css)
 containing nothing but their licence header, so they are hooks: put a file of
 the same name in the template and the transfer pages pick it up. The older
 `/tools/site_css.css` route works the same way and has no shipped file behind

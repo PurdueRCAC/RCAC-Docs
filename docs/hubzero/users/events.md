@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/07-events.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/users/events
+  screenshots: ok
 ---
 
 # Events
@@ -134,7 +134,7 @@ You have to be logged in, and the hub has to allow you to create events.
 When it does, an **Add an Event** button sits at the top right of every
 calendar page. It leads to `/events/add`.
 
-![The event submission form](/assets/images/hubzero/users/media/events-210events.png)
+![The Events: Add form: Category, Title, the Description editor, Where, Website and Tags](/assets/images/hubzero/users/media/events-add.png)
 
 | Field | Notes |
 |---|---|

@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/11-groups/01-createdeleteagroup.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
   screenshots: ok
-  source: https://help.hubzero.org/documentation/240/users/groups/createdeleteagroup
-  source-id: '3304'
-  modified: '2011-11-04'
 ---
 
 # Creating and deleting a group
@@ -109,7 +106,7 @@ of the co-investigator who vouches for them.
 You can change the policy at any time afterwards, and changing it does not
 disturb anybody who has already joined.
 
-![The Membership Settings/Join Policy section of the group form](/assets/images/hubzero/users/media/createdeleteagroup-groupmembershipmanagement.png)
+![The Membership Settings/Join Policy section of the group form: Open/Anyone, Restricted with its Credentials box filled in, Invite Only and Closed](/assets/images/hubzero/users/media/groups-join-policy.png)
 
 If the hub allows time-limited memberships, a **Membership length** section
 follows, where you set a default number of days after which new members are

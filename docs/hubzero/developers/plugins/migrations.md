@@ -4,18 +4,17 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/10-plugins/01-migrations.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/plugins/migrations
 ---
 
 # Migrations
 
 A plugin does nothing until it has a row in `#__extensions`. Dropping the
 files into `core/plugins` or `app/plugins` is not enough:
-[`Hubzero\Plugin\Loader::all()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/Loader.php)
+[`Hubzero\Plugin\Loader::all()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/Loader.php)
 builds its list from that table, not from the filesystem, so an unregistered
 plugin is never required, never constructed, and never bound to an event.
 
@@ -43,7 +42,7 @@ later timestamp than the migration that creates them — `plg_bookings_notify`
 after `com_bookings`, not before.
 
 !!! note
-    See [Migrations](../database.md#migrations) for naming
+    See [Migrations](../database/migrations.md) for naming
     conventions, the `muse` commands, and the schema helpers on `$this->db`.
 
 ## The registration migration
@@ -111,7 +110,7 @@ class Migration20170831000000PlgMembersBlog extends Base
 ```
 
 `addPluginEntry()` and `deletePluginEntry()` are macros resolved by
-[`Hubzero\Content\Migration\Base`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Content/Migration/Base.php).
+[`Hubzero\Content\Migration\Base`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Content/Migration/Base.php).
 The plugin-related ones are:
 
 | Macro | Signature |
@@ -126,7 +125,7 @@ The plugin-related ones are:
 `$folder` is the group directory — `bookings`, `content`, `system` — and
 `$element` is the plugin's own directory name. Neither carries a prefix; the
 `plg_bookings_notify` form is assembled where it is needed.
-[`AddPluginEntry`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Content/Migration/Macros/AddPluginEntry.php)
+[`AddPluginEntry`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Content/Migration/Macros/AddPluginEntry.php)
 lower-cases both before writing them, so the row always holds
 `folder = 'bookings'`, whatever case you passed.
 
@@ -242,7 +241,7 @@ public function up()
 ```
 
 Write `#__` for the table prefix, never a literal `jos_`; see
-[Database](../database.md#the-table-prefix). Most core plugins reverse only
+[Database](../database/index.md#the-table-prefix). Most core plugins reverse only
 the registration in `down()` and leave the schema alone, because dropping a
 table throws away data that a re-run cannot restore.
 

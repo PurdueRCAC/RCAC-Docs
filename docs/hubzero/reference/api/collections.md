@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/collections.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_collections/api/controllers/
 ---
@@ -30,7 +30,7 @@ Endpoints under `/api/collections`, from the `com_collections` API controllers. 
 
 Create a collection
 
-API version 1.0, task `create` in [`collectionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_collections/api/controllers/collectionsv1_0.php#L113).
+API version 1.0, task `create` in [`collectionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_collections/api/controllers/collectionsv1_0.php#L139).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ API version 1.0, task `create` in [`collectionsv1_0.php`](https://github.com/hub
 
 Display a list of collections
 
-API version 1.0, task `list` in [`collectionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_collections/api/controllers/collectionsv1_0.php#L27).
+API version 1.0, task `list` in [`collectionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_collections/api/controllers/collectionsv1_0.php#L53).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -64,7 +64,7 @@ API version 1.0, task `list` in [`collectionsv1_0.php`](https://github.com/hubze
 
 Display posts
 
-API version 1.0, task `list` in [`postsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_collections/api/controllers/postsv1_0.php#L41).
+API version 1.0, task `list` in [`postsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_collections/api/controllers/postsv1_0.php#L58).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ API version 1.0, task `list` in [`postsv1_0.php`](https://github.com/hubzero/hub
 
 Create a post
 
-API version 1.0, task `create` in [`postsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_collections/api/controllers/postsv1_0.php#L170).
+API version 1.0, task `create` in [`postsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_collections/api/controllers/postsv1_0.php#L189).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ API version 1.0, task `create` in [`postsv1_0.php`](https://github.com/hubzero/h
 
 Delete a post
 
-API version 1.0, task `delete` in [`postsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_collections/api/controllers/postsv1_0.php#L584).
+API version 1.0, task `delete` in [`postsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_collections/api/controllers/postsv1_0.php#L631).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@ API version 1.0, task `delete` in [`postsv1_0.php`](https://github.com/hubzero/h
 
 Retrieve a post
 
-API version 1.0, task `read` in [`postsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_collections/api/controllers/postsv1_0.php#L341).
+API version 1.0, task `read` in [`postsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_collections/api/controllers/postsv1_0.php#L367).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -118,7 +118,7 @@ API version 1.0, task `read` in [`postsv1_0.php`](https://github.com/hubzero/hub
 
 Update a post
 
-API version 1.0, task `update` in [`postsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_collections/api/controllers/postsv1_0.php#L415).
+API version 1.0, task `update` in [`postsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_collections/api/controllers/postsv1_0.php#L447).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -138,7 +138,7 @@ API version 1.0, task `update` in [`postsv1_0.php`](https://github.com/hubzero/h
 
 Delete a collection
 
-API version 1.0, task `delete` in [`collectionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_collections/api/controllers/collectionsv1_0.php#L398).
+API version 1.0, task `delete` in [`collectionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_collections/api/controllers/collectionsv1_0.php#L453).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -148,7 +148,7 @@ API version 1.0, task `delete` in [`collectionsv1_0.php`](https://github.com/hub
 
 Retrieve a collection
 
-API version 1.0, task `read` in [`collectionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_collections/api/controllers/collectionsv1_0.php#L232).
+API version 1.0, task `read` in [`collectionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_collections/api/controllers/collectionsv1_0.php#L269).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@ API version 1.0, task `read` in [`collectionsv1_0.php`](https://github.com/hubze
 
 Update a collection
 
-API version 1.0, task `update` in [`collectionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_collections/api/controllers/collectionsv1_0.php#L266).
+API version 1.0, task `update` in [`collectionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_collections/api/controllers/collectionsv1_0.php#L305).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

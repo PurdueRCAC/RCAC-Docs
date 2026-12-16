@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/12-muse.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/muse
 ---
 
 # Muse
@@ -38,14 +37,14 @@ Write a plain script only for something genuinely throwaway that you will
 delete the same day.
 
 Do not write a command for a schema change. Schema changes are
-[migrations](database.md#migrations); the runner tracks which have run and
+[migrations](database/migrations.md); the runner tracks which have run and
 an administrator applies them as part of an upgrade, which a command does not
 give you.
 
 ## Running it
 
 The executable is `core/bin/muse`, and it is not on the path. Run it from
-the hub's root directory:
+the hub's root directory, the one holding `core/`, `app/` and `index.php`:
 
 ```bash
 php core/bin/muse
@@ -106,7 +105,7 @@ class Database extends Base implements CommandInterface
 ```
 
 A command must extend `Base` and implement
-[`CommandInterface`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/CommandInterface.php),
+[`CommandInterface`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/CommandInterface.php),
 which requires two methods:
 
 | Method | Called when |
@@ -134,8 +133,8 @@ php core/bin/muse cron:jobs run
 php core/bin/muse publications:bundle
 ```
 
-Those are [`core/components/com_cron/commands/jobs.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_cron/commands/jobs.php)
-and [`core/components/com_publications/commands/bundle.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_publications/commands/bundle.php).
+Those are [`core/components/com_cron/commands/jobs.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_cron/commands/jobs.php)
+and [`core/components/com_publications/commands/bundle.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_publications/commands/bundle.php).
 The class is the file name in studly case, and the file itself is lower case:
 
 ```php
@@ -235,9 +234,9 @@ php core/bin/muse example hello --name="Ada"
     that builds the [muse reference](../reference/muse.md) and by nothing in the
     framework, so an option documented only with that tag never appears in
     `muse <command> help`. `@museIgnoreHelp` on a *task* does nothing at all —
-    [`Output\Help::addTasks()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Output/Help.php)
+    [`Output\Help::addTasks()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Output/Help.php)
     never looks for it, and the task stays in the listing. Only
-    [`Command\Help`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Help.php),
+    [`Command\Help`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Help.php),
     which builds the top-level listing, reads it, and only from the class
     docblock. That is how the `Scaffolding` sub-commands stay out of
     `muse help`.
@@ -328,7 +327,7 @@ it prompts for what it needs, so there is no syntax to remember.
 !!! warning
     On a hub that uses migrations — which is every hub that is not
     your laptop — this command is the wrong tool. A
-    [migration](database.md#migrations) that calls `addComponentEntry()`
+    [migration](database/migrations.md) that calls `addComponentEntry()`
     records what it did and travels with the extension; `muse extension` changes
     one database and leaves no trace. Use it for local testing only.
 
@@ -362,7 +361,7 @@ is the quickest way to find the request that runs four hundred queries.
 
 ### Migration
 
-See [Migrations](database.md#migrations) in the database chapter for
+See [Migrations](database/migrations.md) in the database chapter for
 writing one, and
 [`muse migration`](../reference/muse.md#muse-migration) for the command.
 
@@ -404,7 +403,7 @@ files, a router, and empty CSS and JS assets. The component name is
 substituted throughout. It refuses to run if the directory already exists.
 
 What it does not write is an API controller or a migration. Add the migration
-yourself; see [Writing one](database.md#writing-one).
+yourself; see [Writing one](database/migrations.md#writing-one).
 
 ### Test
 

@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/09-components/02-structure.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/components/structure
 ---
 
 # Structure
@@ -123,7 +122,7 @@ Components\Bookings\Models\Reservation
 Components\Kb\Admin\Helpers\Permissions
 ```
 
-[`Hubzero\Base\ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/ClassLoader.php),
+[`Hubzero\Base\ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/ClassLoader.php),
 registered in `core/bootstrap/app.php`, resolves those names. It drops the
 `Components\` prefix, lowercases the component name and prefixes it with
 `com_`, and joins the rest with directory separators:
@@ -183,7 +182,7 @@ component instead, and the rest is handed to the component's router:
 ```
 
 Either way the application ends at `Component::render('com_bookings')` in
-[`Hubzero\Component\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/Loader.php).
+[`Hubzero\Component\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/Loader.php).
 That method defines `PATH_COMPONENT` (the client directory,
 `com_bookings/site` or `com_bookings/admin`), plus `PATH_COMPONENT_SITE` and
 `PATH_COMPONENT_ADMINISTRATOR`, loads the component's language files, and then

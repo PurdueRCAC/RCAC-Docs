@@ -3,15 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/developers/13-supergroups/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/developers/13-supergroups/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/supergroups
-  source-id: '3519'
-  modified: '2014-09-10'
 ---
 
 # Super Groups
@@ -124,12 +121,12 @@ at creation and cannot be renamed.
 
 Everything except `pages/` is created when the group is saved as a super
 group, from the skeleton in
-[`core/components/com_groups/super/default`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/super/default).
+[`core/components/com_groups/super/default`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/super/default).
 Existing files are never overwritten, so re-saving a group is safe. Create
 `pages/` yourself when you need it.
 
 Two directories are excluded from the group's git repository by
-[`gitlab_setup.sh`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/admin/assets/scripts/gitlab_setup.sh):
+[`gitlab_setup.sh`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/admin/assets/scripts/gitlab_setup.sh):
 `uploads/*` and `config/db.php`. Keep generated files and credentials out of
 the repository.
 
@@ -172,7 +169,7 @@ stored. For an ordinary group, PHP tags and `<script>` elements are stripped.
 For a super group — and for an ordinary group whose **Trusted content**
 setting is on — they survive, handled by the `Php` and `ExternalScripts`
 filters in
-[`core/components/com_groups/helpers/filters/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/filters).
+[`core/components/com_groups/helpers/filters/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/filters).
 
 Content that contains `<?`, `<?php` or `<script` is saved unapproved and
 mailed to the usernames in the **Page Approvers** option. Visitors see a

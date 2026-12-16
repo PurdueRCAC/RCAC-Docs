@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/39-wiki.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components/wiki
+  screenshots: ok
 ---
 
 # Wiki
@@ -68,6 +68,8 @@ The list shows every page in every wiki — site and group alike. Columns are
 **Mode**, **State**, **Locked**, **Scope**, **Revisions**, and **Comments**.
 Click a sortable column heading to sort by it; click again to reverse.
 **Mode** is not sortable.
+
+![The Wiki Pages list: each page with its path, state, whether it is locked, its scope, and its counts of revisions and comments](/assets/images/hubzero/managers/media/wiki-admin-pages.png)
 
 The **Revisions** and **Comments** cells are links: they open the revisions
 or comments screen for that page.

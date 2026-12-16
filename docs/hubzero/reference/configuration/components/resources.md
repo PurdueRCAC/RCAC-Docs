@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/configuration/components/resources.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_resources/config/config.xml
 ---
@@ -13,12 +13,13 @@ hubzero:
 
 Manage resources
 
-Parameters from [`core/components/com_resources/config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_resources/config/config.xml), as shown on the component's **Options** screen in the administrator interface.
+Parameters from [`core/components/com_resources/config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_resources/config/config.xml), as shown on the component's **Options** screen in the administrator interface.
 
 ## Basic
 
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
+| `browse_access` | Browse and search access | accesslevel | `1` | Who may browse and search resources, including the tag browser, the API list search and site search. Public by default; a narrower level sends guests to log in. |
 | `defaultpic` | Default picture | text | `/components/com_resources/site/assets/img/resource_thumb.gif` | Default placeholder image for resource pictures |
 | `tagstool` | Tool Fields | text | `screenshots,poweredby,bio,credits,citations,sponsoredby,references,publications` | Default fields for tools type |
 | `tagsothr` | Default type fields | text | `bio,credits,citations,sponsoredby,references,publications` | Default fields for resource types |

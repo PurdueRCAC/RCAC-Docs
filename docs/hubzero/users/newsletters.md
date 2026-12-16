@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/17-newsletters.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/users/newsletters
+  screenshots: ok
 ---
 
 # Newsletters
@@ -37,6 +37,8 @@ Go to `/newsletter`. The page shows the most recent public issue, with
 **Past Newsletters & Updates** listing the others down the side. Click one to
 read it; its address is `https://<your hub>/newsletter/<alias>`, which you
 can share.
+
+![The newsletter page: the latest issue in full, the Save as PDF and Subscribe To Mailing Lists buttons above it, and Past Newsletters & Updates listing the other issues beside it](/assets/images/hubzero/users/media/newsletters-issue.png)
 
 Two buttons sit at the top of the page. **Save as PDF** turns the issue you
 are reading into a PDF and downloads it. **Subscribe To Mailing Lists**

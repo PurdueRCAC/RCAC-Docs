@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/40-wishlist.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components/wishlist
+  screenshots: ok
 ---
 
 # Wish lists
@@ -55,6 +55,8 @@ order. Two filters sit above the table: a **Search** box, matched against
 the title and description, and a **Category** menu whose entries are
 **- Category -**, *general*, *group* and *resource*. Press **Go** to apply
 the search or **Clear** to drop it.
+
+![The Wishlist component's Lists: the hub's general list, a group's and a publication's, each with its state, access, category and number of wishes](/assets/images/hubzero/managers/media/wishlist-admin-lists.png)
 
 The toolbar offers:
 

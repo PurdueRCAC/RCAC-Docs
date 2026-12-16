@@ -3,15 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/managers/06-users/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/managers/06-users/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/users
-  source-id: '3354'
-  modified: '2014-10-10'
 ---
 
 # Users
@@ -56,7 +53,7 @@ section. Prefer them.
 
 In the administrator interface, **Users** collects these screens. The menu is
 built in
-[`core/modules/mod_adminmenu/tmpl/default_enabled.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/modules/mod_adminmenu/tmpl/default_enabled.php),
+[`core/modules/mod_adminmenu/tmpl/default_enabled.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/modules/mod_adminmenu/tmpl/default_enabled.php),
 and every entry is served by `com_members` except **Groups**, which is
 `com_groups`.
 
@@ -69,7 +66,7 @@ and every entry is served by `com_members` except **Groups**, which is
 | **User Notes** | `com_members` | [User notes](user-notes.md) |
 | **User Note Categories** | `com_categories` | [User notes](user-notes.md) |
 | **Mass Mail Users** | `com_members` | — |
-| **Import** | `com_members` | [Importing members](memberimport.md), [Import archive](memberimportarchive.md) |
+| **Import** | `com_members` | [Importing members](memberimport.md), [Changes from earlier import instructions](memberimportarchive.md) |
 
 **Access Groups** and **Access Levels** appear only for a Super User; the
 menu gates them on `core.admin` for `com_members`. **Groups** appears only if
@@ -128,9 +125,9 @@ switched off entirely.
 account states, what each column controls, and the confirmation mail.
 
 Accounts can also arrive in bulk rather than one at a time. See
-[Importing members](memberimport.md) for the file formats and the run,
-and [Import archive](memberimportarchive.md) for what the archive screen
-keeps afterwards.
+[Importing members](memberimport.md) for the file formats and the run.
+If you are working from notes written against an earlier release, read
+[Changes from earlier import instructions](memberimportarchive.md) first.
 
 ## A worked example
 

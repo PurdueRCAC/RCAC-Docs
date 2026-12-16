@@ -9,7 +9,8 @@ import re as _re
 # rendered from front-matter `hubzero.status`, so maintainers change a page's
 # status by editing one field. The wording mirrors hubzero-cms
 # gh-pages/build_site.py (build_status_banner / build_review_stamp).
-# See spec/hubzero-docs/research/04-importer-design.md.
+# See spec/hubzero-docs/research/04-importer-design.md (wording updated to
+# upstream's at cb28d5e8; see spec/hubzero-docs-sync/PLAN.md).
 HUBZERO_VERSION = "2.4"
 _HZ_FENCE = _re.compile(r"^\s*(`{3,}|~{3,})")
 
@@ -17,18 +18,8 @@ _HZ_FENCE = _re.compile(r"^\s*(`{3,}|~{3,})")
 def _hubzero_banner(hz):
     status = str(hz.get("status", "")).strip()
     if status in ("imported", "merged"):
-        source = str(hz.get("source", "")).strip()
-        link = source if source.startswith(("http://", "https://")) else "https://help.hubzero.org"
-        text = (f"This page was imported from [help.hubzero.org]({link}) and has not been "
+        text = ("This page was carried over from the earlier documentation and has not been "
                 f"checked against Hubzero {HUBZERO_VERSION}.")
-        modified = str(hz.get("modified", "")).strip()
-        if modified[:4].isdigit():
-            text += f" It was last edited there in {modified[:4]}."
-        if str(hz.get("source-state", "")).strip() == "unpublished":
-            text += " It was never published there, so read it as a draft."
-        merged_from = str(hz.get("merged-from", "")).strip()
-        if merged_from:
-            text += f" It exists only in the {merged_from} documentation and was merged in from there."
         return f'!!! warning "Not yet reviewed"\n    {text}\n'
     if status == "draft":
         return '!!! warning "Draft"\n    This page is still being written.\n'

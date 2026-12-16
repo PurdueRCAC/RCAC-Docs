@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/28-redirect.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  screenshots: none
+  screenshots: ok
 ---
 
 # Redirect
@@ -62,6 +62,8 @@ Opening the component needs `core.manage` on `com_redirect`.
 ## The two lists
 
 The screen has two sub-navigation entries over the same table:
+
+![The Redirect Manager's Redirects tab with no links yet, and a note that the Redirect plugin is enabled](/assets/images/hubzero/managers/media/redirect-list.png)
 
 - **Redirects** — links that have a destination.
 - **404s** — links that do not. These are the recorded misses.

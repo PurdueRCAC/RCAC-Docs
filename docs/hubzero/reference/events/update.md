@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/events/update.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: Event::trigger('update.*') call sites and core/plugins/update/
 ---
@@ -19,5 +19,5 @@ No call site in the CMS fires this event; the listener may answer an event fired
 
 Listeners:
 
-- `plg_update_cache` — [`onAfterRepositoryUpdate()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/update/cache/cache.php)
-- `plg_update_support` — [`onAfterRepositoryUpdate()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/update/support/support.php)
+- `plg_update_cache` — [`onAfterRepositoryUpdate()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/update/cache/cache.php)
+- `plg_update_support` — [`onAfterRepositoryUpdate()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/update/support/support.php)

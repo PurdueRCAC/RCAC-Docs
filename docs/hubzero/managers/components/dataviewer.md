@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/13-dataviewer.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
@@ -60,7 +60,7 @@ plugin, not on this component:
 3. Set **Status** to **Enabled** and select **Save & Close**.
 
 See [Projects](projects.md#enabling-a-project-feature) for the rest
-of that plugin, and [Databases](../../users/projects.md#databases) in
+of that plugin, and [Databases](../../users/projects/databases.md) in
 the users book for what a project team does with the result.
 
 !!! note
@@ -154,8 +154,7 @@ Databases tab, not by editing files.
     all can open it, whatever the **Permissions** tab says. The component
     declares the usual seven actions and exposes a permissions fieldset, and
     nothing reads either. On a stock hub there is nothing on the screen to
-    misuse; on a hub that has the `com_databases` component, there is. It is
-    Recorded with the project.
+    misuse; on a hub that has the `com_databases` component, there is. It is a known defect.
 
 ## Options
 

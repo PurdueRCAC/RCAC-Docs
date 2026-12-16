@@ -3,8 +3,8 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/reference/events/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/reference/events/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/**/*.php
 ---
@@ -46,7 +46,7 @@ Every event the CMS fires through `Event::trigger()`, grouped by plugin group, w
 | [resources](resources.md) | 9 | 8 | 7 |
 | [search](search.md) | 8 | 6 | 6 |
 | [support](support.md) | 11 | 7 | 8 |
-| [system](system.md) | 16 | 9 | 14 |
+| [system](system.md) | 17 | 9 | 15 |
 | [tags](tags.md) | 5 | 5 | 1 |
 | [tools](tools.md) | 4 | 4 | 2 |
 | [update](update.md) | 1 | 0 | 1 |

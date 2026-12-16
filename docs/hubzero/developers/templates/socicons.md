@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/11-socicons.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/socicons
-  source-id: '3514'
-  modified: '2013-08-02'
 ---
 
 # Socicons
@@ -56,9 +53,9 @@ core/assets/css/fonts/socicons-webfont.woff
 
 Three do, all of them share buttons:
 
-- [`core/plugins/resources/share/assets/css/share.css`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/resources/share/assets/css/share.css)
-- [`core/plugins/publications/share/assets/css/share.css`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/publications/share/assets/css/share.css)
-- [`core/plugins/projects/files/assets/css/files.css`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/projects/files/assets/css/files.css)
+- [`core/plugins/resources/share/assets/css/share.css`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/resources/share/assets/css/share.css)
+- [`core/plugins/publications/share/assets/css/share.css`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/publications/share/assets/css/share.css)
+- [`core/plugins/projects/files/assets/css/files.css`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/projects/files/assets/css/files.css)
 
 Between them they use seven glyphs. The rest of the font is unused.
 
@@ -165,7 +162,7 @@ are in the font but were never named anywhere in this repository.
 ## Consider not using it
 
 For anything that is not a third-party logo, prefer the SVG icons: 325 of them
-in [`core/assets/icons`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/icons), inlined by
+in [`core/assets/icons`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/icons), inlined by
 `Html::asset('icon', 'feed')`, overridable per template at
 `html/icons/{symbol}.svg`, and coloured with `currentColor`. No font to load
 and no codepoint to look up. See [Fontcons](fontcons.md) for how the two

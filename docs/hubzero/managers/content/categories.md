@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/08-content/categories.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: none
+  screenshots: ok
 ---
 
 # Categories
@@ -149,6 +149,8 @@ instant.
 ## The category list
 
 Above the list are a search box and four menus.
+
+![The Category Manager for articles: each category with its status, place in the ordering, access level and language](/assets/images/hubzero/managers/media/content-categories.png)
 
 | Filter | What it does |
 |---|---|

@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/14-supergroups-gitlab.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: stale
-  source: https://help.hubzero.org/documentation/240/webdevs/supergroups_gitlab
-  source-id: '3527'
-  modified: '2014-09-10'
 ---
 
 # Super groups with GitLab
@@ -39,15 +36,15 @@ all. [What it costs](#what-it-costs) is the honest list.
 GitLab is a separate application. Nothing in this repository runs one, and no
 hub gets one by installing the CMS. What ships is a client:
 
-- [`core/components/com_groups/helpers/gitlab.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/gitlab.php)
+- [`core/components/com_groups/helpers/gitlab.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/gitlab.php)
     — a small REST client over Guzzle that can search for and create GitLab
     groups and projects and protect a branch.
 - The super group tasks in
-    [`admin/controllers/manage.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/admin/controllers/manage.php)
+    [`admin/controllers/manage.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/admin/controllers/manage.php)
     — creating the project when a group is saved, and the **Update Groups Code**
     and **Merge Groups Code** screens.
 - Shell scripts in
-    [`admin/assets/scripts/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/admin/assets/scripts)
+    [`admin/assets/scripts/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/admin/assets/scripts)
     that do the git work on the server.
 
 The integration is **off by default** and does nothing until a hub sets
@@ -57,8 +54,8 @@ project-creation half only runs on a hub whose `application_env` starts with
 
 Everything on the GitLab side — accounts, forks, merge requests, review, the
 web interface — is that application's, not the hub's. This section says
-plainly which parts of the old workflow could be checked against this code
-and which could not.
+plainly which parts of the workflow could be checked against this code and
+which could not.
 
 ## The chapters
 
@@ -74,6 +71,7 @@ and which could not.
     That screenshot shows GitLab 6, from 2014. No current GitLab looks
     anything like it, and the picture is of GitLab's own project rather than of
     a hub. Treat it as historical.
+
 ## Why GitLab
 
 A super group's code is a directory on the hub's server. Without a repository,
@@ -96,7 +94,7 @@ Two things enforce the review, one in GitLab and one in the hub:
 - When the hub creates a group's project it protects the `master` branch, so
     only GitLab users with the right role can merge into it. That call is
     `protectBranch()` in
-    [`helpers/gitlab.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/gitlab.php).
+    [`helpers/gitlab.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/gitlab.php).
 - The hub only ever pulls. There is no path from the administrator interface
     that pushes a change into a group's repository, apart from the very first
     commit that creates it.
@@ -170,7 +168,7 @@ install.
 !!! note
     The client is created with TLS certificate verification turned
     off (`'verify' => false` in
-    [`helpers/gitlab.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/gitlab.php)),
+    [`helpers/gitlab.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/gitlab.php)),
     which lets it talk to a GitLab with a self-signed certificate — and means it
     will not notice one it should have refused.
 
@@ -195,12 +193,12 @@ messages you may see are:
 !!! warning
     That first warning appears on **every** super group save on a
     hub that has not configured GitLab, including hubs that never intend to.
-    It is noise, not a fault with the group. Recorded in
-    It is recorded with the project.
+    It is noise, not a fault with the group. This is a known defect.
+
 ### What the hub does when a super group is saved
 
 Everything below happens in `_handSuperGroupGitlab()` in
-[`admin/controllers/manage.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/admin/controllers/manage.php),
+[`admin/controllers/manage.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/admin/controllers/manage.php),
 after the group's directory and database have been created, and only when
 `application_env` starts with `production`. On a development or staging hub
 the whole step is skipped.
@@ -213,7 +211,7 @@ the whole step is skipped.
     as its own.
 3. **Stop if the group directory already has a `.git`.** Setup runs once.
 4. **Push the directory** by running
-    [`gitlab_setup.sh`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/admin/assets/scripts/gitlab_setup.sh):
+    [`gitlab_setup.sh`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/admin/assets/scripts/gitlab_setup.sh):
     `git init`, a `master` branch tracking `origin`, an exclude list, `git add`,
     an initial commit authored as *&lt;site name&gt; Groups
     &lt;groups@&lt;host&gt;&gt;*, `git remote add origin`, and
@@ -235,7 +233,7 @@ excluded: `uploads/*`, which holds whatever the group's members upload, and
 A hub whose `application_env` starts with `staging` behaves differently in one
 place: selecting **Update Groups Code** for a group that has no `.git`
 directory runs
-[`gitlab_setup_stage.sh`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/admin/assets/scripts/gitlab_setup_stage.sh),
+[`gitlab_setup_stage.sh`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/admin/assets/scripts/gitlab_setup_stage.sh),
 which tars the group's directory as a backup beside it, empties the directory,
 and clones the project into it.
 
@@ -283,7 +281,7 @@ GitLab works, not how the hub works.
     error page or an HTML 404 from the URL in **Repo URL** produces a fatal
     error rather than a message.
 
-All of these are recorded with the project.
+All of these are known defects.
 ## Developing
 
 The cycle for a super group managed through GitLab is: work in a clone,
@@ -421,8 +419,8 @@ group's directory. Concretely, for each group:
 !!! warning
     The controller means to skip migrations when the update fails,
     but the test it uses never matches, so migrations run either way. Read the
-    output of the merge instead of assuming it stopped. Recorded in
-    It is recorded with the project.
+    output of the merge instead of assuming it stopped. This is a known defect.
+
 ### Rolling back
 
 The rollback point the merge wrote is reachable from muse:

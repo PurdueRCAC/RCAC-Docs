@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/13-supergroups/05-databases.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/supergroups/databases
-  source-id: '3524'
-  modified: '2014-09-10'
 ---
 
 # Databases
@@ -34,7 +31,7 @@ them through the existing models.
 ## How the group gets one
 
 Both halves are done when an administrator saves the group as a super group,
-in [`_handleSuperGroup()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/admin/controllers/manage.php):
+in [`_handleSuperGroup()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/admin/controllers/manage.php):
 
 - A database named `sg_<alias>` is created, but **only if** the hub's own
     database account holds a grant matching `sg\_%`. If it does not, the save
@@ -72,7 +69,7 @@ It returns an array, and the hub writes it in this shape:
 ```
 
 The array is handed straight to
-[`Hubzero\Database\Driver::getInstance()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Database/Driver.php),
+[`Hubzero\Database\Driver::getInstance()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Database/Driver.php),
 so any key that driver understands works here — `driver` to pick something
 other than MySQL, `ssl_ca` for a TLS connection, `dsn` to write the connection
 string yourself.
@@ -98,7 +95,7 @@ string yourself.
 $database = \Hubzero\User\Group\Helper::getDbo();
 ```
 
-[`getDbo()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/User/Group/Helper.php) takes the
+[`getDbo()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/User/Group/Helper.php) takes the
 group from the `cn` request variable, checks that it is a super group, reads
 `config/db.php` and returns the driver. Instances are cached by their options,
 so calling it repeatedly costs nothing.
@@ -139,7 +136,7 @@ on the request.
 ## Using it
 
 The driver is the same one the rest of the CMS uses, so everything in
-[Database](../database.md) applies:
+[Database](../database/index.md) applies:
 
 ```php
 $database = \Hubzero\User\Group\Helper::getDbo();
@@ -161,12 +158,12 @@ two answers are opposite.
 | `Hubzero\Base\Model` (the older base model) | the **group's**, automatically |
 | `Hubzero\Database\Relational` (current) | the **hub's** |
 
-[`Hubzero\Base\Model::initDbo()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/Model.php)
+[`Hubzero\Base\Model::initDbo()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/Model.php)
 checks whether the class file sits below `JPATH_GROUPCOMPONENT` and returns
 the group database if it does. That is the old base class, kept for the
 components already written against it.
 
-[`Relational`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Database/Relational.php), the
+[`Relational`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Database/Relational.php), the
 model layer everything new should use, has no such check: its query object
 defaults to `App::get('db')`. It can be pointed elsewhere, but only with
 `Relational::setDefaultConnection()`, which is **static and global to the

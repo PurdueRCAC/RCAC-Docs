@@ -3,8 +3,8 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/developers/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/developers/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
@@ -20,6 +20,13 @@ provides the service container, routing, the database layer, events,
 sessions, language, and the view layer; extensions live under
 `core/components/`, `core/plugins/`, `core/modules/`, and
 `core/templates/`, and a hub can override any of them under `app/`.
+
+If this is your first visit to the codebase, start with
+[Getting started](getting-started/index.md). It takes you from a fresh
+checkout to a local hub and explains where your changes belong. You can
+develop CMS features without installing the separate tool execution
+platform; writing a simulation program for that platform is covered in
+[Tool developers](../tools/developers/index.md).
 
 ## What are you building?
 
@@ -39,12 +46,13 @@ Whichever it is, three chapters apply to all of them:
 
 - [Extensions](extensions/index.md) — what every extension shares: the
     manifest, parameters, language files, and how it gets deployed.
-- [Database](database.md) — the query builder, the ORM, and the
-    [migration](database.md#migrations) that creates your tables. Read the
-    [table prefix](database.md#the-table-prefix) section before you write a
+- [Database](database/index.md) — the query builder, the object-relational
+    mapper (ORM, which represents database records as PHP objects), and the
+    [migration](database/migrations.md) that creates your tables. Read the
+    [table prefix](database/index.md#the-table-prefix) section before you write a
     query; it is the mistake that works on your hub and fails on everyone
     else's.
-- [Conventions](conventions.md) — the style the tree is written in, and
+- [Conventions](conventions/index.md) — the style the tree is written in, and
     what a commit message looks like.
 
 ## Before you write anything
@@ -66,11 +74,11 @@ New to the codebase, read these in order:
 - [Foundation](foundation/index.md) — the tree, the path constants, how a
     class name becomes a file, the event system, the four extension kinds, the
     facades, and the service providers.
-- [Services](services/index.md) — cache, events, filesystem, language,
+- [Services](services/index.md) — cache, events, filesystem,
     server, and session.
 - [The basics](basics/index.md) — configuration, requests and
-    responses, redirects, dates, users, tags, cron, debugging, search.
-- [Database](database.md) — queries, the ORM, and migrations.
+    responses, redirects, dates, users, tags, scheduled jobs (cron), and debugging.
+- [Database](database/index.md) — queries, the ORM, and migrations.
 - [Extensions](extensions/index.md) — what every extension shares:
     requirements, parameters, languages, deployment.
 - [Modules](modules/index.md), [Components](components/index.md),
@@ -83,12 +91,9 @@ New to the codebase, read these in order:
 - [Testing](testing.md) — the test suite, the linters, and what CI runs.
 - [The REST API](api.md) — the API client, versioned controllers, and
     the docblock tags the endpoint reference is generated from.
-- [Running on AWS](aws.md) — what in this repository is specific to it,
-    which is very little.
-- [Video tutorials](tutorials.md).
 - [Contributing](contributing.md) — sending a change back, and working
     on these pages.
-- [Conventions](conventions.md) — PHP style and naming, CSS, the
+- [Conventions](conventions/index.md) — PHP style and naming, CSS, the
     database schema, and commit messages.
 
 ## Reference

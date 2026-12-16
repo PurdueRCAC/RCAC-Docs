@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/18-jobs.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  screenshots: none
+  screenshots: ok
 ---
 
 # Jobs
@@ -55,6 +55,8 @@ Neither shape has anything to do with [Storefront](storefront.md) or
 **Components → Jobs** opens the job board manager. Every screen is headed
 **Jobs Manager**, and three tabs run along the top: **Jobs**, **Categories**
 and **Types**. Reaching any of them needs `core.manage` on `com_jobs`.
+
+![The Jobs Manager: each posting with its code, title, company and location, status, owner, the dates it was added and expires, and its applications](/assets/images/hubzero/managers/media/jobs-admin-list.png)
 
 ### Jobs { #jobs-2 }
 

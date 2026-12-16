@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/newsletter.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_newsletter/api/controllers/
 ---
@@ -23,7 +23,7 @@ Endpoints under `/api/newsletter`, from the `com_newsletter` API controllers. Au
 
 Return data for past newsletters
 
-API version 1.0, task `archive` in [`newslettersv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_newsletter/api/controllers/newslettersv1_0.php#L88).
+API version 1.0, task `archive` in [`newslettersv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_newsletter/api/controllers/newslettersv1_0.php#L88).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -34,13 +34,13 @@ API version 1.0, task `archive` in [`newslettersv1_0.php`](https://github.com/hu
 
 Return data for the current newsletter
 
-API version 1.0, task `current` in [`newslettersv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_newsletter/api/controllers/newslettersv1_0.php#L25).
+API version 1.0, task `current` in [`newslettersv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_newsletter/api/controllers/newslettersv1_0.php#L25).
 
 ## GET /newsletters/list { #get-newsletters-list }
 
 Return data for newsletters
 
-API version 1.0, task `list` in [`newslettersv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_newsletter/api/controllers/newslettersv1_0.php#L49).
+API version 1.0, task `list` in [`newslettersv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_newsletter/api/controllers/newslettersv1_0.php#L49).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

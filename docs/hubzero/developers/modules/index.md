@@ -3,12 +3,11 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/developers/08-modules/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/developers/08-modules/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/modules
 ---
 
 # Modules
@@ -81,9 +80,9 @@ app/modules/mod_upcoming_bookings/
     mod_upcoming_bookings.xml
 ```
 
-The entry file is included by [`Hubzero\Module\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Module/Loader.php)
+The entry file is included by [`Hubzero\Module\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Module/Loader.php)
 with two variables already in scope, `$params` and `$module`. It hands both to
-a helper class extending [`Hubzero\Module\Module`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Module/Module.php),
+a helper class extending [`Hubzero\Module\Module`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Module/Module.php),
 which gathers data and requires a layout out of `tmpl/`.
 
 That two-part arrangement — a stub that `require_once`s `helper.php` and

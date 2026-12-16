@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/forum.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_forum/api/controllers/
 ---
@@ -27,7 +27,7 @@ Endpoints under `/api/forum`, from the `com_forum` API controllers. Authenticate
 
 Create user's categories
 
-API version 2.0, task `create` in [`userscategoriesv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_forum/api/controllers/userscategoriesv2_0.php#L19).
+API version 2.0, task `create` in [`userscategoriesv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_forum/api/controllers/userscategoriesv2_0.php#L19).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ API version 2.0, task `create` in [`userscategoriesv2_0.php`](https://github.com
 
 Destroys user's categories
 
-API version 2.0, task `destroy` in [`userscategoriesv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_forum/api/controllers/userscategoriesv2_0.php#L108).
+API version 2.0, task `destroy` in [`userscategoriesv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_forum/api/controllers/userscategoriesv2_0.php#L114).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ API version 2.0, task `destroy` in [`userscategoriesv2_0.php`](https://github.co
 
 Create a thread or post in a thread
 
-API version 1.0, task `create` in [`threadsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_forum/api/controllers/threadsv1_0.php#L551).
+API version 1.0, task `create` in [`threadsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_forum/api/controllers/threadsv1_0.php#L551).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -73,7 +73,7 @@ API version 1.0, task `create` in [`threadsv1_0.php`](https://github.com/hubzero
 
 Display categories for a section
 
-API version 1.0, task `categories` in [`threadsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_forum/api/controllers/threadsv1_0.php#L117).
+API version 1.0, task `categories` in [`threadsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_forum/api/controllers/threadsv1_0.php#L117).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -89,7 +89,7 @@ API version 1.0, task `categories` in [`threadsv1_0.php`](https://github.com/hub
 
 Display a list of threads
 
-API version 1.0, task `list` in [`threadsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_forum/api/controllers/threadsv1_0.php#L304).
+API version 1.0, task `list` in [`threadsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_forum/api/controllers/threadsv1_0.php#L304).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@ API version 1.0, task `list` in [`threadsv1_0.php`](https://github.com/hubzero/h
 
 Display a list of sections
 
-API version 1.0, task `sections` in [`threadsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_forum/api/controllers/threadsv1_0.php#L33).
+API version 1.0, task `sections` in [`threadsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_forum/api/controllers/threadsv1_0.php#L33).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -119,7 +119,7 @@ API version 1.0, task `sections` in [`threadsv1_0.php`](https://github.com/hubze
 
 Retrieve a thread
 
-API version 1.0, task `read` in [`threadsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_forum/api/controllers/threadsv1_0.php#L806).
+API version 1.0, task `read` in [`threadsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_forum/api/controllers/threadsv1_0.php#L864).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

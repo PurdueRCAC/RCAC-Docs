@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/tools/administrators.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ be0bd4c772
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/platform_2_4/tool-administrators
-  source-id: '3563'
-  modified: '2025-01-31'
-  imported: '2026-09-09'
 ---
 
 # Tool administrators

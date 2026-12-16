@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/events/extension.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: Event::trigger('extension.*') call sites and core/plugins/extension/
 ---
@@ -17,7 +17,7 @@ Events in the `extension` group. A plugin in `core/plugins/extension/` receives 
 
 Fired from:
 
-- [`core/components/com_modules/admin/controllers/modules.php:814`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_modules/admin/controllers/modules.php#L814) with `['com_modules.module', $model->getTableName()]`
+- [`core/components/com_modules/admin/controllers/modules.php:814`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_modules/admin/controllers/modules.php#L814) with `['com_modules.module', $model->getTableName()]`
 
 No plugin in the source tree listens for this event.
 
@@ -25,10 +25,10 @@ No plugin in the source tree listens for this event.
 
 Fired from:
 
-- [`core/components/com_modules/admin/controllers/modules.php:452`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_modules/admin/controllers/modules.php#L452) with `[$this->_option . '.module', &$model, $model->isNew()]`
-- [`core/components/com_templates/admin/controllers/styles.php:344`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_templates/admin/controllers/styles.php#L344) with `['com_templates.style', $style, ($fields['id'] ? false : true)]`
-- [`core/components/com_templates/models/file.php:161`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_templates/models/file.php#L161) with `['com_templates.source', &$table, false]`
-- [`core/components/com_templates/models/source.php:166`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_templates/models/source.php#L166) with `['com_templates.source', &$table, false]`
+- [`core/components/com_modules/admin/controllers/modules.php:452`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_modules/admin/controllers/modules.php#L452) with `[$this->_option . '.module', &$model, $model->isNew()]`
+- [`core/components/com_templates/admin/controllers/styles.php:344`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_templates/admin/controllers/styles.php#L344) with `['com_templates.style', $style, ($fields['id'] ? false : true)]`
+- [`core/components/com_templates/models/file.php:161`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_templates/models/file.php#L161) with `['com_templates.source', &$this, false]`
+- [`core/components/com_templates/models/source.php:166`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_templates/models/source.php#L166) with `['com_templates.source', &$this, false]`
 
 No plugin in the source tree listens for this event.
 
@@ -36,7 +36,7 @@ No plugin in the source tree listens for this event.
 
 Fired from:
 
-- [`core/components/com_modules/admin/controllers/modules.php:804`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_modules/admin/controllers/modules.php#L804) with `['com_modules.module', $model->getTableName()]`
+- [`core/components/com_modules/admin/controllers/modules.php:804`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_modules/admin/controllers/modules.php#L804) with `['com_modules.module', $model->getTableName()]`
 
 No plugin in the source tree listens for this event.
 
@@ -44,9 +44,9 @@ No plugin in the source tree listens for this event.
 
 Fired from:
 
-- [`core/components/com_modules/admin/controllers/modules.php:425`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_modules/admin/controllers/modules.php#L425) with `[$this->_option . '.module', &$model, $model->isNew()]`
-- [`core/components/com_templates/admin/controllers/styles.php:276`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_templates/admin/controllers/styles.php#L276) with `['com_templates.style', $style, ($fields['id'] ? false : true)]`
-- [`core/components/com_templates/models/file.php:135`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_templates/models/file.php#L135) with `['com_templates.source', &$data, false]`
-- [`core/components/com_templates/models/source.php:140`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_templates/models/source.php#L140) with `['com_templates.source', &$data, false]`
+- [`core/components/com_modules/admin/controllers/modules.php:425`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_modules/admin/controllers/modules.php#L425) with `[$this->_option . '.module', &$model, $model->isNew()]`
+- [`core/components/com_templates/admin/controllers/styles.php:276`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_templates/admin/controllers/styles.php#L276) with `['com_templates.style', $style, ($fields['id'] ? false : true)]`
+- [`core/components/com_templates/models/file.php:135`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_templates/models/file.php#L135) with `['com_templates.source', &$data, false]`
+- [`core/components/com_templates/models/source.php:140`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_templates/models/source.php#L140) with `['com_templates.source', &$data, false]`
 
 No plugin in the source tree listens for this event.

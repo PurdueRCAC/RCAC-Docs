@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/08-modules/07-assets.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/modules/assets
 ---
 
 # Assets
@@ -16,7 +15,7 @@ hubzero:
 A module that needs its own stylesheet, script, or images keeps them beside
 its code and pushes them to the document from the class or the layout. The
 helpers come from the `AssetAware` trait, which
-[`Hubzero\Module\Module`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Module/Module.php) mixes
+[`Hubzero\Module\Module`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Module/Module.php) mixes
 in, so they are available on `$this` anywhere in a module.
 
 Push them; do not write a `<link>` tag in the layout. A module can appear

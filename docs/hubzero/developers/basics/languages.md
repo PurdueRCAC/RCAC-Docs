@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/05-basics/04-languages.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/basics/languages
 ---
 
 # Languages
@@ -19,7 +18,7 @@ administrator reword a page without editing a view, and what lets a hub keep
 its wording through an upgrade.
 
 The `Lang` facade resolves
-[`Hubzero\Language\Translator`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Language/Translator.php).
+[`Hubzero\Language\Translator`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Language/Translator.php).
 
 ## The failure to know about first
 
@@ -40,18 +39,13 @@ of a sentence, and it survives review because the path that renders it is
 usually an error branch, a confirmation email, or a screen only an
 administrator sees.
 
-It is not rare. `php docs/_tools/lint/undefined-language-keys.php` currently
-reports **444 keys** the tree asks for that no `en-GB` file anywhere
-defines, and the
-[PHP lint workflow](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/.github/workflows/php-lint.yml) runs it against
-that number as a ceiling rather than against zero:
-
-```yaml
-run: php docs/_tools/lint/undefined-language-keys.php --quiet --max=444
-```
-
-So the build fails when your change makes it 445. Three rules keep you off
-that list.
+Run `php core/bin/lint/undefined-language-keys.php` from the checkout root
+to find keys the code asks for that no `en-GB` file defines. The
+[PHP lint workflow](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/.github/workflows/php-lint.yml) sets a `--max`
+ceiling for existing findings rather than requiring zero; the build fails
+if your change raises the count above that ceiling. Use the value in the
+workflow when reproducing the CI check. Three rules help prevent new
+findings.
 
 ### 1. Define the key
 
@@ -288,7 +282,7 @@ Change** box resolves a piece of wording back to the key that produced it.
 ## Checking your work
 
 ```bash
-php docs/_tools/lint/undefined-language-keys.php core/components/com_bookings
+php core/bin/lint/undefined-language-keys.php core/components/com_bookings
 ```
 
 Run it against your own extension before you push, and against nothing at

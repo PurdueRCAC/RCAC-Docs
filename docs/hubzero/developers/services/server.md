@@ -4,16 +4,15 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/04-services/06-server.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/services/server
 ---
 
 # Server
 
-[`Hubzero\Content\Server`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Content/Server.php)
+[`Hubzero\Content\Server`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Content/Server.php)
 sends a file off disk to the browser. It handles the headers a download
 needs — content type, length, disposition, byte ranges — and streams the
 body, so a controller that serves an attachment does not have to.

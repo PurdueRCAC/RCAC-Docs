@@ -4,17 +4,16 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/03-foundation/02-constants.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/foundation/constants
 ---
 
 # Constants
 
 Every request defines these before anything else runs, in
-[`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/app.php). Extensions may
+[`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/app.php). Extensions may
 rely on them anywhere.
 
 You need them whenever you touch the filesystem. A hub's files are not
@@ -58,7 +57,7 @@ way rather than concatenating separators of its own:
 
 `HVERSION` is the platform version as a string, currently
 ```php
-define('HVERSION', '2.4.1');
+define('HVERSION', '2.4.7');
 ```
 
 ## Entry guard

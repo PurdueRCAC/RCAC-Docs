@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/06-users/07-accesslevels.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/users/accesslevels
-  source-id: '3362'
-  modified: '2016-07-12'
+  screenshots: ok
 ---
 
 # Access Levels
@@ -112,6 +109,8 @@ nothing extra until you tick it on the levels it should reach.
 Each row shows the level's **ID**, its **Level Name** and its **Ordering**.
 Sort by name or ordering, and search by name with the filter bar. The
 toolbar carries **New**, **Edit**, **Delete** and **Options**.
+
+![The Viewing Levels list with the five levels a hub ships with: Private, Protected, Public, Registered and Special](/assets/images/hubzero/managers/media/access-levels-list.png)
 
 !!! note
     Open a level by selecting its name. As on the access group list,

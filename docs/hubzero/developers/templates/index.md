@@ -3,14 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/developers/11-templates/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/developers/11-templates/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates
-  source-id: '3503'
 ---
 
 # Templates
@@ -74,7 +72,7 @@ Templates are found in two places:
     here. Nothing under `app/` is part of the distribution; it is the hub's own
     directory and it is not in this repository.
 
-[`Hubzero\Template\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Template/Loader.php)
+[`Hubzero\Template\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Template/Loader.php)
 resolves a style to a directory, checking `app/templates/{name}` first and
 falling back to `core/templates/{name}`, so a template in `app/` of the same
 name overrides a shipped one entirely. If neither has an `index.php`, the
@@ -91,7 +89,7 @@ loader falls back to `core/templates/system`.
 
 | Template | Client | Notes |
 |---|---|---|
-| `kimera` | Site | The reference site template. LESS sources, a colour and background theme in its parameters, and a large set of output overrides in `html/`. Copy this one. |
+| `kimera` | Site | The reference site template. LESS sources (LESS is a stylesheet language the CMS compiles to CSS), a colour and background theme in its parameters, and a large set of output overrides in `html/`. Copy this one. |
 | `lucent` | Site | A newer site template. Leaner, with layered LESS. Registered but not made the home style by its migration, and its manifest is in the older form. |
 | `welcome` | Site | A single-page splash template. It is the home style on a fresh hub — see below. |
 | `system` | Site | The fallback. Also holds the default `email.php`, `group.php`, `help.php`, `login.php` and `offline.php` layouts that other templates inherit. |
@@ -116,7 +114,7 @@ INSERT INTO `#__template_styles` (`id`, `template`, `client_id`, `home`, `title`
 VALUES (1,'welcome',0,'1','Welcome Template','{"flavor":"","template":"kimera"}');
 ```
 
-[`welcome/index.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/templates/welcome/index.php) contains no
+[`welcome/index.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/templates/welcome/index.php) contains no
 `jdoc:include` tags at all — not for modules, not for messages, and not for the
 component. It prints its own splash page and nothing else, whatever the request
 asked for. So on a fresh hub no module renders and no component output reaches
@@ -148,7 +146,7 @@ exists.
 
 !!! warning
     The copy is shallower than it looks.
-    [`Scaffolding::make()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Scaffolding.php)
+    [`Scaffolding::make()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Scaffolding.php)
     rewrites the template name inside the files at the **top level** of the copied
     directory — `index.php`, `component.php`, `error.php`, `templateDetails.xml` —
     and does not descend into subdirectories. `less/`, `css/`, `language/`,

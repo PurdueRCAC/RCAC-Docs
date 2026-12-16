@@ -4,17 +4,16 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/10-plugins/03-controllers.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/plugins/controllers
 ---
 
 # Controllers
 
 A plugin has one class, in the file named after it, extending
-[`Hubzero\Plugin\Plugin`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/Plugin.php). It
+[`Hubzero\Plugin\Plugin`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/Plugin.php). It
 is called a controller here only by analogy with a component: it has no tasks,
 no routing, and nothing it can decide to render. Its public methods are its
 entire interface. Each one is registered under its own name as an event
@@ -161,7 +160,7 @@ public, and the method name matches the event exactly, case included.
 
 The dispatcher does not call your method with the raw arguments. It calls the
 listener with the `Event` object, and
-[`Hubzero\Events\WrappedListener`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Events/WrappedListener.php)
+[`Hubzero\Events\WrappedListener`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Events/WrappedListener.php)
 unpacks it: it assigns the event to `$this->event` on your plugin, takes
 `$event->getArguments()`, re-indexes it if the keys are associative, and
 spreads the values across your method's parameters in order.

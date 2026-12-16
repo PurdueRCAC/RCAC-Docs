@@ -4,23 +4,21 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/01-getting-started/04-upgrade.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/index/upgrade
-  source-id: '3426'
-  modified: '2015-07-06'
 ---
 
 # Upgrade guide
 
-Before 2.0 the platform used an older set of class names, and 2.0 replaced
-most of them. An extension written against `JFactory`, `JText` and
-`JRequest` still needs converting. This page is that
-translation table, plus what to do about the database when you upgrade a
-hub.
+Hubzero 1.x was built on the Joomla content management system, and its
+extensions used Joomla's `J`-prefixed classes: `JFactory`, `JText`,
+`JRequest`. Hubzero 2.0 replaced most of them with the framework's own
+classes, so an extension written against the Joomla names still needs
+converting. This page is that translation table, plus what to do about the
+database when you upgrade a hub.
 
 **This page is for inherited code only.** Read it when you have an old
 extension to bring forward, or when you are reading a file in this tree that
@@ -38,7 +36,7 @@ The conversion is mechanical enough to do in an afternoon for a small
 extension. The order that wastes least time: rename the classes, add the
 `use` lines for every facade the file now names, run
 `php -l` over the result, then run
-`php docs/_tools/lint/missing-facade-imports.php <your path>` to catch the imports
+`php core/bin/lint/missing-facade-imports.php <your path>` to catch the imports
 you missed. That last step is not optional — a missing import is the one
 mistake in this list that neither PHP nor your eyes will find.
 
@@ -77,7 +75,7 @@ served from the same front controller.
 
 !!! note
     The `JPATH_*` names are still defined, in
-    [`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/app.php), so old code
+    [`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/app.php), so old code
     keeps running. They are compatibility aliases, not the names to write.
     `JPATH_ADMINISTRATOR` points at a `ROOT/administrator` that is not in the
     tree.
@@ -200,7 +198,7 @@ echo Html::behavior('framework');
 ```
 
 The sub-libraries are the classes in
-[`core/libraries/Hubzero/Html/Builder/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Html/Builder):
+[`core/libraries/Hubzero/Html/Builder/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Html/Builder):
 `access`, `asset`, `batch`, `behavior`, `category`, `content`,
 `contentlanguage`, `grid`, `input`, `select`, `sliders`, `tabs`. There is
 no `date` sub-library; for a relative date use `Date::of($d)->relative()`.
@@ -237,7 +235,7 @@ echo User::get('name');
 
 ## Dates
 
-`JDate` becomes [`Hubzero\Utility\Date`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Utility/Date.php),
+`JDate` becomes [`Hubzero\Utility\Date`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Utility/Date.php),
 reached through the `Date` facade. With no argument it means now, in UTC.
 
 ```php
@@ -288,7 +286,7 @@ $other = User::getInstance(1234);  // JFactory::getUser(1234)
 ## The database
 
 An upgrade is not finished when the files are in place. Schema and data
-changes ship as [migrations](../database.md#migrations) — small PHP
+changes ship as [migrations](../database/migrations.md) — small PHP
 classes under a `migrations` directory with an `up()` and a `down()` —
 and [muse](../muse.md) runs the ones a hub has not seen,
 recording each in `#__migrations` so it never runs twice.

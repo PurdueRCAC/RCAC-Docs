@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/08-citations.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components/citations
+  screenshots: ok
 ---
 
 # Citations
@@ -45,6 +45,8 @@ The list is the whole catalogue, and it is where you go to fix what someone
 else entered — a member submits a citation from the site, an import run
 brings in a `.bib` file, and both land here unpublished or wrong as often as
 not.
+
+![The Citations list: each citation with its type, title and authors, whether it is published and affiliated, its year and its scope](/assets/images/hubzero/managers/media/citations-admin-list.png)
 
 The list shows every citation on the hub, whatever its scope. Columns are
 **ID**, **Type**, **Title** / **Author(s)**, the published state, **Year**,
@@ -245,8 +247,8 @@ citation to a publication's DOI metadata record.
 Members and groups keep their own citation lists, stored in the same table
 with a scope of `member` or `group`. They are managed from the member
 profile and the group pages by
-[`core/plugins/members/citations`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/members/citations/citations.php)
-and [`core/plugins/groups/citations`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/groups/citations/citations.php),
+[`core/plugins/members/citations`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/members/citations/citations.php)
+and [`core/plugins/groups/citations`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/groups/citations/citations.php),
 and appear here with their scope in the **Scope** column.
 
 ## API

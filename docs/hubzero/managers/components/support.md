@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/34-support.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components/support
+  screenshots: ok
 ---
 
 # Support
@@ -121,8 +121,8 @@ The toolbar offers **Options**, **New**, **Delete**, and **Help**.
     the screen behind it has been partly disabled — it changes the fields and
     tells nobody, and the comment it writes to the ticket's log is empty.
     Treat it as gone. If a spam wave puts two hundred junk tickets in the
-    queue, you close or delete them one at a time. Recorded in
-    It is recorded with the project.
+    queue, you close or delete them one at a time. This is a known defect.
+
 ## Reading and answering a ticket
 
 Clicking a ticket's summary opens it. The top of the screen shows the
@@ -407,7 +407,7 @@ notification, which is what a hub bound by FISMA or HIPAA rules wants.
 When it is on, the **Terse** checkbox on the comment form is pre-checked;
 staff can clear it for a single comment.
 
-![The privacy setting on the Options screen](/assets/images/hubzero/managers/media/support-supportprivacyemails.png)
+![The Support component's options open on the Defaults tab, with Email Content at the bottom](/assets/images/hubzero/managers/media/support-options.png)
 
 **Max upload** and **Extensions** are blank in the manifest but are given
 real values — 40 MB, and a long list of image, document, video and archive

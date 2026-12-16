@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/09-components/01-migrations.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/components/migrations
 ---
 
 # Migrations
@@ -20,7 +19,7 @@ the component changes.
 
 This page covers what a component's migrations do. The mechanics — naming,
 the runner, logging, hooks, and the full macro list — are in
-[Migrations](../database.md#migrations) under Database.
+[Migrations](../database/migrations.md) under Database.
 
 ## Why this comes first
 
@@ -42,7 +41,7 @@ hub can see the component at all. Its failure mode is quiet and confusing:
 - `User::authorise('core.manage', 'com_bookings')` has no asset row to consult.
 
 The component runs because
-[`Hubzero\Component\Loader::load()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/Loader.php)
+[`Hubzero\Component\Loader::load()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/Loader.php)
 manufactures a default record with `enabled` set to 1 when the query finds no
 row. Everything stored *against* the row is what you lose.
 
@@ -62,7 +61,7 @@ name exactly. Files run in sorted order, so the timestamp decides the
 sequence.
 
 The runner finds them without being told. On construction
-[`Hubzero\Content\Migration`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Content/Migration.php)
+[`Hubzero\Content\Migration`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Content/Migration.php)
 scans `core/` and `app/` and every directory under their `components`,
 `modules`, `templates` and `plugins` trees, and adds any that has a
 `migrations` subdirectory. A component dropped into `app/components/` is
@@ -198,7 +197,7 @@ can run against a hub that already has the table:
 `down()` drops all three. Table names use the `#__` prefix placeholder, which
 the driver expands to the hub's configured prefix. Writing `jos_` or `hub_`
 into a migration hard-codes one hub's prefix into every other hub — see
-[the prefix](../database.md).
+[the prefix](../database/index.md).
 
 Name tables after the component: `#__bookings_instruments`,
 `#__bookings_reservations`. The ORM depends on it — a `Relational` model with

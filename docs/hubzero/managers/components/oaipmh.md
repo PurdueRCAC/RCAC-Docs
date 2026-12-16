@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/24-oaipmh.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
@@ -53,8 +53,7 @@ link puts it back in front of the hub's own access rules.
     group, is served to any anonymous harvester: title, authors, abstract, tags
     and the record's address. The files behind it stay protected, but the
     catalogue entry does not. If the hub has restricted publications whose
-    existence is itself sensitive, disable the plugins below. Recorded in
-    a record kept with the project.
+    existence is itself sensitive, disable the plugins below. This is a known defect.
 
 If that is not wanted, disable the two `oaipmh` plugins under **Extensions →
 Plugins**. The endpoint keeps answering, but with nothing in it.
@@ -85,7 +84,7 @@ component.
 | Qualified Dublin Core | `oai_qdc` | `&metadataPrefix=oai_qdc` |
 
 The list is read from the classes in
-[`core/components/com_oaipmh/models/schemas`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_oaipmh/models/schemas);
+[`core/components/com_oaipmh/models/schemas`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_oaipmh/models/schemas);
 there is nothing to add or configure on the screen.
 
 **Plugins** is a shortcut into the Plugin Manager, filtered to the `oaipmh`

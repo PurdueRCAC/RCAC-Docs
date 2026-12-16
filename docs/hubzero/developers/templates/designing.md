@@ -4,13 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/04-designing.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: stale
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/designing
-  source-id: '3507'
 ---
 
 # Designing
@@ -57,7 +55,7 @@ Four things are not really yours to design, because component markup depends
 on them:
 
 - **The 12-column grid.** `.grid` / `.col` / `.span6`, defined in
-    [`core/assets/less/grid.less`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/less/grid.less). Component
+    [`core/assets/less/grid.less`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/less/grid.less). Component
     views use it directly. See [Elements](elements.md).
 - **`.section` / `.aside` / `.subject`.** The main-column-plus-sidebar
     arrangement that most components render into. Your template supplies the

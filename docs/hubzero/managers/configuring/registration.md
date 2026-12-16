@@ -4,12 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/05-configuring/02-registration.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/240/managers/configuring/registration
+  screenshots: ok
 ---
 
 # Registration
@@ -56,6 +55,8 @@ The Registration screen has its own tabs: **Config** (this screen),
 
 The table has one row per field and four columns, one per action.
 
+![The Registration screen's field table: a row for each field from Username to TOU, and a drop-down in each of the Create Account, Proxy Create Account, Update on Next Login and Edit Profile columns](/assets/images/hubzero/managers/media/registration-fields.png)
+
 | Column | What it controls |
 |---|---|
 | **Create Account** | What a visitor sees on the registration form. |
@@ -95,18 +96,10 @@ values are listed in the
 [Members component reference](../../reference/configuration/components/members.md#registration).
 
 ```xml
-	<fieldset name="registration">
-		<field name="ConfirmationReturn" type="text" menu="hide" default="" label="Confirmation Return URL" description="Redirect here after confirming email..." />
-		<field name="registrationUsername"         type="text" menu="hide" default="RRUU" label="Username" description="In order: Create, Proxy Create, Update, Edit. O = Optional, R = Required, U = Read Only, H = Hidden" />
-		<field name="registrationPassword"         type="text" menu="hide" default="RRUU" label="Password" description="In order: Create, Proxy Create, Update, Edit. O = Optional, R = Required, U = Read Only, H = Hidden" />
-		<field name="registrationConfirmPassword"  type="text" menu="hide" default="RRUU" label="Password Confirmation" description="In order: Create, Proxy Create, Update, Edit. O = Optional, R = Required, U = Read Only, H = Hidden" />
-		<field name="registrationFullname"         type="text" menu="hide" default="RRUU" label="Full Name" description="In order: Create, Proxy Create, Update, Edit. O = Optional, R = Required, U = Read Only, H = Hidden" />
-		<field name="registrationEmail"            type="text" menu="hide" default="RRUU" label="Email" description="In order: Create, Proxy Create, Update, Edit. O = Optional, R = Required, U = Read Only, H = Hidden" />
-		<field name="registrationConfirmEmail"     type="text" menu="hide" default="RRUU" label="Email Confirmation" description="In order: Create, Proxy Create, Update, Edit. O = Optional, R = Required, U = Read Only, H = Hidden" />
-		<field name="registrationOptIn"            type="text" menu="hide" default="HHHO" label="OptIn" description="Receieve Emails. In order: Create, Proxy Create, Update, Edit. O = Optional, R = Required, U = Read Only, H = Hidden" />
-		<field name="registrationCAPTCHA"          type="text" menu="hide" default="RHHH" label="CAPTCHA" description="In order: Create, Proxy Create, Update, Edit. O = Optional, R = Required, U = Read Only, H = Hidden" />
-		<field name="registrationTOU"              type="text" menu="hide" default="RHRH" label="TOU" description="Terms of Use. In order: Create, Proxy Create, Update, Edit. O = Optional, R = Required, U = Read Only, H = Hidden" />
+	<fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
+		<field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" class="inputbox" validate="rules" filter="rules" component="com_members" section="component" />
 	</fieldset>
+</config>
 ```
 
 Those shipped defaults are sensible for a hub that anyone may join, and most
@@ -184,23 +177,14 @@ wave starts producing junk accounts faster than anyone can delete them: it
 closes the door without touching the accounts that already exist, and turning
 it back on restores the form exactly as it was.
 
+![The Members component's options open on the Component tab, with Allow User Registration first](/assets/images/hubzero/managers/media/registration-options.png)
+
 The same screen carries **New User Registration Group**, **New User Account
-Activation**, **Send Password**, and **Simple Registration**, which submits
-the registration form on behalf of an account arriving from an external
-authentication provider instead of showing it, where the provider supplied
-enough to fill it in.
-
-!!! note
-    The tabs in the Options pop-up are labelled from language
-    strings that the Members component does not define, so three of them
-    render as raw keys such as `COM_CONFIG_REGISTRATION_FIELDSET_LABEL`
-    instead of a name. The fields inside them are correct.
-
-!!! warning
-    **Send Password** on that screen is inert. It is declared, it
-    has help text, it defaults to **Yes**, and nothing in the tree reads it.
-    Setting it either way changes nothing, so do not treat it as the hub's
-    answer to whether passwords are mailed out.
+Activation**, and **Simple Registration**, which submits the registration
+form on behalf of an account arriving from an external authentication
+provider instead of showing it, where the provider supplied enough to fill
+it in. No setting mails a new member their password; the hub never sends
+one.
 
 ## Confirmation return URL
 
@@ -246,25 +230,3 @@ cron.
 !!! tip
     See [Output overrides](../../developers/templates/overrides.md)
     for the general rules on overriding layouts and CSS.
-
-## Older screenshots
-
-!!! note
-    The screenshots below came from the imported version of this
-    page. The field table and the Save button are still where they show them,
-    but the administrator template has been restyled since. The last four
-    images show the retired **Register** component and its parameters pop-up,
-    which no longer exist; the settings they show are now on the Members
-    component's **Options** screen.
-
-![The member field configuration table with its Create, Proxy, Update, and Edit columns](/assets/images/hubzero/managers/media/registration-edit-registration-03.png)
-
-![The Save button in the upper right of the Registration screen](/assets/images/hubzero/managers/media/registration-edit-registration-04.png)
-
-![The retired Components menu with the Register component selected](/assets/images/hubzero/managers/media/registration-edit-registration-01.png)
-
-![The Parameters button in the retired Register component's toolbar](/assets/images/hubzero/managers/media/registration-edit-registration-05.png)
-
-![The retired Register parameters pop-up showing the Confirmation Return URL option](/assets/images/hubzero/managers/media/registration-edit-registration-06.png)
-
-![The retired Register parameters pop-up with the Confirmation Return URL filled in](/assets/images/hubzero/managers/media/registration-edit-registration-07.png)

@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/whatsnew.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_whatsnew/api/controllers/
 ---
@@ -21,7 +21,7 @@ Endpoints under `/api/whatsnew`, from the `com_whatsnew` API controllers. Authen
 
 Displays a list of new content
 
-API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_whatsnew/api/controllers/entriesv1_0.php#L24).
+API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_whatsnew/api/controllers/entriesv1_0.php#L24).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

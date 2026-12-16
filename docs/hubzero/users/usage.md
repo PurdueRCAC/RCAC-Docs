@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/28-usage.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/users/usage
-  source-id: '3332'
-  modified: '2016-08-30'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Usage
@@ -42,6 +38,8 @@ If the tab is not there, the hub has not enabled the plugin.
 A line at the top of the tab reads *Usage is calculated on the last day of
 every month*, with a link to the hub-wide [`/usage`](#the-hub-wide-usage-page)
 page.
+
+![A member's Usage tab: the overview of their contributions and citations, a simulation tool they are credited on, and their other resources](/assets/images/hubzero/users/media/usage-tab.png)
 
 ## What the tab shows
 

@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/27-publications.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components/publications
+  screenshots: ok
 ---
 
 # Publications
@@ -79,6 +79,8 @@ You come here to fix or withdraw something, not to make one — there is no
 project. The common errands are approving a submission when the curators
 are away, unpublishing a dataset that turned out to be wrong, and correcting
 a DOI.
+
+![The Publication Manager: each publication with its version, status, the project it came from, its releases, its master type and category, and when it was last modified](/assets/images/hubzero/managers/media/publications-admin-list.png)
 
 The **Publication Manager** lists every publication version. Columns are
 **ID**, **Title**, **@v.** (the version label), **Status**, **Project**,
@@ -304,7 +306,7 @@ if (!$review && ($autoApprove || $this->_pubconfig->get('autoapprove') == 1))
 }
 ```
 
-— [`publications.php:2216`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/projects/publications/publications.php),
+— [`publications.php:2216`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/projects/publications/publications.php),
 where `$autoApprove` is the master type's own setting and `$review` is the
 author's own request for a review. `$state = 1` is published.
 

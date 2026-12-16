@@ -4,12 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/05-configuring/04-modules.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/240/managers/configuring/modules
+  screenshots: ok
 ---
 
 # Modules
@@ -68,6 +67,13 @@ Its columns are **Title**, **Status**, **Position**, **Ordering**, **Type**,
 **Pages**, **Access**, **Language**, and **ID**. Select a column heading to
 sort by it.
 
+A module assigned to a position the default site template does not have is
+flagged under its position with a warning that it is not shown. That is the
+usual reason a module that is published and assigned to every page still
+appears nowhere.
+
+![The Module Manager listing site modules by position, several flagged because the template does not have their position](/assets/images/hubzero/managers/media/modules-list.png)
+
 The toolbar offers **New**, **Edit**, **Duplicate**, **Publish**,
 **Unpublish**, **Check In**, **Trash**, **Options**, and **Help**. Each
 button appears only if your account holds the matching permission.
@@ -90,6 +96,8 @@ The right column holds the parameter panels and a table of facts about the
 module — its type, whether it belongs to the site or the administrator, and
 its ID.
 
+![The Latest Events module open for editing: its Details on the left, and on the right the table of its type and client above its Basic Options](/assets/images/hubzero/managers/media/modules-edit.png)
+
 The toolbar has **Save**, **Save & Close**, **Save & New**, **Save as
 Copy**, **Cancel**, and **Help**. **Save** keeps you on the screen; **Save
 & Close** returns to the list.
@@ -100,18 +108,3 @@ Every module's parameters are listed in the generated
 !!! tip
     The Module Manager also adds and removes modules, not just
     configures them. See [Modules manager](../extensions/modules.md).
-
-## Older screenshots
-
-!!! note
-    The screenshots below came from the imported version of this
-    page. The screens are the same but the administrator template has been
-    restyled since, and the Save button is not a star.
-
-![The Module Manager list](/assets/images/hubzero/managers/media/modules-modules-manager-01.png)
-
-![Choosing a module from the list](/assets/images/hubzero/managers/media/modules-modules-manager-02.png)
-
-![The parameter panels on the right of the module edit screen](/assets/images/hubzero/managers/media/modules-modules-manager-09.png)
-
-![Saving the module](/assets/images/hubzero/managers/media/modules-modules-manager-10.png)

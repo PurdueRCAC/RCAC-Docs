@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/03-foundation/06-facades.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/foundation/facades
 ---
 
 # Facades
@@ -132,7 +131,7 @@ Worth knowing exactly, because the behaviour is not the one the warning
 implies and the difference explains why this bug class survived so long.
 
 PHP asks the autoloaders for `Components\Booking\Site\Controllers\Route`.
-[`ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/ClassLoader.php) looks
+[`ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/ClassLoader.php) looks
 for a matching file and finds none. Then the alias autoloader that
 `Facade::createAliases()` registered gets its turn, and it does not only
 match whole names — it takes the **last segment** of the name and looks that
@@ -214,9 +213,9 @@ sweep of both trees before the alias autoloader answers.
 ### The linter
 
 ```bash
-php docs/_tools/lint/missing-facade-imports.php            # scans components, plugins, modules, libraries
-php docs/_tools/lint/missing-facade-imports.php --fix      # inserts the missing use statements
-php docs/_tools/lint/missing-facade-imports.php core/components/com_booking
+php core/bin/lint/missing-facade-imports.php            # scans components, plugins, modules, libraries
+php core/bin/lint/missing-facade-imports.php --fix      # inserts the missing use statements
+php core/bin/lint/missing-facade-imports.php core/components/com_booking
 ```
 
 Paths are relative to the repository root. With no path it scans
@@ -264,7 +263,7 @@ applies is the `use` line you forgot.
 | `User` | `user` | `Hubzero\User\Manager` | `User::get('id')`, `User::isGuest()` |
 
 Not every client registers every one. The site list is
-[`core/bootstrap/Site/aliases.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/Site/aliases.php);
+[`core/bootstrap/Site/aliases.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/Site/aliases.php);
 each client has its own beside it, and a hub can add to the list without
 touching the platform by dropping an `aliases.php` into
 `app/bootstrap/<client>/`, which is merged over the core one.

@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/13-elements.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/elements
-  source-id: '3516'
-  modified: '2013-08-02'
 ---
 
 # Elements and typography
@@ -41,8 +38,8 @@ When you write markup of your own — in a layout, or in an
 [override](overrides.md) — use these classes rather than inventing new ones,
 so a later template can restyle your page along with everything else.
 
-The sources are in [`core/assets/less`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/less), with compiled
-equivalents in [`core/assets/css`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/css) for anything not
+The sources are in [`core/assets/less`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/less), with compiled
+equivalents in [`core/assets/css`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/css) for anything not
 written in LESS:
 
 | Element | LESS | Compiled CSS |
@@ -123,7 +120,7 @@ Two escape hatches, both on the `.grid`:
     breakpoint instead of rearranging.
 
 The breakpoints are variables in
-[`core/assets/less/variables.less`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/less/variables.less), so
+[`core/assets/less/variables.less`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/less/variables.less), so
 a LESS template can move them.
 
 ## Sections and asides

@@ -4,7 +4,7 @@
 # (path in $HUBZERO_CMS) at exactly `commit`, never at the clone's HEAD.
 
 repo: https://github.com/hubzero/hubzero-cms
-commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
 version: "2.4"
 
 # The one change the port makes to page content (GOAL R12): references to the
@@ -15,28 +15,50 @@ version: "2.4"
 pages_url: https://hubzero.github.io/hubzero-cms
 site_url: https://docs.rcac.purdue.edu/hubzero
 pages_targets:
-  status/: docs/README.md#about-the-documentation
+  status/: docs/index.md#about-the-documentation
 
 # Every book hubzero.github.io publishes, in its site.json order. All of them
 # are modelled on every run, so links into a book that is not imported yet go
 # to its GitHub copy at `commit`.
 all_books:
+  - {slug: sysadmins, title: System administrators, dir: docs/sysadmins}
   - {slug: managers, title: Hub managers, dir: docs/managers}
   - {slug: users, title: Hub users, dir: docs/users}
   - {slug: tools, title: Tools, dir: docs/tools}
   - {slug: developers, title: Developers, dir: docs/developers}
   - {slug: reference, title: Reference, dir: docs/reference}
 
-# Books imported into docs/hubzero/. Grows by one book per phase of
-# spec/hubzero-docs/TECH.md; the finished port lists all five.
-books: [managers, users, tools, developers, reference]
+# Books imported into docs/hubzero/. The finished port lists all six.
+books: [sysadmins, managers, users, tools, developers, reference]
 
-# Root pages hubzero.github.io publishes (site.json `pages`). `docs/plan/` and
-# `docs/_tools/` are skipped, as upstream's SKIP_DOC_DIRS does.
+# The number of pages `check --final` expects: the two root pages plus every
+# page of every book at `commit`. Set by hand so that a book dropped by
+# accident, or a broken directory walk, fails the gate instead of agreeing
+# with itself.
+expected_pages: 448
+
+# Root pages hubzero.github.io publishes (site.json `pages`). `docs/_tools/`
+# is skipped, as upstream's SKIP_DOC_DIRS does. The repository's MIT LICENSE
+# covers the documentation; upstream has no license page, and neither does
+# this port.
 root_pages:
-  - {source: docs/README.md, output: hubzero/index.md, title: About Hubzero, landing: true}
+  - {source: docs/index.md, output: hubzero/index.md, title: About Hubzero, landing: true}
   - {source: docs/STYLE.md, output: hubzero/style.md, title: Writing guide}
-  - {source: docs/LICENSE.md, output: hubzero/license.md, title: License}
+
+# Sentences replaced in a source page (GOAL R9), keyed by source path. `old`
+# is matched with whitespace normalized and must occur exactly once, so a
+# change in upstream wording fails the import rather than keeping a sentence
+# that is false here. The only entry: the landing page said the Markdown lives
+# in the hubzero-cms repository, which stopped being true with this import.
+replacements:
+  docs/index.md:
+    - old: >-
+        The source is Markdown under `docs/` in the repository and is published at
+        https://hubzero.github.io/hubzero-cms/.
+      new: >-
+        The pages are maintained in the
+        [RCAC-Docs repository](https://github.com/PurdueRCAC/RCAC-Docs) and published at
+        https://docs.rcac.purdue.edu/hubzero/.
 
 # Two sources that would map to the same output path once numeric prefixes are
 # stripped. Upstream publishes the chapter at .../search/index/, beside the

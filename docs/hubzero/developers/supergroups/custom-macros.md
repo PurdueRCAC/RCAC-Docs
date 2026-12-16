@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/13-supergroups/03-custom_macros.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/supergroups/custom_macros
-  source-id: '3522'
-  modified: '2014-09-10'
 ---
 
 # Custom macros
@@ -48,16 +45,16 @@ reaches only `uploads`.
 
 The group's `macros/` directory is added to the macro search path in two
 places, both in com_groups: when a group page version is parsed
-([`models/page/version.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/models/page/version.php))
+([`models/page/version.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/models/page/version.php))
 and when a group module is parsed
-([`models/module.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/models/module.php)).
+([`models/module.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/models/module.php)).
 Both pass the directory as `alt_macro_path` to the
-[`content/formathtml`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/content/formathtml) plugin, which
+[`content/formathtml`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/content/formathtml) plugin, which
 parses it before its own `macros/` directory.
 
 So group macros work in group pages and group modules, and only for that one
 group. They do not apply to the group's wiki: the wiki runs through
-[`wiki/parserdefault`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/wiki/parserdefault), which has a
+[`wiki/parserdefault`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/wiki/parserdefault), which has a
 fixed macro path and no group hook. A macro that works on a group page and
 vanishes on the group's wiki page is not broken; it is out of scope.
 
@@ -109,7 +106,7 @@ class HelloWorld extends Macro
 }
 ```
 
-That is [`macros/helloworld.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/content/formathtml/macros/helloworld.php)
+That is [`macros/helloworld.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/content/formathtml/macros/helloworld.php)
 from core, which is the shortest working example in the tree. Copy it as a
 starting point: change the file name, the class name and `render()`, and you
 have the centre's `macros/gaugestatus.php`.
@@ -162,7 +159,7 @@ directory structure under the group's `macros/` folder.
 ## Overriding a macro the hub ships
 
 1. Copy the original out of
-    [`core/plugins/content/formathtml/macros/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/content/formathtml/macros),
+    [`core/plugins/content/formathtml/macros/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/content/formathtml/macros),
     keeping its path and file name, into the group's `macros/` directory.
 2. Change what you need in `render()`.
 

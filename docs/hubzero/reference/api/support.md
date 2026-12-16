@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/support.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_support/api/controllers/
 ---
@@ -67,7 +67,7 @@ Endpoints under `/api/support`, from the `com_support` API controllers. Authenti
 
 Create a new ticket
 
-API version 1.0, task `create` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv1_0.php#L379).
+API version 1.0, task `create` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv1_0.php#L379).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -80,7 +80,7 @@ API version 1.0, task `create` in [`ticketsv1_0.php`](https://github.com/hubzero
 
 Create a new support category
 
-API version 2.1, task `create` in [`categoriesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/categoriesv2_1.php#L266).
+API version 2.1, task `create` in [`categoriesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/categoriesv2_1.php#L266).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -93,7 +93,7 @@ API version 2.1, task `create` in [`categoriesv2_1.php`](https://github.com/hubz
 
 Display ticket categories
 
-API version 2.1, task `list` in [`categoriesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/categoriesv2_1.php#L45).
+API version 2.1, task `list` in [`categoriesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/categoriesv2_1.php#L45).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -111,7 +111,7 @@ API version 2.1, task `list` in [`categoriesv2_1.php`](https://github.com/hubzer
 
 Delete a support category
 
-API version 2.1, task `delete` in [`categoriesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/categoriesv2_1.php#L470).
+API version 2.1, task `delete` in [`categoriesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/categoriesv2_1.php#L470).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -121,7 +121,7 @@ API version 2.1, task `delete` in [`categoriesv2_1.php`](https://github.com/hubz
 
 Displays details for a support category
 
-API version 2.1, task `read` in [`categoriesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/categoriesv2_1.php#L336).
+API version 2.1, task `read` in [`categoriesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/categoriesv2_1.php#L336).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -131,7 +131,7 @@ API version 2.1, task `read` in [`categoriesv2_1.php`](https://github.com/hubzer
 
 Update a support category
 
-API version 2.1, task `update` in [`categoriesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/categoriesv2_1.php#L380).
+API version 2.1, task `update` in [`categoriesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/categoriesv2_1.php#L380).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -145,7 +145,7 @@ API version 2.1, task `update` in [`categoriesv2_1.php`](https://github.com/hubz
 
 Display comments for a ticket
 
-API version 2.0, task `list` in [`commentsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv2_0.php#L46).
+API version 2.0, task `list` in [`commentsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv2_0.php#L46).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -156,7 +156,7 @@ API version 2.0, task `list` in [`commentsv2_0.php`](https://github.com/hubzero/
 
 Create a new comment
 
-API version 2.0, task `create` in [`commentsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv2_0.php#L106).
+API version 2.0, task `create` in [`commentsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv2_0.php#L111).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -176,7 +176,7 @@ API version 2.0, task `create` in [`commentsv2_0.php`](https://github.com/hubzer
 
 Create a new comment
 
-API version 2.1, task `create` in [`commentsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv2_1.php#L259).
+API version 2.1, task `create` in [`commentsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv2_1.php#L260).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -196,7 +196,7 @@ API version 2.1, task `create` in [`commentsv2_1.php`](https://github.com/hubzer
 
 Display ticket comments
 
-API version 2.1, task `list` in [`commentsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv2_1.php#L49).
+API version 2.1, task `list` in [`commentsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv2_1.php#L50).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -214,7 +214,7 @@ API version 2.1, task `list` in [`commentsv2_1.php`](https://github.com/hubzero/
 
 Displays details for a ticket comment
 
-API version 2.0, task `read` in [`commentsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv2_0.php#L442).
+API version 2.0, task `read` in [`commentsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv2_0.php#L477).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -224,7 +224,7 @@ API version 2.0, task `read` in [`commentsv2_0.php`](https://github.com/hubzero/
 
 Displays details for a ticket comment
 
-API version 2.1, task `read` in [`commentsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv2_1.php#L605).
+API version 2.1, task `read` in [`commentsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv2_1.php#L517).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -234,7 +234,7 @@ API version 2.1, task `read` in [`commentsv2_1.php`](https://github.com/hubzero/
 
 Update a ticket comment
 
-API version 2.0, task `update` in [`commentsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv2_0.php#L490).
+API version 2.0, task `update` in [`commentsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv2_0.php#L530).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -244,7 +244,7 @@ API version 2.0, task `update` in [`commentsv2_0.php`](https://github.com/hubzer
 
 Update a ticket comment
 
-API version 2.1, task `update` in [`commentsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv2_1.php#L651).
+API version 2.1, task `update` in [`commentsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv2_1.php#L563).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -254,7 +254,7 @@ API version 2.1, task `update` in [`commentsv2_1.php`](https://github.com/hubzer
 
 Display a list of tickets
 
-API version 1.0, task `list` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv1_0.php#L220).
+API version 1.0, task `list` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv1_0.php#L220).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -268,7 +268,7 @@ API version 1.0, task `list` in [`ticketsv1_0.php`](https://github.com/hubzero/h
 
 Create a new support message
 
-API version 2.1, task `create` in [`messagesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/messagesv2_1.php#L135).
+API version 2.1, task `create` in [`messagesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/messagesv2_1.php#L135).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -279,7 +279,7 @@ API version 2.1, task `create` in [`messagesv2_1.php`](https://github.com/hubzer
 
 Display ticket messages
 
-API version 2.1, task `list` in [`messagesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/messagesv2_1.php#L45).
+API version 2.1, task `list` in [`messagesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/messagesv2_1.php#L45).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -293,7 +293,7 @@ API version 2.1, task `list` in [`messagesv2_1.php`](https://github.com/hubzero/
 
 Delete a support message
 
-API version 2.1, task `delete` in [`messagesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/messagesv2_1.php#L283).
+API version 2.1, task `delete` in [`messagesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/messagesv2_1.php#L283).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -303,7 +303,7 @@ API version 2.1, task `delete` in [`messagesv2_1.php`](https://github.com/hubzer
 
 Displays details for a support message
 
-API version 2.1, task `read` in [`messagesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/messagesv2_1.php#L185).
+API version 2.1, task `read` in [`messagesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/messagesv2_1.php#L185).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -313,7 +313,7 @@ API version 2.1, task `read` in [`messagesv2_1.php`](https://github.com/hubzero/
 
 Update a support message
 
-API version 2.1, task `update` in [`messagesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/messagesv2_1.php#L219).
+API version 2.1, task `update` in [`messagesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/messagesv2_1.php#L219).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -325,13 +325,13 @@ API version 2.1, task `update` in [`messagesv2_1.php`](https://github.com/hubzer
 
 Display a list of tickets that violate criteria
 
-API version 2.0, task `list` in [`outstandingticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/outstandingticketsv2_0.php#L35).
+API version 2.0, task `list` in [`outstandingticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/outstandingticketsv2_0.php#L35).
 
 ## GET /support/stats { #get-support-stats }
 
 Displays ticket stats
 
-API version 1.0, task `stats` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv1_0.php#L45).
+API version 1.0, task `stats` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv1_0.php#L45).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -342,7 +342,7 @@ API version 1.0, task `stats` in [`ticketsv1_0.php`](https://github.com/hubzero/
 
 Create a new support status
 
-API version 2.1, task `create` in [`statusesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/statusesv2_1.php#L155).
+API version 2.1, task `create` in [`statusesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/statusesv2_1.php#L155).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -355,7 +355,7 @@ API version 2.1, task `create` in [`statusesv2_1.php`](https://github.com/hubzer
 
 Display ticket statuses
 
-API version 2.1, task `list` in [`statusesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/statusesv2_1.php#L45).
+API version 2.1, task `list` in [`statusesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/statusesv2_1.php#L45).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -371,7 +371,7 @@ API version 2.1, task `list` in [`statusesv2_1.php`](https://github.com/hubzero/
 
 Delete a support status
 
-API version 2.1, task `delete` in [`statusesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/statusesv2_1.php#L335).
+API version 2.1, task `delete` in [`statusesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/statusesv2_1.php#L335).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -381,7 +381,7 @@ API version 2.1, task `delete` in [`statusesv2_1.php`](https://github.com/hubzer
 
 Displays details for a support status
 
-API version 2.1, task `read` in [`statusesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/statusesv2_1.php#L221).
+API version 2.1, task `read` in [`statusesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/statusesv2_1.php#L221).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -391,7 +391,7 @@ API version 2.1, task `read` in [`statusesv2_1.php`](https://github.com/hubzero/
 
 Update a support status
 
-API version 2.1, task `update` in [`statusesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/statusesv2_1.php#L255).
+API version 2.1, task `update` in [`statusesv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/statusesv2_1.php#L255).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -405,7 +405,7 @@ API version 2.1, task `update` in [`statusesv2_1.php`](https://github.com/hubzer
 
 Display a list of tickets
 
-API version 2.0, task `list` in [`ticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv2_0.php#L49).
+API version 2.0, task `list` in [`ticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv2_0.php#L49).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -418,7 +418,7 @@ API version 2.0, task `list` in [`ticketsv2_0.php`](https://github.com/hubzero/h
 
 Create a new ticket
 
-API version 2.0, task `create` in [`ticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv2_0.php#L145).
+API version 2.0, task `create` in [`ticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv2_0.php#L145).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -438,7 +438,7 @@ API version 2.0, task `create` in [`ticketsv2_0.php`](https://github.com/hubzero
 
 Create a new ticket
 
-API version 2.1, task `create` in [`ticketsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv2_1.php#L350).
+API version 2.1, task `create` in [`ticketsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv2_1.php#L356).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -458,7 +458,7 @@ API version 2.1, task `create` in [`ticketsv2_1.php`](https://github.com/hubzero
 
 Display a list of tickets
 
-API version 2.1, task `list` in [`ticketsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv2_1.php#L64).
+API version 2.1, task `list` in [`ticketsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv2_1.php#L64).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -481,7 +481,7 @@ API version 2.1, task `list` in [`ticketsv2_1.php`](https://github.com/hubzero/h
 
 Delete a ticket
 
-API version 2.0, task `delete` in [`ticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv2_0.php#L511).
+API version 2.0, task `delete` in [`ticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv2_0.php#L512).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -491,7 +491,7 @@ API version 2.0, task `delete` in [`ticketsv2_0.php`](https://github.com/hubzero
 
 Delete a ticket
 
-API version 2.1, task `delete` in [`ticketsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv2_1.php#L731).
+API version 2.1, task `delete` in [`ticketsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv2_1.php#L742).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -501,7 +501,7 @@ API version 2.1, task `delete` in [`ticketsv2_1.php`](https://github.com/hubzero
 
 Displays details for a ticket
 
-API version 2.0, task `read` in [`ticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv2_0.php#L335).
+API version 2.0, task `read` in [`ticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv2_0.php#L336).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -511,7 +511,7 @@ API version 2.0, task `read` in [`ticketsv2_0.php`](https://github.com/hubzero/h
 
 Displays details for a ticket
 
-API version 2.1, task `read` in [`ticketsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv2_1.php#L545).
+API version 2.1, task `read` in [`ticketsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv2_1.php#L552).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -521,7 +521,7 @@ API version 2.1, task `read` in [`ticketsv2_1.php`](https://github.com/hubzero/h
 
 Update a ticket
 
-API version 2.0, task `update` in [`ticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv2_0.php#L386).
+API version 2.0, task `update` in [`ticketsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv2_0.php#L387).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -535,7 +535,7 @@ API version 2.0, task `update` in [`ticketsv2_0.php`](https://github.com/hubzero
 
 Update a ticket
 
-API version 2.1, task `update` in [`ticketsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv2_1.php#L596).
+API version 2.1, task `update` in [`ticketsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv2_1.php#L607).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -549,7 +549,7 @@ API version 2.1, task `update` in [`ticketsv2_1.php`](https://github.com/hubzero
 
 Delete a ticket
 
-API version 1.0, task `delete` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv1_0.php#L596).
+API version 1.0, task `delete` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv1_0.php#L598).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -559,7 +559,7 @@ API version 1.0, task `delete` in [`ticketsv1_0.php`](https://github.com/hubzero
 
 Displays details for a ticket
 
-API version 1.0, task `read` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv1_0.php#L484).
+API version 1.0, task `read` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv1_0.php#L486).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -569,7 +569,7 @@ API version 1.0, task `read` in [`ticketsv1_0.php`](https://github.com/hubzero/h
 
 Update a ticket
 
-API version 1.0, task `update` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/ticketsv1_0.php#L559).
+API version 1.0, task `update` in [`ticketsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/ticketsv1_0.php#L561).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -579,7 +579,7 @@ API version 1.0, task `update` in [`ticketsv1_0.php`](https://github.com/hubzero
 
 Create a new comment
 
-API version 1.0, task `create` in [`commentsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv1_0.php#L136).
+API version 1.0, task `create` in [`commentsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv1_0.php#L169).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -592,7 +592,7 @@ API version 1.0, task `create` in [`commentsv1_0.php`](https://github.com/hubzer
 
 Display comments for a ticket
 
-API version 1.0, task `list` in [`commentsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv1_0.php#L45).
+API version 1.0, task `list` in [`commentsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv1_0.php#L46).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -606,7 +606,7 @@ API version 1.0, task `list` in [`commentsv1_0.php`](https://github.com/hubzero/
 
 Delete a ticket comment
 
-API version 1.0, task `delete` in [`commentsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv1_0.php#L476).
+API version 1.0, task `delete` in [`commentsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv1_0.php#L520).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -617,7 +617,7 @@ API version 1.0, task `delete` in [`commentsv1_0.php`](https://github.com/hubzer
 
 Delete a ticket comment
 
-API version 2.0, task `delete` in [`commentsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv2_0.php#L516).
+API version 2.0, task `delete` in [`commentsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv2_0.php#L556).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -628,7 +628,7 @@ API version 2.0, task `delete` in [`commentsv2_0.php`](https://github.com/hubzer
 
 Delete a ticket comment
 
-API version 2.1, task `delete` in [`commentsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv2_1.php#L677).
+API version 2.1, task `delete` in [`commentsv2_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv2_1.php#L589).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -639,7 +639,7 @@ API version 2.1, task `delete` in [`commentsv2_1.php`](https://github.com/hubzer
 
 Displays details for a ticket comment
 
-API version 1.0, task `read` in [`commentsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv1_0.php#L382).
+API version 1.0, task `read` in [`commentsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv1_0.php#L415).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -650,7 +650,7 @@ API version 1.0, task `read` in [`commentsv1_0.php`](https://github.com/hubzero/
 
 Update a ticket comment
 
-API version 1.0, task `update` in [`commentsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/api/controllers/commentsv1_0.php#L436).
+API version 1.0, task `update` in [`commentsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/api/controllers/commentsv1_0.php#L480).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

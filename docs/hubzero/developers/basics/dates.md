@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/05-basics/10-dates.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/basics/dates
 ---
 
 # Dates
@@ -20,7 +19,7 @@ A hub has members in every time zone, so it keeps one rule:
     Every `datetime` column in the schema holds UTC. Every date that reaches a
     member's screen has been converted on the way out.
 
-[`Hubzero\Utility\Date`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Utility/Date.php)
+[`Hubzero\Utility\Date`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Utility/Date.php)
 extends PHP's `DateTime` and gives you the conversions. It does not enforce
 the rule — nothing does — so the whole of this page is about which side of
 the line a given value is on.

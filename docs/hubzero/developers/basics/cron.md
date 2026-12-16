@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/05-basics/09-cron.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/basics/cron
 ---
 
 # Scheduled tasks
@@ -256,7 +255,7 @@ how the tick is delivered, is in
 
 Until a job exists, a declared task never runs. Rather than asking every
 hub's administrator to create one, ship a
-[migration](../database.md#migrations) that inserts the row — check for the
+[migration](../database/migrations.md) that inserts the row — check for the
 job first so re-running the migration does not duplicate it:
 
 ```php

@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/31-search/01-install.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/components/search/install
-  source-id: '3391'
-  modified: '2019-09-11'
 ---
 
 # Installation and first-time configuration
@@ -42,9 +39,9 @@ this chapter and stay on Basic.
     Solr itself is not part of this repository. The hub ships only
     the client side — the Solarium 6.2 library from Composer and the two
     adapters,
-    [`SolrIndexAdapter`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Search/Adapters/SolrIndexAdapter.php)
+    [`SolrIndexAdapter`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Search/Adapters/SolrIndexAdapter.php)
     and
-    [`SolrQueryAdapter`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Search/Adapters/SolrQueryAdapter.php).
+    [`SolrQueryAdapter`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Search/Adapters/SolrQueryAdapter.php).
     No Solr schema, config set, service file, or package script is in the tree,
     so nothing on this page about installing or running Solr could be checked
     against code. Treat the service instructions as a pointer to your platform

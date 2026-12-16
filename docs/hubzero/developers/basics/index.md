@@ -3,12 +3,11 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/developers/05-basics/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/developers/05-basics/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/basics
 ---
 
 # The basics
@@ -30,8 +29,9 @@ namespace standing in for an object in the application container.
 !!! note
     The facades are aliased in the **root** namespace, and almost
     every file you write is namespaced. Inside a namespace an unqualified
-    `Request` means `Your\Namespace\Request`, which does not exist, and PHP
-    raises a fatal error the moment the line runs. Import each facade you use:
+    `Request` means `Your\Namespace\Request`. A fallback often resolves it,
+    but can hide a missing import until a different client or class-name
+    collision exposes it. Import each facade you use:
 
     ```php
     namespace Components\Blog\Site\Controllers;
@@ -41,10 +41,9 @@ namespace standing in for an object in the application container.
     use Lang;
     ```
 
-    `\Request::getInt('id')` works too. Nothing catches a missing import
-    before the line runs, so a rarely taken error path can carry the fault for
-    a long time; `php docs/_tools/lint/missing-facade-imports.php` finds them, and
-    it runs in continuous integration. See
+    `\Request::getInt('id')` works too. PHP's syntax check does not detect a
+    missing import; `php core/bin/lint/missing-facade-imports.php` finds them,
+    and it runs in continuous integration. See
     [facades](../foundation/facades.md).
 
 ## In this section

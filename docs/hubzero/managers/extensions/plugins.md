@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/10-extensions/03-plugins.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/extensions/plugins
-  source-id: '3408'
-  modified: '2009-10-01'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Plug-in Manager
@@ -47,7 +43,7 @@ not a way to make anything private.
 
 ## How plugins work
 
-Plugins live in [`core/plugins/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins), and a hub's own in
+Plugins live in [`core/plugins/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins), and a hub's own in
 `app/plugins/`, which takes precedence. Each plugin is a directory two levels
 down — `plugins/<folder>/<name>/` — containing `<name>.php` and
 `<name>.xml`. The folder is the plugin's group, and it decides which events
@@ -118,6 +114,8 @@ For the parameters each plugin exposes, see
     `enabled` flag on the same `#__extensions` row, so either screen will do.
 
 ## The list
+
+![The Plug-in Manager listing plugins by type, each with its status, ordering, element, access level and ID](/assets/images/hubzero/managers/media/plugins-list.png)
 
 | Column | Meaning |
 |---|---|

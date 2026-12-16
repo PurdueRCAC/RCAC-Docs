@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/23-wiki.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/users/wiki
+  screenshots: ok
 ---
 
 # Wiki
@@ -33,7 +33,7 @@ shows what changed when a result stops reproducing.
     rewritten. See [Blog](blog.md).
 - A **project**'s files are private to the project team and are the work
     itself. A wiki page is the writing about the work. See
-    [Projects](projects.md).
+    [Projects](projects/index.md).
 - A **resource** is a finished thing you are publishing to the whole hub,
     with authors and a citation. A wiki page is a living document. See
     [Resources](resources.md).
@@ -82,6 +82,8 @@ lists of links:
 Above the page body is a row of tabs: **Article**, **Edit**, **Comments**,
 **History**, and **Delete**. You only see the tabs you have rights to use.
 
+![A page of the hub's wiki as a guest sees it: the Search box and the Wiki and Tools links in the sidebar, and only the Article and History tabs above the page](/assets/images/hubzero/users/media/wiki-page.png)
+
 !!! note
     The wiki search uses MySQL full-text matching. It works well once
     a wiki has a lot of content, but it returns few or no results on a small
@@ -129,6 +131,8 @@ Open a page and choose the **Edit** tab. The same form appears, filled in.
 Write your **Edit summary**, then **Save**. Say the lab's calibration step
 changes: open the protocol page, change the paragraph, put *new calibration
 interval* in the summary, and save. The old text stays in the history.
+
+![Editing a page in a group's wiki: the Article, Edit, Comments and History tabs, the Parent page, Template and Title fields, and the page text in wiki markup under its formatting buttons](/assets/images/hubzero/users/media/wiki-edit.png)
 
 Your revision goes live immediately. There is no approval queue for the people
 who may edit.
@@ -226,6 +230,8 @@ optionally filtered by a name prefix), `[[TableOfContents]]`,
 The **History** tab lists every revision, newest first, with when it was made,
 who made it, its length and the change in bytes, and its status. Click a date
 to read that version, or **Markup** to see its raw wiki text.
+
+![The History tab: how many versions the page has, the Compare selected versions button, and the revisions with their radio buttons, date, author, length and status](/assets/images/hubzero/users/media/wiki-history.png)
 
 Pick two revisions with the radio buttons and press **Compare selected
 versions** to see a line-by-line difference: deletions are marked before the

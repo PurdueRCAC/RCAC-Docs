@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/tools/developers/10-jupyter-notebooks/03-testing-jupyter.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: reviewed
   reviewed-against: 2.4-main @ e097e0236d
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/platform_2_4/tooldevs/jupyter-notebooks/testing-jupyter
-  source-id: '3560'
-  modified: '2022-11-22'
-  imported: '2026-09-09'
 ---
 
 # Testing a Jupyter tool
@@ -77,7 +73,7 @@ and prints a long URL under the hub's session proxy, of the form
     controller redirects to it rather than rendering a VNC session in the page,
     after setting the session's authentication cookie. That much is CMS-side and
     was checked in
-    [`sessions.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/site/controllers/sessions.php);
+    [`sessions.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/site/controllers/sessions.php);
     [Jupyter notebooks](../../administrators.md#jupyter-notebooks) in the
     administrators section describes it.
 

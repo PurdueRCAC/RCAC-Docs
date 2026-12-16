@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/13-supergroups/02-page_templates.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/240/webdevs/supergroups/page_templates
-  source-id: '3521'
-  modified: '2014-09-10'
+  screenshots: ok
 ---
 
 # Page templates
@@ -27,7 +24,7 @@ is exactly what page templates are for: a layout variation for some pages,
 not a second design.
 
 The mechanism is the candidate list in
-[`Components\Groups\Helpers\Template::_fetch()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/template.php),
+[`Components\Groups\Helpers\Template::_fetch()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/template.php),
 described in [Templating system](templating-system.md#how-the-file-is-chosen).
 This chapter is about the four ways a page can claim a file of its own.
 
@@ -92,7 +89,7 @@ Template Name: Field site
 */
 ```
 
-[`Components\Groups\Helpers\View::getPageTemplates()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/view.php)
+[`Components\Groups\Helpers\View::getPageTemplates()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/view.php)
 reads every `.php` file in `template/` and matches `Template Name:` up to the
 end of the line, case-insensitively. Anything after the colon is the label.
 The file may be called whatever you like — the label is what the interface
@@ -121,13 +118,7 @@ The list holds **- Default** plus one entry per named template. Leaving it on
 **- Default** falls back to the `page-*` / `page.php` / `index.php` chain
 above.
 
-![The Template drop-down on the page edit form, listing a custom template](/assets/images/hubzero/developers/media/page-templates-customtemplateselect.png)
-
-!!! note
-    That screenshot predates the current form. The **Settings**
-    section now reads Category, Parent, Order, Comments, Template, and the home
-    page override shown under the drop-down is no longer there. The **Template**
-    control itself still looks and behaves as pictured.
+![The Settings panel of a new group page with the Template drop-down open, offering - Default and a named template, Field site](/assets/images/hubzero/developers/media/page-templates-template-select.png)
 
 The control only exists on a super group's pages, and on the site form only
 when the template directory holds at least one named template. The
@@ -151,7 +142,7 @@ second template, not the fourth: two copies of a header drift within a month.
 
 The tags a *template* may use are not the tags a *page* may use. Content
 written in the page editor is rendered by a plain
-[`Components\Groups\Helpers\Document`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/document.php),
+[`Components\Groups\Helpers\Document`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/document.php),
 whose allowed list is only:
 
 - `<group:include type="modules" position="{position}" />`
@@ -179,7 +170,7 @@ group can replace that wrapper by dropping a file of the same name into
 `template/pages/`; that directory is searched before the component's own.
 
 The wrapper is
-[`site/views/pages/tmpl/_view.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/site/views/pages/tmpl/_view.php).
+[`site/views/pages/tmpl/_view.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/site/views/pages/tmpl/_view.php).
 It emits `<div class="group-page page-<alias>">` around the content and, below
 it, the byline and the comment thread. Overriding it is the way to change
 those without touching core.

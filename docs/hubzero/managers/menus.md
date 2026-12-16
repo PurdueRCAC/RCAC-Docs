@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/07-menus.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/menus
-  source-id: '3366'
-  modified: '2014-10-10'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Menus
@@ -93,6 +89,8 @@ person can find the link they need to change.
 menu's title, its menu type beneath, the number of published, unpublished and
 trashed items in it, and the modules linked to it.
 
+![The Menu Manager's list of menus: each menu's title and type, its counts of published, unpublished and trashed items, and the modules that display it](/assets/images/hubzero/managers/media/menus-menus.png)
+
 - The **title** opens the menu's items.
 - The **menu type** opens the menu itself for editing.
 - Under **Modules Linked to the Menu**, each module is a link to its
@@ -125,6 +123,8 @@ worth doing if items start appearing at the wrong depth.
 the first drop-down above the list, or open it from the Menu Manager. The
 other filters are **Select Max Levels**, status, access level, and language,
 and the search box matches the title or the alias.
+
+![The Main Menu's items: each item's title and alias, its status, its place in the ordering, access level, menu item type, and whether it is the home page](/assets/images/hubzero/managers/media/menus-items.png)
 
 The columns are **Title**, **Status**, **Ordering**, **Access**, **Menu Item
 Type**, **Home**, **Language**, and **ID**. Sort by **Ordering** ascending to
@@ -177,8 +177,8 @@ modules that will and will not show on this page.
     component's `site/views/<view>/tmpl/<layout>.xml`. The component's own
     global options are *not* merged into the menu item form: the code that
     would load them is disabled behind an always-false condition, with a `TODO`
-    saying that fixing it breaks the form. Recorded in
-    It is recorded with the project.
+    saying that fixing it breaks the form. This is a known defect.
+
 ### Where the types come from
 
 The picker is built from every enabled component. For each one the hub looks
@@ -207,7 +207,7 @@ at the view in general.
     meant to open; **Resources → Standard browse layout**, **Resources item**
     and **Browse by tags** all fall through to the Resources front page;
     **Articles → Create Article** returns a 404. Open a new menu item on the
-    site before you publish it. Recorded with the project.
+    site before you publish it. This is a known defect.
 
 The **System Links** group at the end is fixed, and holds three types that
 belong to no component:

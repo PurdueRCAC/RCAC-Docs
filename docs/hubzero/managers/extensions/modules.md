@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/10-extensions/01-modules.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/extensions/modules
-  source-id: '3406'
-  modified: '2009-10-01'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Module Manager
@@ -49,7 +45,7 @@ result appears and on which pages.
 
 ## Modules and module instances
 
-The code for a module lives in [`core/modules/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/modules), one
+The code for a module lives in [`core/modules/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/modules), one
 directory per module, named `mod_something`. A hub's own modules go in
 `app/modules/` and take precedence over a core module of the same name. One
 hundred modules ship with the platform: 78 for the site and 22 for the
@@ -88,6 +84,8 @@ different blocks of HTML sharing one piece of code.
     extension row is disabled, whatever the instance's own status says.
 
 ## The list
+
+![The Module Manager listing site modules, with each module's position, pages, access and language, and a warning on the ones whose position the current template does not have](/assets/images/hubzero/managers/media/modules-list.png)
 
 The list shows the modules for one client at a time — **Site** or
 **Administrator** — chosen from the **Client** filter. Columns:

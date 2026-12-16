@@ -4,13 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/06-layouts.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/layouts
-  source-id: '3509'
 ---
 
 # Page layouts
@@ -113,11 +111,11 @@ The system template is a safety net, not a design.
 
 ## How the CMS picks a layout
 
-[`Bootstrap\Site\Providers\DocumentServiceProvider`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/Site/Providers/DocumentServiceProvider.php)
+[`Bootstrap\Site\Providers\DocumentServiceProvider`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/Site/Providers/DocumentServiceProvider.php)
 runs after the component has produced its output. It reads `tmpl` from the
 request, defaults it to `index`, forces `offline` when the site is offline,
 and hands
-[`Hubzero\Document\Type\Html`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Type/Html.php)
+[`Hubzero\Document\Type\Html`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Type/Html.php)
 four things: the template name, the file name, the templates directory, and
 the template's saved parameters. The document includes that file, captures
 the output, replaces the `jdoc` tags in it, and returns the page.
@@ -130,7 +128,7 @@ of the distribution.
 
 !!! note
     Error pages take a different route.
-    [`Hubzero\Document\Type\Error`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Type/Error.php)
+    [`Hubzero\Document\Type\Error`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Type/Error.php)
     includes `error.php` and returns its output **without parsing it**. A
     `jdoc:include` tag in `error.php` is printed literally. Error layouts get no
     modules, no message queue, and no `head` block; write the `<title>` and the
@@ -283,7 +281,7 @@ nothing in the CMS checks that they do.
     below.
 
 The position picker in the administrator does not verify step 1. Look at
-[`Modules::positionsTask()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_modules/admin/controllers/modules.php):
+[`Modules::positionsTask()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_modules/admin/controllers/modules.php):
 the list it offers is the union of the `<positions>` declared by *every*
 installed template for that client and every `DISTINCT(position)` already
 present in `#__modules`. So a position appears in the picker if any template
@@ -303,7 +301,7 @@ INSERT INTO `#__template_styles` (`id`, `template`, `client_id`, `home`, `title`
 VALUES (1,'welcome',0,'1','Welcome Template','{"flavor":"","template":"kimera"}');
 ```
 
-[`welcome/index.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/templates/welcome/index.php) contains no
+[`welcome/index.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/templates/welcome/index.php) contains no
 `jdoc:include` tag of any type — not `modules`, not `message`, not even
 `component`. It prints a fixed splash page and discards whatever the request
 produced. On a fresh hub, therefore, no module renders and no component output

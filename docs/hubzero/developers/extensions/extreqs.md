@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/07-extensions/01-extreqs.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/extensions/extreqs
-  source-id: '3467'
-  imported: '2026-09-09'
-  source-state: unpublished
 ---
 
 # Requirements
@@ -32,7 +28,7 @@ ordinary PHP.
 ## The platform
 
 Hubzero 2.4 requires **PHP 8.2 or later**
-([`Hubzero\System\Requirements`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/System/Requirements.php)
+([`Hubzero\System\Requirements`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/System/Requirements.php)
 holds the minimum and the list of required PHP extensions) and MariaDB or
 MySQL. Write extensions against that, not against the PHP 5.4 constraint
 that most shipped `composer.json` files still carry — those constraints are
@@ -227,7 +223,7 @@ site's. See [Languages](languages.md).
 
 The row in `#__extensions` is what makes an extension exist as far as the
 platform is concerned, and a
-[migration](../database.md#migrations) is how an extension creates it —
+[migration](../database/migrations.md) is how an extension creates it —
 the only way, because this release has no package installer to do it for you.
 The migration also creates the extension's tables and drops them again on the
 way down.
@@ -256,7 +252,7 @@ minute, and skipping it produces an extension that appears to work and is
 absent from every administrative screen.
 
 `addComponentEntry` is a *macro* — one of the helpers `Base` resolves out of
-[`Hubzero\Content\Migration\Macros`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Content/Migration/Macros).
+[`Hubzero\Content\Migration\Macros`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Content/Migration/Macros).
 There is one per kind — `addComponentEntry`, `addModuleEntry`,
 `addPluginEntry`, `addTemplateEntry` — with a matching `delete...` for each,
 and `enable...` / `disable...` alongside. Use them rather than writing the
@@ -283,7 +279,7 @@ outside a class — opens with:
 defined('_HZEXEC_') or die();
 ```
 
-`_HZEXEC_` is defined by [`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/app.php)
+`_HZEXEC_` is defined by [`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/app.php)
 and by nothing else, so the guard stops the file dead if it is requested
 directly over HTTP. A file that only declares a namespaced class does not
 need it. See [Constants](../foundation/constants.md).
@@ -308,7 +304,7 @@ use Route;
 use Lang;
 ```
 
-`php docs/_tools/lint/missing-facade-imports.php` finds the ones you missed, and
+`php core/bin/lint/missing-facade-imports.php` finds the ones you missed, and
 runs on every push. See [Facades](../foundation/facades.md).
 
 Which facades exist depends on the client. `Toolbar` and `Submenu` are

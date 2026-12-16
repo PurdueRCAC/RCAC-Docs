@@ -3,12 +3,11 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/developers/09-components/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/developers/09-components/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/components
 ---
 
 # Components
@@ -61,7 +60,7 @@ router, `config.xml`, `access.xml`, language files, and migrations. Where a
 page shows `com_kb`, that is what the working code looks like today. Where it
 shows `com_bookings`, that is what you write.
 
-The same example runs through [Database](../database.md); the model,
+The same example runs through [Database](../database/index.md); the model,
 queries and table names there are the ones used here.
 
 ## Register it, or it is invisible
@@ -141,7 +140,7 @@ rest of this section is added on top of those four files.
 
 There are two roots. `core/components/` holds what the platform ships.
 `app/components/` holds what a single hub adds, and it wins. `Component::path()`
-in [`Hubzero\Component\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/Loader.php)
+in [`Hubzero\Component\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/Loader.php)
 tries four directories and takes the first that exists:
 
 1. `PATH_APP/components/{name}`
@@ -188,7 +187,7 @@ point. The entry point picks a controller class, constructs it, and calls
 renders a layout. See [Controllers](controllers.md) and [Views](views.md).
 
 The API application takes a different path through
-[`Hubzero\Api\Component\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Api/Component/Loader.php),
+[`Hubzero\Api\Component\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Api/Component/Loader.php),
 which resolves a versioned controller class and calls `execute()` on it
 directly. There is no view layer; responses are set on the response object.
 

@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/10-extensions/02-templates.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/extensions/templates
-  source-id: '3407'
-  modified: '2009-10-01'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Template Manager
@@ -59,7 +55,7 @@ A **template** is the code: a directory containing `index.php`,
 templates, and one template can have as many styles as you want — a blue one
 and a green one, say — with different menu items using each.
 
-Templates ship in [`core/templates/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/templates); a hub's own
+Templates ship in [`core/templates/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/templates); a hub's own
 go in `app/templates/`, which takes precedence over a core template of the
 same name.
 
@@ -78,6 +74,8 @@ error and module-chrome layouts every template falls back on.
 
 A style is what is actually assigned, so this tab is where the site's
 appearance is decided. Three styles ship in the install data:
+
+![The Template Manager's Styles tab: each style with whether it is for the site or the administrator, its template, the star marking each side's default, and its ID](/assets/images/hubzero/managers/media/templates-styles.png)
 
 | Style | Template | Client | Default on a fresh install |
 |---|---|---|---|

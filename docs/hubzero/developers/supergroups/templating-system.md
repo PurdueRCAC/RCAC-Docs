@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/13-supergroups/01-templating_system.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/240/webdevs/supergroups/templating_system
-  source-id: '3520'
-  modified: '2014-09-10'
+  screenshots: ok
 ---
 
 # Templating system
@@ -58,7 +55,7 @@ includes and the stylesheets are convention.
 
 ## How the file is chosen
 
-[`Components\Groups\Helpers\Template::_fetch()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/template.php)
+[`Components\Groups\Helpers\Template::_fetch()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/template.php)
 builds a list of candidates and uses the first that exists. When a group page
 is being rendered the order is:
 
@@ -102,7 +99,7 @@ inside a group page or module runs at that point too.
 ## Include tags
 
 A template may use these tags. They are parsed by
-[`Components\Groups\Helpers\Document`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/document.php)
+[`Components\Groups\Helpers\Document`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/document.php)
 and each one is handled by a class in `helpers/document/renderer/`.
 
 | Tag | What it renders |
@@ -164,7 +161,7 @@ the module preview screens do; a visitor never sees one.
 ## The default template
 
 Saving a group as a super group copies
-[`core/components/com_groups/super/default/template`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/super/default/template)
+[`core/components/com_groups/super/default/template`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/super/default/template)
 into the group directory. It is a working starting point rather than a
 finished design: a header with the group title and menu, the content, and a
 footer.
@@ -218,24 +215,17 @@ in a banner returns a banner inside a file listing.
 
 The skeleton also ships `template/error.php` and `assets/css/error.css`.
 
-![The super group error page the template was written for](/assets/images/hubzero/developers/media/templating-system-error.png)
-
 !!! warning
     This does not work in 2.4. `View::attachCustomErrorHandler()`
     in
-    [`core/components/com_groups/helpers/view.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/view.php)
+    [`core/components/com_groups/helpers/view.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/view.php)
     still checks that the group has an `error.php`, but the
     `set_exception_handler()` call below the check is commented out. A super
-    group gets the site's error pages, so the screenshot above shows a page the
-    software no longer produces. The file is still copied into every new group
-    directory.
+    group gets the site's error pages, and the group's error template is never
+    shown. The file is still copied into every new group directory.
 
 ## File layout
 
-![A super group directory in a file browser](/assets/images/hubzero/developers/media/templating-system-filesystem.png)
-
-!!! note
-    That picture predates the `macros/` and `migrations/`
-    directories, which the skeleton now creates as well. See
-    [the section overview](index.md#the-group-directory) for the current
-    layout.
+The directories a new super group gets, `macros/` and `migrations/` among
+them, are listed in
+[the section overview](index.md#the-group-directory).

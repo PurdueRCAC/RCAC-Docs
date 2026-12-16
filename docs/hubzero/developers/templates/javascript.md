@@ -4,13 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/08-javascript.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/javascript
-  source-id: '3511'
 ---
 
 # JavaScript
@@ -81,13 +79,13 @@ So:
 - The **administrator** never goes through this plugin. Admin templates get
     jQuery because something in the request chain calls `Html::behavior()`.
 
-[`Behavior::framework()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Html/Builder/Behavior.php)
+[`Behavior::framework()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Html/Builder/Behavior.php)
 pushes `/core/assets/js/jquery.js` (and `jquery.ui.js` for the extras) to
 *position zero* of the document's script list, ahead of anything a component
 has already added, with a `?v={filemtime}` cache buster. In the administrator
 it also pushes `core.js`.
 
-Both files live in [`core/assets/js`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/js), which also holds
+Both files live in [`core/assets/js`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/js), which also holds
 the several dozen jQuery plugins the components use — fancybox, fullcalendar,
 tablesorter, fileupload, datetimepicker and the rest. They are minified for
 production; a few ship an `-uncompressed.js` sibling.
@@ -141,7 +139,7 @@ script:
 
 Prefer this pattern in your own code: put the values on the element, bind by
 class, keep the script in a file. It survives the
-[`System - CSP`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/system/csp/csp.php) plugin being switched
+[`System - CSP`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/system/csp/csp.php) plugin being switched
 on, which inline `<script>` blocks do not — that plugin ships disabled, and its
 default `script-src` still allows `'unsafe-inline'`, but neither is something
 to rely on.
@@ -231,7 +229,7 @@ about data attributes above before reaching for it.
 !!! warning
     The same-named `css()`/`js()` methods on controllers, modules
     and plugins come from
-    [`Hubzero\Base\Traits\AssetAware`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/Traits/AssetAware.php),
+    [`Hubzero\Base\Traits\AssetAware`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/Traits/AssetAware.php),
     and their **third argument is an attributes array**, not a plugin element:
     `$this->js('calendar', 'com_bookings', ['defer' => true])`. Pass the full
     `plg_{folder}_{element}` as the extension there.
@@ -239,7 +237,7 @@ about data attributes above before reaching for it.
 ### The static methods
 
 Outside a view, use
-[`Hubzero\Document\Assets`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Assets.php):
+[`Hubzero\Document\Assets`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Assets.php):
 
 ```php
 use Hubzero\Document\Assets;
@@ -256,7 +254,7 @@ are not in `js/`.
 
 ### Where the file is looked for
 
-[`Hubzero\Document\Asset\File`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Asset/File.php)
+[`Hubzero\Document\Asset\File`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Asset/File.php)
 builds a candidate list and takes the first that exists:
 
 ```
@@ -313,12 +311,12 @@ most once per request.
 | `Html::behavior('caption')`, `('highlighter')`, `('keepalive')`, `('noframes')` | Small page behaviours |
 
 The full list, with each one's arguments, is in
-[`Behavior.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Html/Builder/Behavior.php).
+[`Behavior.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Html/Builder/Behavior.php).
 
 ## Icons without a font
 
 `Html::asset('icon', 'edit')` inlines an SVG from
-[`core/assets/icons`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/icons) — 325 of them — wrapped in
+[`core/assets/icons`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/icons) — 325 of them — wrapped in
 `<span class="icn icn-edit" aria-hidden="true">`. A template overrides any of
 them with `html/icons/{symbol}.svg`. No script and no webfont is involved. See
 [Fontcons](fontcons.md).

@@ -4,16 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/tools/developers/06-accesshomedir.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: reviewed
   reviewed-against: 2.4-main @ e097e0236d
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/platform_2_4/tooldevs/accesshomedir
-  source-id: '3544'
-  modified: '2014-02-28'
-  imported: '2026-09-09'
-  merged-from: '2.2'
 ---
 
 # Accessing your home directory
@@ -36,8 +31,8 @@ In a tool session your home directory is `$HOME`, which takes the form
 underneath it; see [Tool paths](toolpaths/index.md).
 
 The web server reaches the same files through a separate mount. Both
-[`com_tools`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/site/controllers/storage.php)
-and the [Members - Account plugin](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/members/account/account.php)
+[`com_tools`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/site/controllers/storage.php)
+and the [Members - Account plugin](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/members/account/account.php)
 build their paths from `/webdav/home/<username>`. `com_tools` will take a
 different base from its undeclared `storagepath` parameter; the account plugin
 will not.
@@ -68,6 +63,7 @@ option is on.
 !!! note
     Your home directory is separate from group and project file areas.
     Uploading a file here does not put it in a group or a project.
+
 ## sFTP
 
 sFTP transfers files over SSH. It encrypts commands and data, so passwords and
@@ -101,7 +97,7 @@ keys** box. Paste your public key there and submit; the hub writes it to
 `.ssh/authorized_keys` in your home directory. The section only appears when the
 hub has turned on the plugin's **Show local services details** option, so if you
 do not see it, ask an administrator. *Verified against
-[`core/plugins/members/account/account.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/members/account/account.php).*
+[`core/plugins/members/account/account.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/members/account/account.php).*
 
 !!! note
     If `.ssh` or `.ssh/authorized_keys` in your home directory is a
@@ -240,6 +236,7 @@ folders between it and your computer.
 !!! tip
     If dragging does not work, right-click the file or folder and choose
     **Copy**, then right-click the destination and choose **Paste**.
+
 ## filexfer
 
 `filexfer` moves a file between your computer and a running tool session,

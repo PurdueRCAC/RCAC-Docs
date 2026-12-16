@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/17-forum.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components/forum
+  screenshots: ok
 ---
 
 # Forum
@@ -85,6 +85,8 @@ The Sections screen lists **ID**, **Title**, **State**, **Access**,
 **Scope**, and the number of **Categories** in the section. Click a column
 heading to sort by it, click again to reverse the order. Click the category
 count to jump to that section's categories.
+
+![The forum's Sections list: the site's own section and one for each group forum, each with its state, access, scope and number of categories](/assets/images/hubzero/managers/media/forum-admin-sections.png)
 
 Filter the list with the search box (matched against titles; press **Go**, or
 **Clear** to reset), the **Scope**, **State**, and **Access** menus.

@@ -4,23 +4,19 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/03-foundation/01-structure.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/foundation/structure
-  source-id: '3438'
-  modified: '2015-07-06'
-  imported: '2026-09-09'
 ---
 
 # Application structure
 
 A Hubzero installation is two trees and one entry point. `core/` is the
 platform as the release ships it. `app/` is everything that makes one hub
-different from another. `index.php` is the only file a web request ever
-reaches.
+different from another. `index.php` is the entry point for CMS page
+requests; the web server can serve static assets directly.
 
 Read this before you decide where to put anything. The `core`/`app` split
 decides whether your work survives an upgrade, and the lifecycle at the end
@@ -32,11 +28,10 @@ hubzero-cms/
     index.php       the single entry point
     core/           the platform
     app/            this hub
-    docs/           this documentation
+    docs/           this documentation, and its reference generators
     gh-pages/       the documentation site builder
-    tools/          linters and documentation generators
-    docker/         database containers used by the test suite
-    .github/        CI workflows
+    compose.yaml    a development hub in Docker; .docker/ holds its image
+    .github/        CI workflows, and the files about contributing
 ```
 
 Only the first three matter at runtime. The rest is repository furniture.
@@ -57,7 +52,7 @@ write belongs in it unless you are contributing the change back.
 | `templates/` | `kimera` (site), `kameleon` (administrator), plus `system`, `lucent` and `welcome`. |
 | `migrations/` | Platform migrations, the ones not owned by a single extension. |
 | `assets/` | Shared CSS, JavaScript and images, including `assets/js/hubzero.js`. |
-| `bin/` | `muse`, `composer`, `lessc`. |
+| `bin/` | `muse`, `composer`, `lessc`, and the linters under `lint/`. |
 | `vendor/` | Composer dependencies. Not in the repository; `composer install` creates it. |
 
 Refer to paths under here with the `PATH_CORE` constant, never a literal
@@ -80,8 +75,9 @@ inside it is that installation's.
 | `cache/` | Generated content, sub-divided by client: `admin`, `site`, `api`, `cli`. Nothing in it is precious. |
 | `logs/` | The hub's logs. |
 
-Only `config/` is created at install time. The others appear when something
-needs them, so a healthy hub can be missing most of this list.
+The installer creates the directories it needs; other directories appear
+as features use them. A healthy hub may not contain every directory listed
+above.
 
 Refer to paths under here with `PATH_APP`.
 
@@ -93,7 +89,7 @@ find. Put `app/components/com_blog` on disk and nothing under
 replacement, not a merge, and the copy will not receive upgrades. To change
 a few files, use a [template override](../templates/overrides.md) instead.
 
-[`Hubzero\Base\ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/ClassLoader.php)
+[`Hubzero\Base\ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/ClassLoader.php)
 applies the same rule to classes. It maps the extension namespaces to
 directories in both trees:
 
@@ -126,7 +122,7 @@ between those two variants, and what to check when a class will not load.
 ## The request lifecycle
 
 Every request, whatever the URL, runs
-[`index.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/index.php):
+[`index.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/index.php):
 
 ```php
 define('PATH_ROOT', isset($_SERVER['DOCUMENT_ROOT']) && $_SERVER['DOCUMENT_ROOT'] ? $_SERVER['DOCUMENT_ROOT'] : __DIR__);
@@ -147,14 +143,14 @@ require PATH_CORE . '/vendor/autoload.php';
 That is the whole entry point. `PATH_ROOT` comes from the web server's
 document root and `PATH_CORE` from the environment, so the platform can live
 outside the document root. Composer's autoloader pulls in
-[`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/app.php) — it is listed
+[`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/app.php) — it is listed
 under `autoload.files` — which defines the constants, registers the class
 loader, and declares the `app()`, `config()` and `dump()` helpers. Then one
 object is built and `run()` is called on it.
 
 ### Boot
 
-[`Hubzero\Base\Application`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/Application.php)
+[`Hubzero\Base\Application`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/Application.php)
 is the container and the application both; it extends
 `Hubzero\Container\Container`. Its constructor builds the `request` and
 `response` objects and binds itself under `app`, so a facade can resolve the
@@ -164,7 +160,7 @@ application out of its own container.
 order:
 
 1. **Detect the client.**
-    [`ClientDetector`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/ClientDetector.php)
+    [`ClientDetector`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/ClientDetector.php)
     picks one of `site`, `administrator`, `api`, `cli`, `install` or `files`.
     A command-line invocation is `cli`. A web request with no
     `app/config/database.*` on disk is `install` — that is what puts the
@@ -173,7 +169,7 @@ order:
     REST API, and anything else the site.
 
 2. **Load the configuration.** A
-    [`Hubzero\Config\Repository`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Config/Repository.php)
+    [`Hubzero\Config\Repository`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Config/Repository.php)
     is built for that client and bound as `config`. It has to come first,
     because the service providers read it.
 
@@ -218,7 +214,7 @@ $this['stack']
 ```
 
 A provider joins the stack by extending
-[`Hubzero\Base\Middleware`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/Middleware.php)
+[`Hubzero\Base\Middleware`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/Middleware.php)
 rather than `ServiceProvider`. On the site three do: the router, the
 component dispatcher, and the document — which is where the template renders.
 Each may act on the request, hand it onward, and act on the response coming

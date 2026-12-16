@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/developer.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_developer/api/controllers/
 ---
@@ -21,4 +21,4 @@ Endpoints under `/api/developer`, from the `com_developer` API controllers. Auth
 
 Handle a request for an OAuth2.0 Access Token and send the response to the client
 
-API version 1.0, task `token` in [`oauthv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_developer/api/controllers/oauthv1_0.php#L19).
+API version 1.0, task `token` in [`oauthv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_developer/api/controllers/oauthv1_0.php#L19).

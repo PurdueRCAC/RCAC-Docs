@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/01-activity.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
@@ -93,10 +93,10 @@ Event::trigger('system.logActivity', [
 ```
 
 The **System - Activity** plugin
-([`core/plugins/system/activity`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/system/activity/activity.php))
+([`core/plugins/system/activity`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/system/activity/activity.php))
 answers it. It ignores anything fired from the administrator interface and
 otherwise hands the array to
-[`Hubzero\Activity\Log`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Activity/Log.php),
+[`Hubzero\Activity\Log`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Activity/Log.php),
 which writes one row to `#__activity_logs` and then *broadcasts* it: one row in
 `#__activity_recipients` per person or group named in `recipients`, plus one
 for everyone with a matching subscription in `#__activity_subscriptions`.

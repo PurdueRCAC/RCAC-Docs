@@ -3,21 +3,22 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/developers/04-services/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/developers/04-services/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/services
 ---
 
 # Services
 
-The framework registers a small set of long-lived objects in the application
-container at boot: a cache store, a filesystem, a session, an event
-dispatcher. Extensions reach them through facades rather than constructing
-them, so that a hub can swap the implementation without touching extension
-code.
+Services are framework objects that do shared work: caching data, accessing
+files, keeping a visitor's session, and dispatching events. At startup, the
+framework registers them in an application **container**, a registry from
+which code requests an object by name. They are shared for the lifetime of
+that request. Extensions usually reach them through
+[facades](../foundation/facades.md), so a hub can swap an implementation
+without changing extension code.
 
 That indirection is the point, and it is also the thing that surprises
 people. A service can be configured into a do-nothing version, and the
@@ -88,10 +89,10 @@ container under the same key and the facade will pick it up.
 
 !!! note
     The facades are aliased in the **root** namespace. Almost every
-    file you write is namespaced, and there an unqualified `Filesystem` means
-    `Your\Namespace\Filesystem`, which does not exist — a fatal error the
-    moment the line runs. Import each facade you use (`use Filesystem;`) or
-    write it fully qualified (`\Filesystem::exists(...)`). See
+    file you write is namespaced. There an unqualified `Filesystem` means
+    `Your\Namespace\Filesystem`. A fallback may resolve it, but a real class
+    with that name can take precedence. Import each facade you use
+    (`use Filesystem;`) or write it fully qualified (`\Filesystem::exists(...)`). See
     [facades](../foundation/facades.md).
 
 Not every client registers every service. `Cache`, `Session`, `Module`,

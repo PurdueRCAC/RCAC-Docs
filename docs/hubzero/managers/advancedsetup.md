@@ -5,15 +5,11 @@ render_macros: false
 description: Connecting a hub to the outside services it commonly uses — analytics, external file storage for projects, the rich text editor, and CAPTCHA — and where the sign-in providers are covered instead.
 hubzero:
   upstream: docs/managers/02-advancedsetup.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/advancedsetup
-  source-id: '3338'
-  modified: '2015-09-21'
-  imported: '2026-09-09'
   summary: Connecting a hub to the outside services it commonly uses — analytics, external file storage for projects, the rich text editor, and CAPTCHA — and where the sign-in providers are covered instead.
 ---
 
@@ -35,17 +31,6 @@ you: it is an account at somebody else's service, held by a person who will
 eventually leave. Write down which account, in whose name, before you set one
 up. A dead API key is the commonest way an integration stops working, and it
 is the hardest to diagnose because nothing on the hub says so.
-
-!!! note
-    This page was imported as "Getting Started: Advanced Setup" and
-    was mostly a set of step-by-step instructions for registering the hub with
-    Facebook, LinkedIn, Google, ORCID, and CILogon. Those instructions were
-    stale, and they duplicated
-    [Authentication](configuring/authentication.md) and
-    [External authenticators](configuring/extauth.md), which cover the
-    same ground against the current plugins. They have been removed rather than
-    maintained in two places. What is left is the material that has nowhere
-    else to live.
 
 ## Sign-in providers
 

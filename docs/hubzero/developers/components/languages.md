@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/09-components/06-languages.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/components/languages
 ---
 
 # Languages
@@ -106,7 +105,7 @@ Nothing is logged, so the only way to find the ones you have not exercised is
 to look:
 
 ```bash
-php docs/_tools/lint/undefined-language-keys.php app/components/com_bookings
+php core/bin/lint/undefined-language-keys.php app/components/com_bookings
 ```
 
 Any further arguments are passed to `sprintf()`, so a string can carry

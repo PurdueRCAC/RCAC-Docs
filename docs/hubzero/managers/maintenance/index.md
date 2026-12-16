@@ -3,15 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/managers/03-maintenance/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/managers/03-maintenance/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/240/managers/maintenance
-  source-id: '3339'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Daily Maintenance
@@ -52,6 +49,10 @@ them, and they will not ask twice.
 4. Take the notice down. It has to come down by hand, or by a **Finish
     Publishing** date you set when you posted it.
 
+**When the release branch moves.** Upgrade the hub, with a backup first:
+[Upgrading a hub](../../sysadmins/upgrading.md). The same rule as below applies; an
+upgrade is a change you want to watch.
+
 **Never on a Friday afternoon.** Anything that cannot be tested first: URL
 rewriting, a template change, a permissions change on a live component. Those
 belong on a morning when you can watch what happens.
@@ -63,7 +64,7 @@ served by `com_cpanel`. It has no content of its own. It renders every
 administrator module published in the **cpanel** position, one collapsible
 panel per module:
 
-![The administrative dashboard, showing one collapsible panel per module published in the cpanel position](/assets/images/hubzero/managers/media/maintenance-dashboard.png)
+![The administrative dashboard: panels for support tickets, who is online, resources, members and the wish list, one for each module published in the cpanel position](/assets/images/hubzero/managers/media/maintenance-dashboard.png)
 
 ```php
 echo Html::sliders('start', 'panel-sliders', array('useCookie' => '1'));
@@ -130,8 +131,7 @@ filter is on **Site**.
     `mod_tools` counts tools in the **Installed** state but has no
     panel cell for it, so that count is never displayed. Its links also use a
     `status` query parameter where the pipeline screen reads `state`, so
-    clicking a count opens the full list unfiltered. Both are recorded in
-    a record kept with the project.
+    clicking a count opens the full list unfiltered. Both are known defects.
 
 ## In this section
 

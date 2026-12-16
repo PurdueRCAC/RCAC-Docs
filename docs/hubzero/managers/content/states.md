@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/08-content/states.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
@@ -53,7 +53,7 @@ used before, read [Deleting](#deleting) below.
 
 The hub has two model base classes, and both define the same three numbers.
 
-[`Relational`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Database/Relational.php), which
+[`Relational`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Database/Relational.php), which
 the newer components use:
 
 ```php
@@ -62,7 +62,7 @@ the newer components use:
 	const STATE_DELETED     = 2;
 ```
 
-[`Base\Model`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/Model.php), which the
+[`Base\Model`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/Model.php), which the
 older ones use, adds a fourth:
 
 ```php
@@ -99,7 +99,7 @@ class.** `2` means deleted.
 
 The filter dropdown on the older administrator lists is built by
 `publishedOptions()` in
-[`Html\Builder\Grid`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Html/Builder/Grid.php),
+[`Html\Builder\Grid`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Html/Builder/Grid.php),
 which `Html::grid('publishedOptions')` calls. It offers five entries:
 
 | Label on screen | Value it submits |
@@ -127,7 +127,7 @@ There is no way to tell from the label, so use the screen itself:
 (archived) and `-2` (trashed). The Article Manager is the clearest example:
 its state task maps exactly those four tasks onto exactly those four values,
 in
-[`com_content/admin/controllers/articles.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_content/admin/controllers/articles.php).
+[`com_content/admin/controllers/articles.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_content/admin/controllers/articles.php).
 The module manager and the language manager present the same four words.
 
 **Screens using the platform scheme** store `1`, `0` and `2`, where `2` is a
@@ -149,7 +149,7 @@ are simply two different conventions living in one administrator interface.
 
 The front end is not confused by any of this, because it asks only for
 `state = 1`. Every module that lists content — see
-[`mod_articles_latest`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/modules/mod_articles_latest/helper.php),
+[`mod_articles_latest`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/modules/mod_articles_latest/helper.php),
 for instance — filters on the published value and nothing else. Anything
 that is not published is invisible to visitors, whichever of the other
 numbers it holds.
@@ -184,7 +184,7 @@ vocabularies meet in one component, and it is worth walking through because
 every symptom here is one you could otherwise waste an afternoon on.
 
 The note editor offers three states, in
-[`admin/views/notes/tmpl/edit.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_members/admin/views/notes/tmpl/edit.php):
+[`admin/views/notes/tmpl/edit.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_members/admin/views/notes/tmpl/edit.php):
 **Unpublished** (`0`), **Published** (`1`) and **Trashed** (`2`). That is the
 platform scheme, and by the platform's own definition `2` is deleted, not
 trashed.
@@ -200,9 +200,9 @@ nothing in the component ever writes. Selecting it could not match a note
 even if the filter worked.
 
 It does not work. The dropdown is named `filter_published` in
-[`display.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_members/admin/views/notes/tmpl/display.php),
+[`display.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_members/admin/views/notes/tmpl/display.php),
 while the controller reads a request variable called `state` in
-[`notes.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_members/admin/controllers/notes.php).
+[`notes.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_members/admin/controllers/notes.php).
 Nothing connects the two, so the filter defaults to `-1` on every request,
 the controller's `if ($filters['state'] >= 0)` test never passes, and the
 list always shows every note regardless of what the dropdown says.

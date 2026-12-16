@@ -3,15 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/users/11-groups/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/users/11-groups/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/users/groups
-  source-id: '3303'
-  modified: '2015-09-22'
+  screenshots: ok
 ---
 
 # Groups
@@ -37,7 +34,7 @@ Hubs have three arrangements that sound alike and do quite different jobs.
 - A **group** is what this chapter is about: a space members create and run
     themselves, with its own pages, forum, files and membership. You join one,
     or are invited to it.
-- A [**project**](../projects.md) is a workspace for a small team
+- A [**project**](../projects/index.md) is a workspace for a small team
     preparing files and data before any of it is released. Its owner picks the
     team and decides whether anyone else ever sees it. It is about work in
     progress rather than community: there is no forum and no wiki, and nobody
@@ -76,6 +73,8 @@ leave **Overview** readable by anyone and shut everything interesting —
 files, forum, wiki — to members, so a group can look almost empty from
 outside and be busy within.
 
+![Browse Groups: the search box and the state and join policy filters, and a card for each group with its logo, alias, title, join policy and a Join Group button](/assets/images/hubzero/users/media/groups-browse.png)
+
 Open a group and use the button at the top of its sidebar. What the button
 offers depends on the group's join policy:
 
@@ -100,6 +99,8 @@ manager left cannot leave; promote someone else first.
 ## The group page
 
 Every group page has the same frame:
+
+![A group's overview as a visitor sees it: the logo, the Login button where a member would see the membership menu, and the tab menu down the sidebar with padlocks on the tabs kept to members, beside the group's description and members](/assets/images/hubzero/users/media/groups-page.png)
 
 - The group's **logo** at the top of the sidebar, linking back to the group's
     home page.

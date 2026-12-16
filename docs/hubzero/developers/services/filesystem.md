@@ -4,16 +4,15 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/04-services/02-filesystem.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/services/filesystem
 ---
 
 # Filesystem
 
-[`Hubzero\Filesystem\Filesystem`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Filesystem/Filesystem.php)
+[`Hubzero\Filesystem\Filesystem`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Filesystem/Filesystem.php)
 is the file API. It holds an adapter, delegates every operation to it, and
 adds a virus scan, path normalisation, and a macro mechanism. Because the
 adapter is chosen at boot, the same calls work whether the hub writes to
@@ -60,9 +59,9 @@ to pass `isSafe()`, and code that writes the file itself skips it.
 ```
 
 With `ftp_enable` set in the global configuration the adapter is
-[`Ftp`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Filesystem/Adapter/Ftp.php),
+[`Ftp`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Filesystem/Adapter/Ftp.php),
 configured from the `ftp_*` values; otherwise it is
-[`Local`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Filesystem/Adapter/Local.php),
+[`Local`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Filesystem/Adapter/Local.php),
 constructed with the shell command used for virus scanning. A third
 adapter, `None`, exists for tests. Four macros are registered on the way
 out; see below.
@@ -103,7 +102,7 @@ $contents = Filesystem::read($path);
 
 `copy()` and `rename()` call `assertPresent()` on the source first, so a
 missing source raises
-[`FileNotFoundException`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Filesystem/Exception/FileNotFoundException.php)
+[`FileNotFoundException`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Filesystem/Exception/FileNotFoundException.php)
 rather than returning `false`.
 
 `delete()` asserts the same way, which is the one that surprises people:
@@ -175,7 +174,7 @@ characters of Unicode:
 ## Macros
 
 A macro adds one method to the filesystem object. It implements
-[`MacroInterface`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Filesystem/MacroInterface.php)
+[`MacroInterface`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Filesystem/MacroInterface.php)
 — usually by extending `Hubzero\Filesystem\Macro\Base`, which supplies
 `setFilesystem()` — and provides `getMethod()` and `handle()`:
 

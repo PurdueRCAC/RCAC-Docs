@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/26-projects.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/components/projects
-  source-id: '3385'
-  modified: '2016-07-12'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Projects
@@ -80,6 +76,8 @@ This is the screen you open when someone writes to you, which is how nearly
 all project administration starts: a team is out of space, a project owner
 has left the institution, or a project that should have gone live is stuck
 part-way through setup.
+
+![The Projects list: each project with its picture, title and alias, owner, team, status, privacy, quota and activity](/assets/images/hubzero/managers/media/projects-admin-list.png)
 
 The default screen lists every project on the hub. The filter bar has a
 **Search** box and four drop-downs — **Status**, **Privacy**, **Access**
@@ -235,13 +233,15 @@ if ($this->config->get('edit_settings', 0) == 0)
 $this->section = in_array($this->section, $sections) ? $this->section : 'info';
 ```
 
-— [`setup.php:1092-1098`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_projects/site/controllers/setup.php).
+— [`setup.php:1092-1098`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_projects/site/controllers/setup.php).
 Set it to **No** and the route is removed, and both of the links that lead
 to the team editor go with it. The **Edit Team** button on a project's Team
 tab and the **Invite people** entry in the project's own options menu are
 still drawn, but following either now lands silently on the project
 description form, with no message and no clue that the screen it named has
-been taken away. A project's Team tab still lists the team and still lets a
+been taken away.
+
+A project's Team tab still lists the team and still lets a
 manager approve a membership request; what it stops doing is letting anyone
 add, remove or re-role a member. Nothing about the option's label tells you
 any of this.
@@ -340,16 +340,16 @@ nothing in the administrator interface says it.
 Every project created by this release has version tracking switched off. The
 setup controller writes `versionTracking` as `0` when the project record is
 first made and again when the project is activated
-([`setup.php:103`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_projects/site/controllers/setup.php),
+([`setup.php:103`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_projects/site/controllers/setup.php),
 line 536), there is no option anywhere — component, plugin or project — that
 sets it to `1`, and no screen offers to change it.
 
 The value chooses the repository adapter. With it off, the project gets the
 `nogit` adapter instead of the `git` one
-([`repo.php:111-120`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_projects/models/repo.php)),
+([`repo.php:111-120`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_projects/models/repo.php)),
 and that adapter's `history()`, `diff()`, `restore()` and `getTrash()` are
 stubs that return `false`
-([`nogit.php:520-562`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_projects/models/adapters/nogit.php)).
+([`nogit.php:520-562`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_projects/models/adapters/nogit.php)).
 The project directory is a plain directory; no repository is created in it.
 
 What a member sees, in the project's **Files** tab:
@@ -386,11 +386,15 @@ as `/srv/projects/<alias>/files`.
 
 Because the files are a real directory on a real filesystem, a hub can also
 offer SFTP into them, which is the practical way to move data too large for a
-browser upload. That access is granted through the per-project system group
+browser upload.
+
+That access is granted through the per-project system group
 (`pr-<alias>`) rather than through anything in this component: the hub's
 directory service has to publish those groups and the file server has to
 honour them. Files arriving that way appear in the project's file listing once the sync
-has run. If SFTP is
+has run.
+
+If SFTP is
 available on your hub, the connection details and the local password a member
 needs are hub-specific; document them for your own users rather than assuming
 the defaults here.

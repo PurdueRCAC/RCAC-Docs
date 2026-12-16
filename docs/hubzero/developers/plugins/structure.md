@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/10-plugins/02-structure.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/plugins/structure
 ---
 
 # Structure
@@ -61,7 +60,7 @@ and a `wiki` group plugin of the same name would coexist without conflict.
 
 The group name is not a label. It is a path segment, and it comes from the
 database:
-[`Hubzero\Plugin\Loader::path()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/Loader.php)
+[`Hubzero\Plugin\Loader::path()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/Loader.php)
 takes the `folder` column of the extension row, joins it to `plugins`, and
 looks for that directory. The same value is the prefix on the events the
 plugin hears, because `Event::trigger('bookings.onReservationCreate', …)`
@@ -183,7 +182,7 @@ namespaced file usually *works*, because the alias autoloader falls back to
 the last segment of the class name, and then fails later in a handful of
 specific situations. Read [Facades](../foundation/facades.md#importing-a-facade)
 for which ones, and run
-`php docs/_tools/lint/missing-facade-imports.php app/plugins/bookings/notify` before
+`php core/bin/lint/missing-facade-imports.php app/plugins/bookings/notify` before
 you ship.
 
 ## The entry guard

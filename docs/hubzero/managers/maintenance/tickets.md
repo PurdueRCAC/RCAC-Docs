@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/03-maintenance/03-tickets.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/240/managers/maintenance/tickets
-  source-id: '3342'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Support Tickets
@@ -82,7 +79,7 @@ the current administrator and to unassigned.
 
 ## Working a ticket
 
-![An example support ticket reporting a 500 error when searching the forum](/assets/images/hubzero/managers/media/tickets-example-ticket.png)
+![An open ticket in the administrator: the member's report and the details collected with it, its status, severity and owner beside it, and the form for the first reply below](/assets/images/hubzero/managers/media/tickets-ticket.png)
 
 Reply first, then diagnose. A short acknowledgement tells the user the ticket
 landed somewhere, and it costs nothing.
