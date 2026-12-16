@@ -7,7 +7,7 @@ status: in_review
 branch: feature/hubzero-docs-sync
 base: main
 current_phase: done
-last_updated: '2026-11-09'
+last_updated: '2026-12-16'
 phases:
 - id: P1
   name: 'Pin bump and structure: six books, root pages, nav, image fallback, config-driven
@@ -84,7 +84,7 @@ phases:
     'help.hubzero.org' main.py && HUBZERO_CMS="${HUBZERO_CMS:-../hubzero-cms}" .venv/bin/python
     tools/hubzero/import_docs.py check --final
 review:
-  last_reviewed_commit: b8fa00ce81aa572b7a92a21ef323f033098c3e4e
+  last_reviewed_commit: a04984455ba20495dc3aec6550f85a102b73b740
   verdict: approved
   blocked_reason: ''
 ---

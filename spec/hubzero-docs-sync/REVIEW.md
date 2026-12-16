@@ -5,118 +5,111 @@
 > see `PLAN.md`/`TECH.md` (avoids grading-its-own-homework / plan-sycophancy). Every finding cites
 > **evidence** — a build/render/link result or a direct read of the diff — not an assertion.
 
-- **Reviewed commit:** b8fa00ce81aa572b7a92a21ef323f033098c3e4e  ·  **Base:** main  ·  **Date:** 2026-11-09
+- **Reviewed commit:** a04984455ba20495dc3aec6550f85a102b73b740  ·  **Base:** main (`23248d13`)  ·  **Date:** 2026-12-16
 - **Verdict:** approved
-- **Cycle:** 1 of ≤3
+- **Cycle:** 2 of ≤3
+
+Cycle 1 (2026-11-09) approved `b8fa00ce` with no CONFIRMED findings. That branch's history was lost
+locally, and the work was rebuilt as one commit on current `main` (`a0498445`). This cycle re-reviews
+the rebuilt commit from scratch rather than trusting the claim that its import output is identical.
+The blind reviewer was a fresh subagent. It was barred from reading PLAN, TECH, `research/`, META and
+the cycle-1 review.
 
 ## Verification run
 
-Commands actually executed by the blind reviewer (fresh subagent, denied PLAN/TECH/research/META) and
-their outcomes. The working tree was left clean at the reviewed commit.
+Commands the blind reviewer ran and what they returned. Upstream was extracted at the pin with
+`git archive cb28d5e8 docs gh-pages`. Every independent check ran on scripts the reviewer wrote
+from that extract. None relies on the importer's own `check`.
 
 - `.venv/bin/mkdocs build --strict 2>&1 | .venv/bin/python .agents/factory/bin/strict_check.py` →
-  `PASS: no new --strict warnings (0 present, all in baseline of 0)`; build exit 0; no `WARNING`,
-  `ERROR`, or `Traceback` in the log. The only nav-orphan INFO lines are the pre-existing
-  `index.md, tags.md, templates.md`; none under `hubzero/`.
-- `find site/hubzero -name index.html | wc -l` → **448**. `site/hubzero/{managers/installing,
-  developers/aws, developers/tutorials, license}/` absent; `site/hubzero/sysadmins/` present.
-  Landing "The books" links in order `sysadmins, managers, users, tools, developers, reference`.
-- **R2 independent re-derivation** — a scratch script re-implementing upstream's
-  `build_site.load_section` over `git ls-tree` at `cb28d5e8…` + `gh-pages/site.json`: upstream
-  published pages 448 · local pages 448 · missing 0 · extra 0 · title mismatches 0 · `upstream:`
-  path mismatches 0.
-- **R4/R10 HTML sweep** of all 448 `site/hubzero/**/index.html` articles: images 188, empty/missing
-  `alt` 0, missing image files 0, empty headings 0, pages with H1 count ≠ 1: 0, heading-level
-  skips 0. The three GOAL-named images (`admin-menu-bar.png`, `maintenance-dashboard.png`,
-  `spam-antispam-plugins.png`) resolve under `site/assets/images/hubzero/managers/media/`.
-- **R6/R7** — `grep -rl 9c1a8c67 docs/hubzero` → 0; pages lacking the new pin `cb28d5e8…` → 0 of 448.
-  Status stamps render per status (generated 154 / rewritten 268 / reviewed 23 / draft 1 / none 2),
-  wording matching upstream `build_review_stamp` at the pin. `&lt;!-- status` visible in site → 0.
-- **R8** — `tools/hubzero/import_docs.py check` and `check --final` → `check: PASS (448 pages; books:
-  sysadmins, managers, users, tools, developers, reference)`, with the three expected
-  `image … resolved by basename` notes. Full `import` + `tools/generate_breadcrumbs.py` then
-  `git status --porcelain -- docs/hubzero docs/assets/images/hubzero docs/assets/data/breadcrumbs.json
-  mkdocs.yml tools` → 0 lines (byte-identical re-import). Tree restored afterward.
-- **R9** landing render — `<title>About Hubzero - RCAC Documentation</title>`, one H1; MIT bullet and
-  provenance paragraph both link `blob/cb28d5e8…/LICENSE`; "maintained in" present; the "in the
-  repository and is published" / "lives in" sentence absent; no `site/hubzero/license/`.
-- **R5** — script over the 32 upstream `reference/api/*.md` vs rendered output: source endpoints 257,
-  rendered endpoint `h2` 257; parameter-table row counts equal on every page.
-- **R11** — `site/index.html` HUBzero card `href="hubzero/"`; source card links `hubzero/index.md`.
-- **R12** — `hubzero.github.io` in `docs/hubzero` → 0. `help.hubzero.org` → 2 hits, both inside the
-  fenced `composer.json` include (`developers/templates/packaging.md:237`,
-  `developers/components/packaging.md:83`), exempt per the R12 amendment. Upstream's three
-  `hubzero.github.io` references now point to `../index.md#about-the-documentation` /
-  `#about-the-documentation` / the `/hubzero/` replacement.
-- **R13** — `site/hubzero/users/publications/index.html` contains `Assigned to &lt;name&gt;`; raw
-  `<name>` absent.
-- **R1/§4** — `mkdocs.yml` nav region: System administrators, Hub managers, Hub users, Tools,
-  Developers, Reference, Writing guide; all hunks inside the `>>>/<<< hubzero nav` markers.
-  `generate_breadcrumbs.py` → 717 entries, `git diff` 0 lines, 16 `sysadmins` entries.
-- **Invariants §2/§3/§7/§12** — `git diff --stat main...HEAD -- docs/stylesheets overrides
-  docs/assets/js requirements.txt Dockerfile.geddes-prod k8s .github` → empty. `Co-Authored-By`
-  in `git log main..HEAD` → 0; all 7 subjects are `[feature] Imperative…`. `render_macros: false`
-  on 448/448 pages; the 5 pages containing literal `{{` keep it inside fences.
-- Eyeballed article HTML of the landing page, `sysadmins/installing/`,
-  `sysadmins/preparing/debian-12/`, `developers/conventions/php-style/`, `reference/api/answers/`,
-  `users/publications/` — prose, tables and code blocks render with no stray markup.
+  **PASS**: 0 warnings against a baseline of 0. The build exits 0, and the log has no `ERROR` or
+  `Traceback`.
+- `tools/hubzero/import_docs.py check` and `check --final` → **PASS**: 448 pages in six books. The
+  run prints the three expected "resolved by basename" image notes.
+- **R8 reproducibility:** a full `import` followed by `tools/generate_breadcrumbs.py` (725 entries)
+  leaves `git status --porcelain` with 0 lines.
+- **R2 parity, derived independently:** the reviewer ran upstream `gh-pages/build_site.py`
+  `load_section` over `site.json` at the pin. Upstream publishes 448 pages: sysadmins 16, managers
+  95, users 38, tools 34, developers 108, reference 155 and root 2. Matching them against each
+  page's `hubzero.upstream` front-matter gives 448↔448, with 0 missing, 0 extra and 0 duplicates.
+  On all 448 pages the rendered H1 equals the upstream title, the status equals the upstream status
+  and the recorded commit is the pin.
+- **Nav order:** the order inside the nav markers matches upstream's walk order on all 448 entries.
+  Every `mkdocs.yml` hunk falls inside the markers.
+- **Removed pages:** `managers/installing`, `developers/aws`, `developers/tutorials`, `license` and
+  `plan` are absent from `docs/`, `site/`, the nav and the breadcrumbs, and no link points to them.
+- **Rendered sweep of `site/hubzero/**`** (448 pages):
+  - exactly 1 H1 on every page;
+  - no empty headings and no skipped heading levels;
+  - 188 images, all resolving and all with non-empty alt text;
+  - no raw `<!-- status` comments;
+  - no tables without a header row;
+  - no empty links and no vague link text.
+- **Image files:** all 172 files are byte-identical (sha1) to upstream at the pin. The images that
+  pages reference and the images present on disk match exactly.
+- **Internal links:** a scan of 13,963 article hrefs finds 0 broken files and 0 broken anchors.
+- **GitHub links:** all 1,690 point at the pin, and all 829 unique blob/tree paths exist at
+  `cb28d5e8`.
+- **R5:** the 32 source `reference/api` pages hold 257 endpoint headings and 1,221 parameter rows.
+  All of them render.
+- `mkdocs serve` was not run. The reviewer inspected the built HTML directly.
 
-Orchestrator sanity check (post hand-back): tree clean; `site/hubzero` 448 pages; license and aws
-directories absent; `blob/cb28d5e8` on the landing page; `Assigned to &lt;name&gt;` rendered.
+Orchestrator sanity check after hand-back:
+- the working tree is clean and HEAD is still `a0498445`;
+- the hubzero-cms clone is untouched;
+- `site/hubzero` holds 448 pages;
+- `license/` and `managers/installing/` are absent;
+- the landing page's `<title>` is "About Hubzero - RCAC Documentation".
 
 ## Requirement → evidence matrix
 
 | R-ID | Implemented by (file/commit) | Verified how | Status |
 |------|------------------------------|--------------|--------|
-| R1 | `mkdocs.yml` nav region; `docs/hubzero/index.md` (60aef283) | nav + landing link order vs `site.json` | ✅ |
-| R2 | `tools/hubzero/import_docs.py`, `import.yml` `expected_pages: 448` | independent re-derivation from upstream tree: 448 = 448, 0 missing/extra/title mismatches; removed pages absent | ✅ |
-| R3 | importer link rewriting | `--strict` PASS with empty baseline; importer `check` link/anchor pass | ✅ |
-| R4 | `Resolver` basename fallback (60aef283) | 188 images, 0 empty alt, 0 missing files; 3 named images OK | ✅ |
-| R5 | imported `reference/api/*` | 257/257 endpoint headings; parameter-table rows equal | ✅ |
-| R6 | `hubzero:` front-matter + `main.py` stamp (b8fa00ce) | 448/448 carry the new pin, 0 carry the old; stamps render per status | ✅ |
-| R7 | front-matter conversion | no metadata header text in `site/` | ✅ |
-| R8 | importer + `import.yml` | full re-import + breadcrumbs → 0 porcelain lines | ✅ |
-| R9 | `retitle`, `replacements:`, `about_block` (6f6a57d7) | landing render checks | ✅ |
-| R10 | `drop_empty_headings` (bc2a1871) | 0 empty headings, 1 H1/page, 0 level skips across 448 pages | ✅ |
-| R11 | `docs/index.md` card | `href="hubzero/"` in `site/index.html` | ✅ |
-| R12 | `rewrite_pages_text`, `pages_targets`, `replacements:` | 0 `hubzero.github.io`; `help.hubzero.org` only in exempt fenced include | ✅ |
-| R13 | `escape_unknown_tags` (bc2a1871) | `Assigned to &lt;name&gt;` rendered | ✅ |
+| R1 | `mkdocs.yml` nav region, `docs/hubzero/index.md` (a0498445) | nav order = upstream walk order; landing links the six books in `site.json` order | ✅ |
+| R2 | `tools/hubzero/import_docs.py`, `import.yml` | independent `load_section` re-derivation: 448↔448, titles equal; removed pages absent | ✅ |
+| R3 | importer link rewriting | `--strict` PASS; 13,963 hrefs, 0 broken files/anchors | ✅ |
+| R4 | importer image resolution (basename fallback) | 188/188 images resolve with alt; 172 files sha1-identical to upstream | ✅ |
+| R5 | imported `reference/api/*` | 257/257 endpoints, 1,221/1,221 parameter rows | ✅ |
+| R6 | `hubzero:` front-matter + `main.py` stamp/banner | status matches upstream on 448/448 (445 stamps, 1 Draft banner, 2 root pages without status); pin on 448/448 | ✅ |
+| R7 | front-matter conversion | no metadata header in the HTML | ✅ |
+| R8 | importer + `import.yml` | re-import + breadcrumbs → 0 porcelain lines | ✅ |
+| R9 | landing retitle, sentence replacement, about block | title/H1 "About Hubzero"; MIT `LICENSE` blob at the pin linked; "maintained in the RCAC-Docs repository"; old sentence gone; no `/hubzero/license/` | ✅ |
+| R10 | empty-heading drop | 0 empty headings, 1 H1/page, 0 level skips | ✅ |
+| R11 | `docs/index.md` home card | card links `hubzero/index.md` | ✅ |
+| R12 | link/text rewriting | `help.hubzero.org` only in the two exempt `composer.json` includes; 0 `hubzero.github.io` | ✅ |
+| R13 | unknown-tag escape | `Assigned to &lt;name&gt;` rendered on `users/publications/` | ✅ |
 
-Unmapped changes (possible scope creep): none of substance. The "About these docs" nav group
-collapsing to a bare "Writing guide" entry follows from R9 (license page dropped); the home card
-text naming system administrators follows from R1; the `memberimportarchive` nav label and the new
-`massmail` reference page come from upstream titles/pages at the pin (R2).
+Unmapped changes (possible scope creep): none.
+- `main.py`: the banner wording follows upstream `build_status_banner` at the pin, and the
+  `help.hubzero.org` sentence is gone (R6, R12).
+- `docs/index.md`: one line of card text naming system administrators (R1, R11).
+- `breadcrumbs.json`: regenerated, which the zero diff on regeneration confirms.
+
+Invariants:
+- §2: the a11y layer, `requirements.txt`, the Dockerfile, k8s and `.github` are untouched.
+- §12: the single commit subject is `[feature] …`, and no commit in `main..HEAD` has a
+  `Co-Authored-By` trailer.
 
 ## Findings
 
-No CONFIRMED findings. Every candidate was refuted by command (an API-reference row-count
-discrepancy was the checker counting a header row; the one "rewritten" stamp without "against" on
-`reference/index.md` matches upstream's own stamp for a page with no `reviewed-against`; the
-literal-`{{` count matched upstream file-for-file, all inside fences).
+No CONFIRMED and no PLAUSIBLE findings this cycle.
 
-### [LOW/PLAUSIBLE] Landing "Status" bullet promises a per-page review list the section does not hold
-- **Where:** `docs/hubzero/index.md` ("About the documentation" section, Status bullet)
-- **Concern:** The bullet links `#about-the-documentation`, the section it sits in, with text
-  saying it shows "which pages have been reviewed"; the section has no per-page list. This is
-  exactly the mapping R12 specifies for upstream's status page, so it is contract-conformant.
-  A reword is a later editorial choice for the HUBzero team, not a defect of this cycle.
-- **Authoritative source to check:** GOAL R12 (status-page links → the landing section); Nick's call.
+Cycle 1 left two LOW/PLAUSIBLE notes for the HUBzero team. Both are still true and both still sit
+outside this cycle's scope:
+- the landing page's Status bullet links its own section, which R12 prescribes;
+- `style.md` still describes upstream's `gh-pages` pipeline, which is carry-through prose and a
+  GOAL non-goal.
 
-### [LOW/PLAUSIBLE] Writing guide still describes upstream's `gh-pages` pipeline
-- **Where:** `docs/hubzero/style.md:15`, `:20`, `:161`
-- **Concern:** The page describes `gh-pages/build_site.py` / `site.json` as the publishing pipeline.
-  It is carry-through prose, explicitly out of scope by the GOAL non-goals ("not correcting or
-  reviewing HUBzero content"). Worth a note for the HUBzero team's first edit cycle in RCAC-Docs.
-- **Authoritative source to check:** `tools/hubzero/README.md` (the actual pipeline, until retired).
+The only technical-accuracy-type content is the sysadmin installation prose. GOAL rules it out of
+scope ("not correcting or reviewing HUBzero content").
 
 ## Human-gate triggers
 
-- Not triggered by a defect: there is no CONFIRMED finding. The diff does touch high-impact files
-  (`mkdocs.yml` nav region, `main.py` status-stamp wording, `tools/hubzero/**`, regenerated
-  `docs/assets/data/breadcrumbs.json`), all verified by execution above. Per GOAL, the PR is merged
-  by Geoffrey Lentner, which is the normal sign-off for those paths. A merge to `main` auto-deploys
-  within ~5 minutes; the four accepted 404s (`managers/installing`, `developers/aws`,
-  `developers/tutorials`, `license`) go live with it.
+- **Not triggered by a defect,** because there is no CONFIRMED finding.
+- **High-impact files touched:** `mkdocs.yml` (nav markers only), `main.py`, `tools/hubzero/**` and
+  the regenerated `breadcrumbs.json`. All were verified by running the checks above.
+- **Sign-off:** Geoffrey Lentner merges, per GOAL.
+- **Deploy:** a merge to `main` deploys within ~5 minutes. The accepted 404s go live with it.
 
 ## Optional completeness sub-pass (separate reviewer; may see TECH.md)
 
