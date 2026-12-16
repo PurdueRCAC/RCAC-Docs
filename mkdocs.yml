@@ -251,6 +251,7 @@ nav:
       - userguides/boxfolder/index.md
       - Overview: userguides/boxfolder/overview.md
       - Accounts: userguides/boxfolder/accounts.md
+      - Downloading Data with Rclone: userguides/boxfolder/box-rclone.md
       - Frequently Asked Questions: userguides/boxfolder/faqs.md
     - REED Folder:
       - userguides/reedfolder/index.md
