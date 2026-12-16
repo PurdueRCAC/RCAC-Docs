@@ -25,6 +25,9 @@ To effectively use Anvil Object Storage, it is essential to understand how it di
 | **Metadata** | Customizable, searchable | Fixed (system attributes) | Fixed | Fixed |
 | **Typical Use Case** | Data lakes, ML training datasets | Running jobs and temporary job outputs | Long-term shared data for a research group | Personal configs and scripts |
 
+!!! warning "No backups"
+    Anvil Object Storage buckets are not backed up. Objects that you delete or overwrite cannot be recovered, so keep a separate copy of any data you cannot afford to lose.
+
 ---
 
 ## The Object Model 

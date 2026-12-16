@@ -49,6 +49,4 @@ https://s3.rcac.purdue.edu/bucket-name/object-key
 
 The Depot Object S3 API is accessible from any Purdue network.
 
-<!-- TODO(review): confirm off-campus / cloud-provider access policy for s3.rcac.purdue.edu (VPN required or not) and document it here. -->
-
 Next, set up a client using the [User Tools](usertools.md) guide.

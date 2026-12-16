@@ -17,6 +17,9 @@ Any S3-compatible client can use the Depot Object Store. This page shows how to 
 
 In the examples below, replace `bucketname` with the name of your bucket.
 
+!!! tip
+    Uploading many small files one at a time is slow because each object is a separate request. Before uploading a directory of small files, see [Planning for Performance](concepts.md#planning-for-performance).
+
 ## Rclone
 
 [`rclone`](https://rclone.org/) is a command-line tool for syncing and copying data to and from cloud and object storage.
@@ -30,6 +33,9 @@ module avail rclone
 ```
 
 If it is listed, load it with `module load rclone`. Otherwise, or on your own computer, [download and install `rclone`](https://rclone.org/downloads/). Confirm it works with `rclone version`.
+
+!!! note
+    `rclone` is not installed on the Data Depot server, `data.rcac.purdue.edu`. If you work from that server, use [`s3cmd`](#s3cmd) instead.
 
 ### 2. Create a remote
 
@@ -95,7 +101,17 @@ chmod 600 ~/.config/rclone/rclone.conf
 !!! note
     `s3cmd` reads a single configuration file (`~/.s3cfg` by default). To work with more than one S3 service, such as Depot Object and Anvil Object Storage, keep a separate file for each and select it with `--config`.
 
-### 1. Configure `s3cmd`
+### 1. Check that `s3cmd` is available
+
+`s3cmd` is installed on the Negishi, Gilbreth, and Gautschi login nodes and on the Data Depot server, `data.rcac.purdue.edu`. Confirm it is available:
+
+```bash
+s3cmd --version
+```
+
+On your own computer, install it with `pip install s3cmd` or [download it from the s3cmd website](https://s3tools.org/download).
+
+### 2. Configure `s3cmd`
 
 Run:
 
@@ -113,7 +129,7 @@ When prompted, enter:
 
 Accept the defaults for the remaining prompts, test the connection, and save.
 
-### 2. Example configuration file
+### 3. Example configuration file
 
 The relevant lines of `~/.s3cfg` look like this:
 
@@ -154,13 +170,23 @@ chmod 600 ~/.s3cfg
 
 ### 1. Install boto3
 
-Install `boto3` into a Python virtual environment:
+Current versions of `boto3` require a recent Python. The default system `python3` on RCAC clusters is too old and installs an outdated `boto3`, so load the `conda` module first, then install `boto3` into a Python virtual environment:
 
 ```bash
+module load conda
 python3 -m venv ~/boto3-env
 source ~/boto3-env/bin/activate
-pip install boto3
+pip install --upgrade pip boto3
 ```
+
+Confirm the installed version:
+
+```bash
+python -c "import boto3; print(boto3.__version__)"
+```
+
+!!! note
+    If you created an environment with the system `python3` before, delete it (`rm -rf ~/boto3-env`) and create it again after running `module load conda`.
 
 ### 2. Provide credentials
 
@@ -180,7 +206,7 @@ s3 = boto3.client("s3", endpoint_url="https://s3.rcac.purdue.edu")
 ```
 
 !!! tip
-    `boto3` 1.28.57 and later also read the endpoint from the `AWS_ENDPOINT_URL` environment variable. If you set `AWS_ENDPOINT_URL=https://s3.rcac.purdue.edu`, you can create the client with `boto3.client("s3")`.
+    `boto3` 1.28.57 and later also read the endpoint from the `AWS_ENDPOINT_URL` environment variable. If you set `AWS_ENDPOINT_URL=https://s3.rcac.purdue.edu`, you can create the client with `boto3.client("s3")`. Older versions ignore this variable and send requests to Amazon AWS instead, which fail with an `InvalidAccessKeyId` error. If you see that error, pass `endpoint_url` explicitly or upgrade `boto3`.
 
 ### 3. Common `boto3` operations
 

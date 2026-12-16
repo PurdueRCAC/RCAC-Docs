@@ -17,17 +17,26 @@ draft: false
 
 The `mykeys` tool retrieves your S3 credentials for the Depot Object Store. It fetches your access key and secret key from the RCAC S3 key service.
 
-<!-- TODO(review): confirm where mykeys is deployed for Depot Object (all community cluster front-ends?) and whether it needs a flag to choose Depot vs. Anvil keys. Update the sentence below and the example output once deployed. -->
-
 !!! note "Prerequisites"
     Your research group must have [Depot Object space](access.md#getting-space), and you must be a member of that group, before you can retrieve credentials.
 
 ### Usage
 
-Log in to a community cluster front-end and run:
+`mykeys` is available on the following systems:
+
+- Negishi, Gilbreth, and Gautschi login nodes
+- The Data Depot server, `data.rcac.purdue.edu`
+
+If you use one of these clusters, log in to one of its login nodes and run:
 
 ```bash
 mykeys
+```
+
+If you do not have access to Negishi, Gilbreth, or Gautschi, run `mykeys` on the Data Depot server instead. Replace `myusername` with your Purdue career account username:
+
+```bash
+ssh myusername@data.rcac.purdue.edu mykeys
 ```
 
 ### Example Output

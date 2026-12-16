@@ -47,6 +47,9 @@ The Depot Object Store offers research groups that need centralized S3 object st
 
     The Depot Object Store is redundant and protected against hardware failures by Ceph replication and erasure coding.
 
+    !!! warning "No backups"
+        Buckets in the Depot Object Store are **not backed up**. Replication protects against hardware failure, but it does not protect against accidental deletion or overwriting. Objects that you delete or overwrite cannot be recovered, so keep a separate copy of any data you cannot afford to lose.
+
 - **Restricted Data**
 
     The Depot Object Store **is** suitable for non-HIPAA human subjects data. See the Data Depot [FAQ](../faqs.md#what-do-i-need-to-do-in-order-to-store-non-hipaa-human-subjects-data-in-the-data-depot) for a data security statement for your IRB documentation. The Depot Object Store is **not** approved for regulated data, including HIPAA, ePHI, FISMA, or ITAR data.
