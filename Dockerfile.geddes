@@ -1,5 +1,7 @@
 # Build stage
-FROM python:3.11-slim AS builder
+# Base images come from the AWS public mirror of the Docker official images:
+# anonymous Docker Hub pulls from GitHub runners can fail with 429 errors.
+FROM public.ecr.aws/docker/library/python:3.11-slim AS builder
 
 WORKDIR /docs
 RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
@@ -15,7 +17,7 @@ RUN sed -i 's|site_url:.*|site_url: https://rcac-docs-dev.geddes.rcac.purdue.edu
     zensical build --clean
 
 # Serve stage
-FROM nginx:alpine
+FROM public.ecr.aws/docker/library/nginx:alpine
 COPY --from=builder /docs/site /usr/share/nginx/html
 # Same server config as production (absolute_redirect off avoids redirect loops behind the ingress)
 COPY k8s/geddes-prod/nginx.conf /etc/nginx/conf.d/default.conf
