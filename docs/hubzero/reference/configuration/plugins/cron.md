@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/configuration/plugins/cron.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/plugins/cron/*/*.xml
 ---
@@ -33,8 +33,6 @@ This plugin has no parameters.
 
 Cron events for courses
 
-### 
-
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
 | `course` | Select course to receive emails | sql | `1` |  |
@@ -55,23 +53,28 @@ Cron events for groups
 
 This plugin has no parameters.
 
+## Cron - Mass Mail (`plg_cron_massmail`) { #cron-mass-mail-plg-cron-massmail }
+
+Feeds queued mass-mail messages to the mail system under a rate limit.
+
+This plugin has no parameters.
+
 ## Cron - Members (`plg_cron_members`) { #cron-members-plg-cron-members }
 
 Cron events for members
 
-This plugin has no parameters.
+| Parameter | Label | Type | Default | Description |
+|---|---|---|---|---|
+| `members_expireinactive_months` | Inactive for (months) | text | `36` | Accounts with no web sign-in and no password change in this many months lose password sign-in, password resets and SSH/SFTP access, until they sign in another way or an administrator sets a new password. |
+| `members_expireinactive_exempt_group` | Exempt access group | text | `Service accounts` | Title of an access group whose members are never expired, for service accounts that use only SSH keys or no login at all. A migration creates "Service accounts" with apps, gridstat and hubzerosolrworker in it, where they exist. Leave empty to exempt nobody. |
 
 ## Cron - Newsletter (`plg_cron_newsletter`) { #cron-newsletter-plg-cron-newsletter }
 
 Cron events for newsletter
 
-### 
-
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
 | `newsletter_queue_limit` | Queued Emails Limit: | text | `25` | Number of queued emails to send out each time the cron process is run. |
-
-### 
 
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
@@ -87,13 +90,9 @@ This plugin has no parameters.
 
 Cron events for publications
 
-### 
-
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
 | `userids` | List of user ids of authors | text | — | Only users with ids in the list (comma-separated) will get author stats |
-
-### 
 
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
@@ -119,8 +118,6 @@ This plugin has no parameters.
 
 Cron events for the Storefront
 
-### 
-
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
 | `publish_down_notification1` | Publish Down Notification 1 | text | `0` | Publish Down Notification 1: Days before publish down date |
@@ -129,8 +126,6 @@ Cron events for the Storefront
 ## Cron - Support (`plg_cron_support`) { #cron-support-plg-cron-support }
 
 Cron events for support
-
-### 
 
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
@@ -149,14 +144,10 @@ Cron events for support
 | `support_ticketpending_includeTags` | Include tickets tagged with | textarea | — | A comma-separated list of tags. |
 | `support_ticketpending_message` | Email message | ticketmessage | `0` | A message to send upon closing the ticket. |
 
-### 
-
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
 | `support_ticketreminder_severity` | Tickets with severity | list | `all (All)` | Ticket severity to message users about. Options: `all` All, `critical,major` High, `normal` Normal, `minor` Low. |
 | `support_ticketreminder_group` | For users in group | text | — | Only users within the group specified will be messaged. |
-
-### 
 
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
@@ -172,8 +163,6 @@ Cron events for support
 | `support_ticketlist_notify` | Who to notify | textarea | `{config.mailfrom}` | A comma-separated list of usernames or email addresses. |
 | `support_ticketlist_excludeTags` | Exclude tickets tagged with | textarea | — | A comma-separated list of tags. |
 | `support_ticketlist_includeTags` | Include tickets tagged with | textarea | — | A comma-separated list of tags. |
-
-### 
 
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|

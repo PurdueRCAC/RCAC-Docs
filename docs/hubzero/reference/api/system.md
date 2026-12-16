@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/system.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_system/api/controllers/
 ---
@@ -23,13 +23,13 @@ Endpoints under `/api/system`, from the `com_system` API controllers. Authentica
 
 Grabs the session lifetime, in minutes
 
-API version 1.0, task `getSessionLifetime` in [`systemv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_system/api/controllers/systemv1_0.php#L170).
+API version 1.0, task `getSessionLifetime` in [`systemv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_system/api/controllers/systemv1_0.php#L181).
 
 ## GET /system/info { #get-system-info }
 
 Display system information
 
-API version 1.0, task `info` in [`systemv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_system/api/controllers/systemv1_0.php#L26).
+API version 1.0, task `info` in [`systemv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_system/api/controllers/systemv1_0.php#L27).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -39,4 +39,4 @@ API version 1.0, task `info` in [`systemv1_0.php`](https://github.com/hubzero/hu
 
 Records media tracking info
 
-API version 1.0, task `tracking` in [`mediav1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_system/api/controllers/mediav1_0.php#L26).
+API version 1.0, task `tracking` in [`mediav1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_system/api/controllers/mediav1_0.php#L26).

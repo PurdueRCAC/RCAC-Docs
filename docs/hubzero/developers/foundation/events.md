@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/03-foundation/04-events.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
@@ -159,7 +159,7 @@ no row is invisible; a plugin whose access level the visitor does not have is
 not loaded at all, rather than loaded and skipped, so there is nothing for
 the plugin itself to guard against.
 
-That row is written by a [migration](../database.md#migrations), which is
+That row is written by a [migration](../database/migrations.md), which is
 why every extension ships one. See
 [Deploying extensions](../extensions/deployext.md) and
 [Extensions](extensions.md#nothing-scans-the-filesystem).

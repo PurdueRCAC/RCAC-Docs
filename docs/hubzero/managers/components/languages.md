@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/20-languages.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
@@ -124,7 +124,7 @@ and the row ID. The edit form takes:
     nothing done; **Empty Trash** posts a task the controller does not
     implement. The only working routes into a content language are the title
     link, which opens the edit form, and the **Status** field inside that form.
-    Both faults are recorded with the project.
+    Both faults are known defects.
 
 The component also carries a multilingual status panel, listing whether the
 language filter plugin is on, how many switcher modules are published, and

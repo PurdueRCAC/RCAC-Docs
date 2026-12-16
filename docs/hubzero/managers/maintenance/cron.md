@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/03-maintenance/05-cron.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/240/managers/maintenance/cron
-  source-id: '3344'
-  modified: '2013-11-01'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Scheduled Tasks
@@ -21,7 +17,7 @@ The **Cron** component manages the hub's scheduled jobs — digest emails, cache
 cleanup, search indexing, DOI registration, and the rest. Go to
 **Components → Cron**.
 
-![The Cron job manager](/assets/images/hubzero/managers/media/cron-cron-manager-01.png)
+![The Cron job list: each job's title, state, start and end, whether it is active, and when it last ran and runs next](/assets/images/hubzero/managers/media/cron-list.png)
 
 ## Nothing here runs until you set it up
 
@@ -186,9 +182,9 @@ in.
 A job has four fieldsets: **Details**, the event's own **Parameters**,
 **Recurrence**, and **Publishing**, plus an **Execution** option.
 
-### <a id="editfields-details"></a>Details
+![A cron job open for editing: Details, Parameters and Recurrence on the left, the job's record and its Publishing Options and Execution on the right](/assets/images/hubzero/managers/media/cron-job.png)
 
-![The Details fieldset of a cron job](/assets/images/hubzero/managers/media/cron-cron-manager-03.png)
+### <a id="editfields-details"></a>Details
 
 - **Title** (required)
     What the job is called in the list.
@@ -206,6 +202,7 @@ The events on offer come from the enabled plugins in `core/plugins/cron/`:
 | `courses` | `syncPassportBadgeStatus`, `emailInstructorDigest` |
 | `forum` | `emailGroupForumDigest` |
 | `groups` | `cleanGroupFolders`, `sendGroupAnnouncements`, `expireGroupMemberships`, `notifyExpiringMemberships` |
+| `massmail` | `processMassmailQueue`, `collectPostfixVolume` |
 | `members` | `onPointRoyalties` |
 | `newsletter` | `processMailings`, `processIps` |
 | `projects` | `computeStats`, `googleSync`, `gitGc` |
@@ -221,14 +218,13 @@ with its listeners.
 
 ### <a id="editfields-parameters"></a>Parameters
 
-![The Parameters fieldset](/assets/images/hubzero/managers/media/cron-cron-manager-05.png)
-
 Every event brings its own parameters, and the form swaps them in when you
-pick the event. An event with none shows "No parameters found".
+pick the event. An event with none shows "There are no Parameters for this
+item".
+
+![The Parameters fieldset for the support plugin's tickets reminder: which severity of ticket, and for users in which group](/assets/images/hubzero/managers/media/cron-parameters.png)
 
 ### <a id="editfields-recurrence"></a>Recurrence
-
-![The Recurrence fieldset](/assets/images/hubzero/managers/media/cron-cron-manager-04.png)
 
 **Frequency** offers the common schedules:
 

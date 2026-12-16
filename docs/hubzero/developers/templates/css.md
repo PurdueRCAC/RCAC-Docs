@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/07-css.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/css
-  source-id: '3510'
-  modified: '2012-09-21'
 ---
 
 # Cascading style sheets
@@ -78,7 +75,7 @@ Two details of the link are load-bearing:
     stylesheet on every page and gives no error at all.
 - `?v=<?php echo filemtime(...); ?>` is the cache-busting convention used by
     every shipped template and by
-    [`Hubzero\Document\Asset\File::link()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Asset/File.php).
+    [`Hubzero\Document\Asset\File::link()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Asset/File.php).
     Use it. A stylesheet linked without it is cached by version-less URL and
     will not refresh for returning visitors after a deployment.
 
@@ -257,7 +254,7 @@ see [Output overrides](overrides.md#system-assets).
 
 `Hubzero\Document\Assets::getSystemStylesheet()` returns the URL of the
 compiled shared stylesheet. It compiles `core/assets/less/site.less` with
-[`Hubzero\Document\Lessc`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Lessc.php)
+[`Hubzero\Document\Lessc`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Lessc.php)
 and writes the result to `app/cache/{client}/site.css`, minified unless
 `application_env` is `development`. In production it serves the cached file
 directly; otherwise it recompiles when any imported file has changed.
@@ -267,7 +264,7 @@ directly; otherwise it recompiles when any imported file has changed.
     after the LESS sources change. Delete `app/cache/{client}/site.css` and
     `app/cache/{client}/site.less.cache` to force a rebuild. `muse cache css
     clear` looks for those two files one directory too high and clears
-    nothing; that is recorded with the project.
+    nothing; that is a known defect.
 
 A template can take the build over. If the active template has a
 `less/site.less`, that file is used as the build root instead of the core one,
@@ -297,7 +294,7 @@ third argument.
 ### From a view
 
 Views get `css()` and `js()` from
-[`Hubzero\View\Helper\Css`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/View/Helper/Css.php).
+[`Hubzero\View\Helper\Css`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/View/Helper/Css.php).
 Both return the view, so calls chain:
 
 ```php
@@ -330,7 +327,7 @@ $this->css('.foo { color: #000; }');
 `Hubzero\Component\SiteController` (and so `AdminController`),
 `Hubzero\Module\Module` and `Hubzero\Plugin\Plugin` get `css()`, `js()` and
 `img()` from
-[`Hubzero\Base\Traits\AssetAware`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/Traits/AssetAware.php):
+[`Hubzero\Base\Traits\AssetAware`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/Traits/AssetAware.php):
 
 ```php
 	public function css($stylesheet = '', $extension = null, $attributes = array())
@@ -374,7 +371,7 @@ $this->css('.foo { color: #000; }');
 
 ### Where the file is looked for
 
-[`Hubzero\Document\Asset\File::sourcePath()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Asset/File.php)
+[`Hubzero\Document\Asset\File::sourcePath()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Asset/File.php)
 builds the search list. For `css('bookings', 'com_bookings')` on the site it
 tries, in order, under `app/` and then under `core/`:
 
@@ -419,7 +416,7 @@ controller, module or plugin object to hand.
 ## Browsers
 
 Every shipped site layout puts browser classes on the `<html>` element, from
-[`Hubzero\Browser\Detector`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Browser/Detector.php),
+[`Hubzero\Browser\Detector`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Browser/Detector.php),
 alongside the text direction and the template's own state:
 
 ```php

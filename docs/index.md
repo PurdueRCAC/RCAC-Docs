@@ -256,7 +256,7 @@ Follow these steps to get up and running on RCAC clusters.
 
     ---
 
-    Documentation for the HUBzero science gateway platform, with guides for hub users, hub managers, tool developers, and CMS developers, and the REST API reference.
+    Documentation for the HUBzero science gateway platform, with guides for system administrators, hub managers, hub users, tool developers, and CMS developers, and the REST API reference.
 
     [:octicons-arrow-right-24: HUBzero documentation](hubzero/index.md)
 

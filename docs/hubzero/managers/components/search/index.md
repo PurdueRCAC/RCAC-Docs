@@ -3,13 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/managers/09-components/31-search/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/managers/09-components/31-search/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/components/search
 ---
 
 # Search
@@ -79,7 +78,7 @@ first-time configuration](install.md) walks the whole sequence.
 
 The **index** holds one document for each searchable record on the hub. What
 goes into it is decided by the models that implement
-[`Hubzero\Search\Searchable`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Search/Searchable.php)
+[`Hubzero\Search\Searchable`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Search/Searchable.php)
 — eleven components in this tree — and by the **Searchable Components**
 screen, which says which of them are indexed.
 

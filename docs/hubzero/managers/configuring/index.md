@@ -3,13 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/managers/05-configuring/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/managers/05-configuring/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/configuring
 ---
 
 # Configuring

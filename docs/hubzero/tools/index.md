@@ -3,8 +3,8 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/tools/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/tools/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: draft
 ---
 
@@ -17,6 +17,20 @@ repository, built and tested through the contribution pipeline, and
 published as resources alongside datasets and presentations.
 
 This book covers the three sides of that platform.
+
+## Before you start
+
+You need access to a hub that offers tool sessions. Installing the CMS or
+starting the repository's local Docker development hub gives you the tool
+pages and settings, but does not provision execution hosts or the services
+that launch programs. If you are setting up a new hub, ask its system
+administrator which tool platform services are available.
+
+If you want to change the website itself — add a page type, a plugin, or a
+new appearance — use [CMS developers](../developers/index.md). This book is
+about programs launched through the website.
+
+## Choose your task
 
 - [Tool developers](developers/index.md) — structuring a tool repository,
     invoke scripts, tool paths and environment variables, file transfer,
@@ -31,6 +45,7 @@ This book covers the three sides of that platform.
     Hubzero CMS in this repository, so most of what these pages describe
     cannot be checked against the code here. Each page says at the top which
     of its material was verified against the CMS and which is platform
-    material carried over from help.hubzero.org unchecked. The administrator
-    pages have been through that pass; the developer and user pages carry
-    their import banner until they have.
+    material carried over from the earlier documentation unchecked. A review
+    of the CMS screens does not verify the execution environment. Confirm
+    platform commands, paths, and available software with the operators of
+    the hub where you will run your tool.

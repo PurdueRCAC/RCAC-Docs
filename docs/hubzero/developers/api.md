@@ -4,27 +4,22 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/16-api.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/api
-  source-id: '3532'
-  modified: '2015-10-01'
-  imported: '2026-09-09'
 ---
 
 # REST API
 
 Every hub serves a REST API under `/api/`. It is a third face on the same
-components that serve the site and the administrator interface: 246
-endpoints across 31 components, each one a method on a controller in that
-component's `api/` directory.
+components that serve the site and the administrator interface. Each
+endpoint is a method on a controller in a component's `api/` directory.
 
-The [API reference](../reference/api/index.md) lists every endpoint, its
-method, its URI and its parameters, generated from the source. This page is
-about how the API works and how to add to it.
+The [API reference](../reference/api/index.md) lists documented endpoints
+with their HTTP methods, URIs, and parameters, generated from the source.
+This page explains how the API works and how to add to it.
 
 ## When to write one
 
@@ -70,7 +65,7 @@ So `GET /api/blog/list` reaches `Components\Blog\Api\Controllers\Entriesv1_0::li
 
 An API controller lives in `{component}/api/controllers/`, is named
 `{name}v{major}_{minor}.php`, and extends
-[`Hubzero\Component\ApiController`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/ApiController.php).
+[`Hubzero\Component\ApiController`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/ApiController.php).
 Every public method ending in `Task` is a task the router can reach.
 
 ```php
@@ -102,7 +97,7 @@ coexist: add `Entriesv2_0` beside `Entriesv1_0` and a request that asks for
 An API controller that declares no tasks at all is not empty.
 `ApiController` ships `listTask()`, `readTask()`, `createTask()`,
 `updateTask()` and `deleteTask()`, each of which resolves a
-[`Relational`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Database/Relational.php) model
+[`Relational`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Database/Relational.php) model
 from the controller's own name — singularised, in
 `Components\[Name]\Models\` — and does the obvious thing with it. So a
 `Bookingsv1_0` controller in an instrument-booking component gets CRUD over
@@ -121,7 +116,7 @@ does not: an endpoint you inherited appears on a hub's `/developer/api/docs`
 and not in the [API reference](../reference/api/index.md).
 
 `send()` hands an object to
-[`Hubzero\Api\Response`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Api/Response.php),
+[`Hubzero\Api\Response`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Api/Response.php),
 which serialises it according to the `format` query variable — `json` (the
 default), `xml`, `html`, `xhtml`, `text`, `php` or `php_serialized`. An
 unrecognised value falls back to `json`. `ResponseServiceProvider` also
@@ -137,7 +132,7 @@ callback when one is asked for.
     `Hubzero\Api\Response\DateFormatter` and
     `Hubzero\Api\Response\ObjectExpander`, which would normalise dates and
     inline related user and group objects. Both are commented out in
-    [`core/bootstrap/Api/services.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/Api/services.php).
+    [`core/bootstrap/Api/services.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/Api/services.php).
     Do not write an endpoint that assumes either has run.
 
 ### Documenting an endpoint
@@ -145,7 +140,7 @@ callback when one is asked for.
 Endpoint documentation is docblock tags on the task method, and they are not
 decoration — two things read them. `Hubzero\Api\Doc\Generator` builds the
 interactive explorer a hub serves at `/developer/api/docs`, and
-`docs/_tools/docs/gen_api_reference.py` builds the
+`docs/_tools/gen_api_reference.py` builds the
 [API reference](../reference/api/index.md) in these pages.
 
 ```php
@@ -197,7 +192,7 @@ on the page itself.
 ## Authentication
 
 The API authenticates with OAuth 2.0 bearer tokens.
-[`Hubzero\Api\Guard`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Api/Guard.php) reads the
+[`Hubzero\Api\Guard`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Api/Guard.php) reads the
 token, resolves it to a user, and rejects the request if the token is
 missing, expired, or points at a user who no longer exists. Anonymous
 requests are allowed where the endpoint permits them; the user is then the
@@ -212,7 +207,7 @@ manages application credentials at `/developer` on the hub, which is
 Asking a logged-in user to authenticate to the same site they are already
 logged in to would be silly, so there is a grant type that trades the
 session cookie for a token. `Hubzero.initApi()` in
-[`core/assets/js/hubzero.js`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/js/hubzero.js) does it:
+[`core/assets/js/hubzero.js`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/js/hubzero.js) does it:
 
 ```php
 Html::behavior('core');
@@ -234,7 +229,7 @@ on the page; without it `Hubzero` is undefined.
 
 ## Rate limiting
 
-[`Hubzero\Api\RateLimit\RateLimitService`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Api/RateLimit)
+[`Hubzero\Api\RateLimit\RateLimitService`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Api/RateLimit)
 is registered with the other API providers and enforces two windows,
 configured in `app/config/rate_limit.php`:
 
@@ -256,7 +251,7 @@ return array(
 3. Check authorisation explicitly. An API controller has no menu item and no
     component parameters merged into it; nothing is checked for you.
 4. Return data with `$this->send()`. Do not echo.
-5. Regenerate the reference: `python3 docs/_tools/docs/gen_api_reference.py`. The
+5. Regenerate the reference: `python3 docs/_tools/gen_api_reference.py`. The
     documentation workflow regenerates it too and fails if your committed copy
     differs.
 

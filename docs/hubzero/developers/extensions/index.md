@@ -3,16 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/developers/07-extensions/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/developers/07-extensions/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/extensions
-  source-id: '3466'
-  modified: '2017-04-17'
-  imported: '2026-09-09'
 ---
 
 # Extensions
@@ -105,10 +101,9 @@ The templates that ship are in `core/templates`: `kimera` for the site,
 `welcome`. See [Templates](../templates/index.md).
 
 !!! note
-    The old version of this page listed languages as a fifth
-    extension type. A language pack is a set of INI files and an XML metadata
-    file, not code, and Hubzero ships only `en-GB`. Translating is covered in
-    [Languages](languages.md).
+    A language pack is not an extension. It is a set of INI files
+    and an XML metadata file, not code, and Hubzero ships only `en-GB`.
+    Translating is covered in [Languages](languages.md).
 
 ## Where extensions live
 
@@ -127,7 +122,7 @@ is used. To change a few files rather than a component, use a
 [template override](../templates/overrides.md) instead.
 
 The class loader,
-[`Hubzero\Base\ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/ClassLoader.php),
+[`Hubzero\Base\ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/ClassLoader.php),
 follows the same rule for classes: `Components\Blog\Models\Entry` is looked
 for under `app/components/com_blog` first, then `core/components/com_blog`.
 Composer's PSR-4 map covers only the `Hubzero\` and `Bootstrap\` namespaces;
@@ -155,7 +150,7 @@ interface is the single most common symptom of a missed migration, and it is
 confusing precisely because the component's own pages work.
 
 An extension creates its own row from a
-[migration](../database.md#migrations), by calling `addComponentEntry()`,
+[migration](../database/migrations.md), by calling `addComponentEntry()`,
 `addPluginEntry()`, `addModuleEntry()` or `addTemplateEntry()`. Nothing else
 creates it: there is no package installer that reads a manifest and does it
 for you. See [Deploying extensions](deployext.md).

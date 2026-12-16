@@ -4,13 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/04-blogs.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components/blogs
-  source-id: '3373'
-  modified: '2016-07-12'
+  screenshots: ok
 ---
 
 # Blogs
@@ -65,6 +63,8 @@ columns are **ID**, **Title**, **Author**, **State**, **Created**,
 **Comments**, and **Scope**. Click a column heading to sort by it; click
 again to reverse the order. The list is sorted by title ascending until you
 change it.
+
+![The Blog Manager's entries: each entry with its author, state, date, comment count and scope, which says whether it is on the site blog, a member's or a group's](/assets/images/hubzero/managers/media/blog-admin-entries.png)
 
 The **Comments** column is two cells. The first is an on/off switch that
 toggles whether the post accepts comments; clicking it saves immediately.

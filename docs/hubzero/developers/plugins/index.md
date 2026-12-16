@@ -3,12 +3,11 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/developers/10-plugins/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/developers/10-plugins/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/plugins
 ---
 
 # Plugins
@@ -31,7 +30,7 @@ is the quick way to decide.
 
 !!! warning
     **A plugin with no row in `#__extensions` never loads at all.**
-    [`Hubzero\Plugin\Loader::all()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/Loader.php)
+    [`Hubzero\Plugin\Loader::all()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/Loader.php)
     builds its list from that table and never looks at the filesystem, so a
     plugin sitting on disk that no migration registered is not disabled — it is
     invisible. Nothing is required, nothing is constructed, nothing is bound to
@@ -177,16 +176,16 @@ core/plugins/members/blog/
 
 Only `blog.php` and `blog.xml` are required, plus the migration if the plugin
 is ever to run. The class inside `blog.php` is `plgMembersBlog`, it extends
-[`Hubzero\Plugin\Plugin`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/Plugin.php), and
+[`Hubzero\Plugin\Plugin`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/Plugin.php), and
 its public `onMembersAreas()` and `onMembers()` methods are what
 `com_members` triggers.
 
 ## How a method becomes a listener
 
-[`Hubzero\Plugin\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/Loader.php)
+[`Hubzero\Plugin\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/Loader.php)
 reads the enabled plugins out of `#__extensions`, requires each file, and
 constructs the class.
-[`Hubzero\Events\Dispatcher::addListener()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Events/Dispatcher.php)
+[`Hubzero\Events\Dispatcher::addListener()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Events/Dispatcher.php)
 then calls `get_class_methods()` on the instance and registers the object
 under *every* public method name it finds. When an event of that name is
 triggered, the method is called with the event's arguments.

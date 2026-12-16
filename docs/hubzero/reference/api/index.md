@@ -3,8 +3,8 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/reference/api/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/reference/api/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/*/api/controllers/
 ---
@@ -30,7 +30,7 @@ Every endpoint the CMS exposes under `/api/`, generated from the `@apiMethod`, `
 | [forum](forum.md) | 7 |
 | [groups](groups.md) | 16 |
 | [jobs](jobs.md) | 2 |
-| [kb](kb.md) | 1 |
+| [kb](kb.md) | 6 |
 | [members](members.md) | 18 |
 | [news](news.md) | 1 |
 | [newsletter](newsletter.md) | 3 |
@@ -42,7 +42,7 @@ Every endpoint the CMS exposes under `/api/`, generated from the `@apiMethod`, `
 | [support](support.md) | 47 |
 | [system](system.md) | 3 |
 | [tags](tags.md) | 8 |
-| [tools](tools.md) | 16 |
+| [tools](tools.md) | 24 |
 | [users](users.md) | 1 |
 | [whatsnew](whatsnew.md) | 1 |
 | [wiki](wiki.md) | 5 |

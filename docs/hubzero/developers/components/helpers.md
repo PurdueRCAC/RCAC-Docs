@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/09-components/04-helpers.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/components/helpers
 ---
 
 # Helpers
@@ -39,7 +38,7 @@ client when it is bound to that client's interface — an administrator toolbar
 or form control has no business in the site's namespace.
 
 Both are autoloaded by
-[`Hubzero\Base\ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/ClassLoader.php),
+[`Hubzero\Base\ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/ClassLoader.php),
 so `Components\Kb\Admin\Helpers\Permissions` is found at
 `core/components/com_kb/admin/helpers/permissions.php` with no `require`. Some
 shipped components still `require_once` their helpers from the entry point;
@@ -144,7 +143,7 @@ written once.
 Nothing requires a helper to be static. When a helper needs configuration or a
 database handle, make it an ordinary object and extend `Hubzero\Base\Obj` so it
 inherits `get()`, `set()`, and the error bag —
-[`Components\Answers\Helpers\Economy`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_answers/helpers/economy.php)
+[`Components\Answers\Helpers\Economy`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_answers/helpers/economy.php)
 is built that way.
 
 ## View helpers
@@ -168,7 +167,7 @@ work. The built-in set lives in
 | `clean()` | strip unsafe markup |
 | `icon()`, `autocompleter()` | icons; the autocomplete widget |
 
-[`Hubzero\Component\View`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/View.php)
+[`Hubzero\Component\View`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/View.php)
 extends that lookup to your component. Before falling back to the built-ins it
 looks for `Components\{Name}\Helpers\{Method}`, and if it finds one that is
 invokable it registers it. So a class

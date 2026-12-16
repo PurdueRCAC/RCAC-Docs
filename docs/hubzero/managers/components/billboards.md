@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/03-billboards.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/240/managers/components/billboards
-  source-id: '3372'
-  modified: '2016-07-12'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Billboards
@@ -75,7 +71,10 @@ the slide in it.
 2. Fill in the fields below.
 3. Press **Save & Close**.
 
-The edit form has three fieldsets.
+The edit form has three fieldsets. **Styling** is folded shut until you
+select its heading.
+
+![A new billboard's edit form: Content on the left with Name, Collection, Ordering, Header, the Background image file picker and the Text editor, and Learn More Link and Styling on the right](/assets/images/hubzero/managers/media/billboards-new.png)
 
 ### Content
 
@@ -123,19 +122,6 @@ Uploading a new image deletes the one it replaces.
 
 Once a billboard has an image, the edit form shows it under **Current Image**,
 scaled to 500 pixels wide.
-
-!!! note
-    The screenshots on this page show an older interface in which the
-    image was chosen through a **Media Manager** pop-up with **Browse** and
-    **Start Upload** buttons, and the filename was then pasted into a text
-    field. That flow no longer exists. Ignore the pop-up in the second and third
-    images.
-
-![The Components menu with Billboards selected](/assets/images/hubzero/managers/media/billboards-billboards.png)
-
-![The old Media Manager pop-up, no longer used](/assets/images/hubzero/managers/media/billboards-billboards2.png)
-
-![The old background image field, no longer used](/assets/images/hubzero/managers/media/billboards-billboards3.png)
 
 ## The billboard list
 

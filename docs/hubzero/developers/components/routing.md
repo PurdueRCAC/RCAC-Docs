@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/09-components/09-routing.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/components/routing
 ---
 
 # Routing
@@ -53,7 +52,7 @@ Each client gets its own. `com_kb` has one for the site and one for the API,
 and they parse quite different URLs.
 
 The class must implement
-[`Hubzero\Component\Router\RouterInterface`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/Router/RouterInterface.php) —
+[`Hubzero\Component\Router\RouterInterface`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/Router/RouterInterface.php) —
 this is checked by reflection, and a class that does not is ignored without
 comment. **That is the failure to know about.** A router with a typo in the
 class name, in the wrong namespace, or implementing nothing is not an error:
@@ -62,7 +61,7 @@ returning query-string URLs, and the only symptom is that your pretty URLs
 never appeared.
 
 Extending
-[`Hubzero\Component\Router\Base`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/Router/Base.php)
+[`Hubzero\Component\Router\Base`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/Router/Base.php)
 satisfies the interface and supplies a pass-through `preprocess()`, leaving you
 two methods to write:
 
@@ -266,11 +265,11 @@ every component wants.
 `Component::router()` always returns something. When no router class is found
 it falls back to one of two generic implementations:
 
-- [`DefaultRouter`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/Router/DefaultRouter.php),
+- [`DefaultRouter`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/Router/DefaultRouter.php),
     for a component with no `{name}.php` entry point and no
     `controllers/{name}.php`. It maps the first three segments to `controller`,
     `task`, and `id`, and builds them back in that order.
-- [`Legacy`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/Router/Legacy.php),
+- [`Legacy`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/Router/Legacy.php),
     for everything else. It looks for global functions named
     `{Name}BuildRoute()` and `{Name}ParseRoute()` — the pre-namespace convention —
     and returns an empty array when they do not exist, which is what leaves a

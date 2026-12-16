@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/search.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_search/api/controllers/
 ---
@@ -24,7 +24,7 @@ Endpoints under `/api/search`, from the `com_search` API controllers. Authentica
 
 Display a list of hub types for a term
 
-API version 1.0, task `getHubTypes` in [`searchv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_search/api/controllers/searchv1_0.php#L244).
+API version 1.0, task `getHubTypes` in [`searchv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_search/api/controllers/searchv1_0.php#L266).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ API version 1.0, task `getHubTypes` in [`searchv1_0.php`](https://github.com/hub
 
 Display a list of entries
 
-API version 1.0, task `list` in [`searchv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_search/api/controllers/searchv1_0.php#L25).
+API version 1.0, task `list` in [`searchv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_search/api/controllers/searchv1_0.php#L47).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ API version 1.0, task `list` in [`searchv1_0.php`](https://github.com/hubzero/hu
 
 Display a list of suggestions for a term
 
-API version 1.0, task `suggest` in [`searchv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_search/api/controllers/searchv1_0.php#L167).
+API version 1.0, task `suggest` in [`searchv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_search/api/controllers/searchv1_0.php#L189).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ API version 1.0, task `suggest` in [`searchv1_0.php`](https://github.com/hubzero
 
 Get suggestions for submitted terms
 
-API version 1.0, task `typeSuggestions` in [`searchv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_search/api/controllers/searchv1_0.php#L200).
+API version 1.0, task `typeSuggestions` in [`searchv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_search/api/controllers/searchv1_0.php#L222).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

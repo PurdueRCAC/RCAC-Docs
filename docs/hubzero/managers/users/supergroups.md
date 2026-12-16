@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/06-users/08-supergroups.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
   screenshots: ok
-  source: https://help.hubzero.org/documentation/240/managers/users/supergroups
-  source-id: '3365'
-  modified: '2016-07-12'
 ---
 
 # Super Groups
@@ -88,7 +85,7 @@ created by users on the site are always ordinary hub groups.
 8. Select **Save & Close**.
 
 On save the hub does the rest, in
-[`_handleSuperGroup()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/admin/controllers/manage.php):
+[`_handleSuperGroup()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/admin/controllers/manage.php):
 
 - Creates the group's directory under the **Upload** path from the component
     options, `/site/groups` by default, named after the group's numeric ID.

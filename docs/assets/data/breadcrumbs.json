@@ -1487,22 +1487,142 @@
     "Home",
     "HUBzero"
   ],
+  "/hubzero/sysadmins/": [
+    "Home",
+    "HUBzero",
+    "System administrators"
+  ],
+  "/hubzero/sysadmins/installing/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Installation overview"
+  ],
+  "/hubzero/sysadmins/preparing/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server"
+  ],
+  "/hubzero/sysadmins/preparing/debian-12/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server",
+    "Preparing a Debian 12 server"
+  ],
+  "/hubzero/sysadmins/preparing/debian-13/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server",
+    "Preparing a Debian 13 server"
+  ],
+  "/hubzero/sysadmins/preparing/ubuntu-22-04-lts/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server",
+    "Preparing an Ubuntu 22.04 LTS server"
+  ],
+  "/hubzero/sysadmins/preparing/ubuntu-24-04-lts/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server",
+    "Preparing an Ubuntu 24.04 LTS server"
+  ],
+  "/hubzero/sysadmins/preparing/ubuntu-26-04-lts/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server",
+    "Preparing an Ubuntu 26.04 LTS server"
+  ],
+  "/hubzero/sysadmins/preparing/enterprise-linux-8/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server",
+    "Preparing an Enterprise Linux 8 server"
+  ],
+  "/hubzero/sysadmins/preparing/enterprise-linux-9/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server",
+    "Preparing an Enterprise Linux 9 server"
+  ],
+  "/hubzero/sysadmins/preparing/enterprise-linux-10/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server",
+    "Preparing an Enterprise Linux 10 server"
+  ],
+  "/hubzero/sysadmins/preparing/docker/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server",
+    "Preparing a server for FrankenPHP in Docker"
+  ],
+  "/hubzero/sysadmins/preparing/other-linux/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Preparing the server",
+    "Preparing any other Linux server"
+  ],
+  "/hubzero/sysadmins/installing-the-hub/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Installing the hub"
+  ],
+  "/hubzero/sysadmins/upgrading/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "Upgrading a hub"
+  ],
+  "/hubzero/sysadmins/docker-image/": [
+    "Home",
+    "HUBzero",
+    "System administrators",
+    "A self-contained hub in Docker"
+  ],
   "/hubzero/managers/": [
     "Home",
     "HUBzero",
     "Hub managers"
-  ],
-  "/hubzero/managers/installing/": [
-    "Home",
-    "HUBzero",
-    "Hub managers",
-    "Installing a hub"
   ],
   "/hubzero/managers/getting-started/": [
     "Home",
     "HUBzero",
     "Hub managers",
     "Getting started"
+  ],
+  "/hubzero/managers/getting-started/administrator-interface/": [
+    "Home",
+    "HUBzero",
+    "Hub managers",
+    "Getting started",
+    "The administrator interface"
+  ],
+  "/hubzero/managers/getting-started/first-week/": [
+    "Home",
+    "HUBzero",
+    "Hub managers",
+    "Getting started",
+    "The first week with a new hub"
+  ],
+  "/hubzero/managers/getting-started/how-a-hub-fits-together/": [
+    "Home",
+    "HUBzero",
+    "Hub managers",
+    "Getting started",
+    "How a hub fits together"
   ],
   "/hubzero/managers/advancedsetup/": [
     "Home",
@@ -1644,7 +1764,7 @@
     "HUBzero",
     "Hub managers",
     "Users",
-    "Member import (archive)"
+    "Member import: changes from earlier instructions"
   ],
   "/hubzero/managers/users/groups/": [
     "Home",
@@ -2109,6 +2229,27 @@
     "Hub managers",
     "Security considerations"
   ],
+  "/hubzero/managers/security/questions/": [
+    "Home",
+    "HUBzero",
+    "Hub managers",
+    "Security considerations",
+    "Security questions"
+  ],
+  "/hubzero/managers/security/operating-system/": [
+    "Home",
+    "HUBzero",
+    "Hub managers",
+    "Security considerations",
+    "Operating system hardening"
+  ],
+  "/hubzero/managers/security/hardening-the-cms/": [
+    "Home",
+    "HUBzero",
+    "Hub managers",
+    "Security considerations",
+    "Hardening the CMS"
+  ],
   "/hubzero/users/": [
     "Home",
     "HUBzero",
@@ -2125,6 +2266,20 @@
     "HUBzero",
     "Hub users",
     "Courses"
+  ],
+  "/hubzero/users/courses/students/": [
+    "Home",
+    "HUBzero",
+    "Hub users",
+    "Courses",
+    "Student features"
+  ],
+  "/hubzero/users/courses/course-managers/": [
+    "Home",
+    "HUBzero",
+    "Hub users",
+    "Courses",
+    "Course manager features"
   ],
   "/hubzero/users/faq/": [
     "Home",
@@ -2232,6 +2387,20 @@
     "HUBzero",
     "Hub users",
     "Projects"
+  ],
+  "/hubzero/users/projects/files/": [
+    "Home",
+    "HUBzero",
+    "Hub users",
+    "Projects",
+    "Project files"
+  ],
+  "/hubzero/users/projects/databases/": [
+    "Home",
+    "HUBzero",
+    "Hub users",
+    "Projects",
+    "Databases"
   ],
   "/hubzero/users/newsletters/": [
     "Home",
@@ -2616,12 +2785,6 @@
     "Getting started",
     "Development environment"
   ],
-  "/hubzero/developers/tutorials/": [
-    "Home",
-    "HUBzero",
-    "Developers",
-    "Video tutorials"
-  ],
   "/hubzero/developers/foundation/": [
     "Home",
     "HUBzero",
@@ -2799,6 +2962,34 @@
     "HUBzero",
     "Developers",
     "Database"
+  ],
+  "/hubzero/developers/database/driver/": [
+    "Home",
+    "HUBzero",
+    "Developers",
+    "Database",
+    "The driver"
+  ],
+  "/hubzero/developers/database/query-builder/": [
+    "Home",
+    "HUBzero",
+    "Developers",
+    "Database",
+    "Query builder"
+  ],
+  "/hubzero/developers/database/migrations/": [
+    "Home",
+    "HUBzero",
+    "Developers",
+    "Database",
+    "Migrations"
+  ],
+  "/hubzero/developers/database/orm/": [
+    "Home",
+    "HUBzero",
+    "Developers",
+    "Database",
+    "ORM"
   ],
   "/hubzero/developers/extensions/": [
     "Home",
@@ -3231,12 +3422,6 @@
     "Developers",
     "REST API"
   ],
-  "/hubzero/developers/aws/": [
-    "Home",
-    "HUBzero",
-    "Developers",
-    "AWS"
-  ],
   "/hubzero/developers/contributing/": [
     "Home",
     "HUBzero",
@@ -3248,6 +3433,41 @@
     "HUBzero",
     "Developers",
     "Conventions"
+  ],
+  "/hubzero/developers/conventions/php-style/": [
+    "Home",
+    "HUBzero",
+    "Developers",
+    "Conventions",
+    "PHP Coding Style"
+  ],
+  "/hubzero/developers/conventions/php-naming/": [
+    "Home",
+    "HUBzero",
+    "Developers",
+    "Conventions",
+    "PHP Naming Conventions"
+  ],
+  "/hubzero/developers/conventions/css/": [
+    "Home",
+    "HUBzero",
+    "Developers",
+    "Conventions",
+    "CSS Coding Style"
+  ],
+  "/hubzero/developers/conventions/database-schema/": [
+    "Home",
+    "HUBzero",
+    "Developers",
+    "Conventions",
+    "Database Schema Conventions"
+  ],
+  "/hubzero/developers/conventions/commit-messages/": [
+    "Home",
+    "HUBzero",
+    "Developers",
+    "Conventions",
+    "Commit Messages"
   ],
   "/hubzero/reference/": [
     "Home",
@@ -3633,6 +3853,14 @@
     "Configuration reference",
     "Component options",
     "Kb (com_kb)"
+  ],
+  "/hubzero/reference/configuration/components/massmail/": [
+    "Home",
+    "HUBzero",
+    "Reference",
+    "Configuration reference",
+    "Component options",
+    "Massmail (com_massmail)"
   ],
   "/hubzero/reference/configuration/components/media/": [
     "Home",
@@ -4400,11 +4628,6 @@
     "Home",
     "HUBzero",
     "Writing guide"
-  ],
-  "/hubzero/license/": [
-    "Home",
-    "HUBzero",
-    "License"
   ],
   "/contact/": [
     "Home",

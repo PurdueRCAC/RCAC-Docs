@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/11-groups/03-groupcustom.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
   screenshots: ok
-  source: https://help.hubzero.org/documentation/240/users/groups/groupcustom
-  source-id: '3306'
-  modified: '2011-11-04'
 ---
 
 # Customization
@@ -37,7 +34,7 @@ falls.
 Two entries in the **Group Manager** menu do all of it: **Edit Group
 Settings** and **Manage Group Pages**.
 
-![The Group Manager menu, open](/assets/images/hubzero/users/media/groupcustom-groupmanagersettings.png)
+![The Group Manager menu, open under the group's logo: Invite Members, Edit Group Settings, Manage Group Pages, Cancel Group Membership and Delete Group](/assets/images/hubzero/users/media/groups-manager-menu.png)
 
 Members holding a role can reach them too: **Edit Group Settings** needs the
 role permission of the same name, **Manage Group Pages** needs
@@ -68,7 +65,7 @@ The **Logo** section only exists once the group has been saved at least once.
 3. Choose it from the **Logo** drop-down. A preview appears below.
 4. Select **Save Group**.
 
-![Choosing a logo, with the group file browser beside it](/assets/images/hubzero/users/media/groupcustom-addingalogo.png)
+![The Logo section of the group's settings: the logo chosen from the drop-down and previewed on a sketch of a group page, with the Group Files browser beside it](/assets/images/hubzero/users/media/groups-logo.png)
 
 !!! note
     On a super group the logo set here does *not* change the logo in

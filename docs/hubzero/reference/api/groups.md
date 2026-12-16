@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/groups.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_groups/api/controllers/
 ---
@@ -36,7 +36,7 @@ Endpoints under `/api/groups`, from the `com_groups` API controllers. Authentica
 
 Create a group
 
-API version 1.0, task `create` in [`groupsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/groupsv1_0.php#L109).
+API version 1.0, task `create` in [`groupsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/groupsv1_0.php#L109).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@ API version 1.0, task `create` in [`groupsv1_0.php`](https://github.com/hubzero/
 
 Create a group
 
-API version 1.1, task `create` in [`groupsv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/groupsv1_1.php#L109).
+API version 1.1, task `create` in [`groupsv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/groupsv1_1.php#L109).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -68,7 +68,7 @@ API version 1.1, task `create` in [`groupsv1_1.php`](https://github.com/hubzero/
 
 Display a list of groups
 
-API version 1.0, task `list` in [`groupsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/groupsv1_0.php#L25).
+API version 1.0, task `list` in [`groupsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/groupsv1_0.php#L25).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -83,7 +83,7 @@ API version 1.0, task `list` in [`groupsv1_0.php`](https://github.com/hubzero/hu
 
 Display a list of groups
 
-API version 1.1, task `list` in [`groupsv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/groupsv1_1.php#L25).
+API version 1.1, task `list` in [`groupsv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/groupsv1_1.php#L25).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ API version 1.1, task `list` in [`groupsv1_1.php`](https://github.com/hubzero/hu
 
 Create a record for a plugin type
 
-API version 1.0, task `create` in [`pluginsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/pluginsv1_0.php#L122).
+API version 1.0, task `create` in [`pluginsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/pluginsv1_0.php#L122).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -109,7 +109,7 @@ API version 1.0, task `create` in [`pluginsv1_0.php`](https://github.com/hubzero
 
 Display a list of records for a plugin type
 
-API version 1.0, task `list` in [`pluginsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/pluginsv1_0.php#L24).
+API version 1.0, task `list` in [`pluginsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/pluginsv1_0.php#L24).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -122,7 +122,7 @@ API version 1.0, task `list` in [`pluginsv1_0.php`](https://github.com/hubzero/h
 
 Delete a record for a plugin type.
 
-API version 1.0, task `delete` in [`pluginsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/pluginsv1_0.php#L379).
+API version 1.0, task `delete` in [`pluginsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/pluginsv1_0.php#L400).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -134,7 +134,7 @@ API version 1.0, task `delete` in [`pluginsv1_0.php`](https://github.com/hubzero
 
 Update a record for a plugin type.
 
-API version 1.0, task `update` in [`pluginsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/pluginsv1_0.php#L290).
+API version 1.0, task `update` in [`pluginsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/pluginsv1_0.php#L304).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -146,7 +146,7 @@ API version 1.0, task `update` in [`pluginsv1_0.php`](https://github.com/hubzero
 
 Retrieve a record for a plugin type.
 
-API version 1.0, task `read` in [`pluginsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/pluginsv1_0.php#L201).
+API version 1.0, task `read` in [`pluginsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/pluginsv1_0.php#L208).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@ API version 1.0, task `read` in [`pluginsv1_0.php`](https://github.com/hubzero/h
 
 Delete a group
 
-API version 1.0, task `delete` in [`groupsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/groupsv1_0.php#L562).
+API version 1.0, task `delete` in [`groupsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/groupsv1_0.php#L585).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -168,7 +168,7 @@ API version 1.0, task `delete` in [`groupsv1_0.php`](https://github.com/hubzero/
 
 Delete a group
 
-API version 1.1, task `delete` in [`groupsv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/groupsv1_1.php#L588).
+API version 1.1, task `delete` in [`groupsv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/groupsv1_1.php#L611).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -178,7 +178,7 @@ API version 1.1, task `delete` in [`groupsv1_1.php`](https://github.com/hubzero/
 
 Retrieve a group record
 
-API version 1.0, task `read` in [`groupsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/groupsv1_0.php#L286).
+API version 1.0, task `read` in [`groupsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/groupsv1_0.php#L290).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -189,7 +189,7 @@ API version 1.0, task `read` in [`groupsv1_0.php`](https://github.com/hubzero/hu
 
 Retrieve a group record
 
-API version 1.1, task `read` in [`groupsv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/groupsv1_1.php#L286).
+API version 1.1, task `read` in [`groupsv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/groupsv1_1.php#L290).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -200,7 +200,7 @@ API version 1.1, task `read` in [`groupsv1_1.php`](https://github.com/hubzero/hu
 
 Update a group
 
-API version 1.0, task `update` in [`groupsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/groupsv1_0.php#L400).
+API version 1.0, task `update` in [`groupsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/groupsv1_0.php#L421).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -216,7 +216,7 @@ API version 1.0, task `update` in [`groupsv1_0.php`](https://github.com/hubzero/
 
 Update a group
 
-API version 1.1, task `update` in [`groupsv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/groupsv1_1.php#L426).
+API version 1.1, task `update` in [`groupsv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/groupsv1_1.php#L447).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -232,7 +232,7 @@ API version 1.1, task `update` in [`groupsv1_1.php`](https://github.com/hubzero/
 
 Display members of a group
 
-API version 1.0, task `list` in [`membersv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/api/controllers/membersv1_0.php#L21).
+API version 1.0, task `list` in [`membersv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/api/controllers/membersv1_0.php#L23).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

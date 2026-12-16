@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/11-groups/04-groupcitations.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/users/groups/groupcitations
-  source-id: '3307'
-  modified: '2015-09-22'
+  screenshots: ok
 ---
 
 # Group citations
@@ -30,7 +27,9 @@ managers import each new paper as it appears, so the list is always current
 and anyone can export the whole thing in one go.
 
 !!! note
-    The tab is not on every group. A manager switches it on under
+    The tab is not on every hub or every group. A new hub installs
+    the **Groups - Citations** plugin switched off, so an administrator has to
+    enable it first; then a manager switches the tab on under
     **Access Permissions**; see
     [Customization](groupcustom.md#which-tabs-appear). The hub as a whole
     also has a [citations catalogue](../citations.md), which is a different
@@ -44,6 +43,8 @@ tab redirects to its settings page with *Please select your settings for this
 group.* Fill it in and select **Save**.
 
 The settings page has four sections.
+
+![The top of the Group Citations Settings page: Sources, Badge and Tag Options, and COinS Options](/assets/images/hubzero/users/media/groups-citations-settings.png)
 
 ### Sources
 

@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/13-supergroups/04-php_pages.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/supergroups/php_pages
-  source-id: '3523'
-  modified: '2014-09-10'
 ---
 
 # PHP pages
@@ -72,10 +69,10 @@ identifier belongs in a component, which gets a router.
 
 ## When a PHP page is reached
 
-[`Components\Groups\Helpers\View::superGroupPhpPages()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/view.php)
+[`Components\Groups\Helpers\View::superGroupPhpPages()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/view.php)
 is consulted only while the group is showing its **Overview** tab, and only
 after two other things have had their turn. The order in
-[`site/controllers/groups.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/site/controllers/groups.php)
+[`site/controllers/groups.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/site/controllers/groups.php)
 is:
 
 1. the group login page, for `/groups/<cn>/login`
@@ -96,7 +93,7 @@ Two sets of names never reach step 3 at all:
 - **Segments the group router claims.** `edit`, `delete`, `customize`,
     `invite`, `accept`, `cancel`, `join`, `request`, `pages`, `modules`,
     `categories` and `media` are routed to com_groups controllers by
-    [`site/router.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/site/router.php).
+    [`site/router.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/site/router.php).
 
 Nothing warns you about the collision. The page simply never appears — you get
 the wiki, or the page manager, or a group page you had forgotten about, and no
@@ -128,7 +125,7 @@ After the file runs, its output goes through two more steps:
     text contains `<?php`, it runs. Escape anything you did not write.
 
 The page body is then wrapped by
-[`site/views/pages/tmpl/_view_php.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/site/views/pages/tmpl/_view_php.php),
+[`site/views/pages/tmpl/_view_php.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/site/views/pages/tmpl/_view_php.php),
 which is simply:
 
 ```php

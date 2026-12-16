@@ -4,14 +4,14 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/configuration/components/tools.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_tools/config/config.xml
 ---
 
 # Tools (com_tools)
 
-Parameters from [`core/components/com_tools/config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/config/config.xml), as shown on the component's **Options** screen in the administrator interface.
+Parameters from [`core/components/com_tools/config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/config/config.xml), as shown on the component's **Options** screen in the administrator interface.
 
 ## Basic
 
@@ -32,6 +32,7 @@ Parameters from [`core/components/com_tools/config/config.xml`](https://github.c
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
 | `mw_on` | Middleware | list | `0 (OFF)` | Indicate whether the component is active or not. Options: `0` OFF, `1` ON, `2` ON (admin only). |
+| `async_launch` | Async launch | list | `1 (ON)` | Route the Launch Tool button through the asynchronous launch interstitial instead of the classic blocking launch. Can be overridden per-request with &launch=async or &launch=legacy. Options: `0` OFF, `1` ON. |
 | `zones` | Zones | radio | `0 (OFF)` | Allow Tool Session Zones. Options: `0` OFF, `1` ON. |
 | `mw_redirect` | Redirect | text | `/home` | The URL to redirect to when middleware is OFF |
 | `mwDBDriver` | Middleware DB Driver | text | — | Middleware DB Driver |

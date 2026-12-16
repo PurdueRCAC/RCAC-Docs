@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/12-cron.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/components/cron
-  source-id: '3378'
-  modified: '2016-08-24'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Cron
@@ -73,6 +69,8 @@ with the plugins that listen for it.
 Fourteen cron plugins ship with the hub. The **Event** column gives the name
 as it appears in the drop-down; the identifier in parentheses is what is
 stored on the job.
+
+![The Cron job list: each job's title, state, start and end, whether it is active, and when it last ran and runs next](/assets/images/hubzero/managers/media/cron-list.png)
 
 ### Cron - Activity
 

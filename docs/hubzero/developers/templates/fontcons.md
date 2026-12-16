@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/12-fontcons.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/fontcons
-  source-id: '3515'
-  modified: '2012-10-19'
 ---
 
 # Fontcons
@@ -40,9 +37,9 @@ a template can override per symbol.
 
 | File | What it is |
 |---|---|
-| [`core/assets/less/fontcons.less`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/less/fontcons.less) | The `@font-face` rule, plus 273 named `@icon…` variables — one per glyph |
-| [`core/assets/less/icons.less`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/less/icons.less) | 292 `.icon-*` classes built from those variables |
-| [`core/assets/css/fontcons.css`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/css/fontcons.css) | The `@font-face` rule alone, for stylesheets not written in LESS |
+| [`core/assets/less/fontcons.less`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/less/fontcons.less) | The `@font-face` rule, plus 273 named `@icon…` variables — one per glyph |
+| [`core/assets/less/icons.less`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/less/icons.less) | 292 `.icon-*` classes built from those variables |
+| [`core/assets/css/fontcons.css`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/css/fontcons.css) | The `@font-face` rule alone, for stylesheets not written in LESS |
 | `core/assets/css/fonts/fontcons-webfont.{eot,svg,ttf,woff}` | The font itself |
 
 !!! warning
@@ -116,7 +113,7 @@ Keep the visible text. The glyph is in a pseudo-element, which assistive
 technology does not read, so the class alone leaves the control unlabelled.
 
 To use a glyph outside the `icon-` naming, three mixins in
-[`core/assets/less/mixins.less`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/less/mixins.less) do the
+[`core/assets/less/mixins.less`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/less/mixins.less) do the
 work:
 
 ```less
@@ -162,7 +159,7 @@ against anything.
 ## The alternative: SVG icons
 
 The CMS also ships 325 SVG icons in
-[`core/assets/icons`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/icons), and this is the newer of the
+[`core/assets/icons`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/icons), and this is the newer of the
 two systems:
 
 ```php
@@ -171,7 +168,7 @@ two systems:
 
 That inlines the file wrapped in `<span class="icn icn-edit" aria-hidden="true"
 focusable="false">`. The `.icn` rules in
-[`core/assets/less/utilities.less`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/less/utilities.less) size
+[`core/assets/less/utilities.less`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/less/utilities.less) size
 the SVG to `1em` and fill it with `currentColor`, so it inherits the
 surrounding text's size and colour exactly as a font glyph would.
 

@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/06-users/05-groups.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/users/groups
-  source-id: '3360'
-  modified: '2016-07-12'
+  screenshots: ok
 ---
 
 # Groups
@@ -82,6 +79,8 @@ in the group's URL. Selecting the name or the alias opens the group for
 editing; the member count opens the membership screen for that group; the
 page count opens its page list.
 
+![The Groups list: the type, discoverability, join policy and state filters, and each group with its ID, name, alias, type, published and approved flags, member count and pages](/assets/images/hubzero/managers/media/groups-admin-list.png)
+
 Filter with the search box and the **Type**, **Discoverability**, **Join
 Policy** and **State** menus.
 
@@ -89,7 +88,7 @@ The toolbar carries **Publish**, **Unpublish**, **Archive**, **New**,
 **Edit**, **Delete** and **Options**. **Update Groups Code** appears as well
 when GitLab repository management is switched on. Each button is gated on the
 matching permission from
-[`config/access.xml`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/config/access.xml),
+[`config/access.xml`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/config/access.xml),
 so a manager without `core.delete` does not see **Delete**.
 
 **Published** and **Approved** are also togglable in place: select the icon
@@ -99,7 +98,7 @@ in either column to flip that group's state.
 
 The **Type** column and the type menu on the group form use these values,
 set in
-[`admin/views/manage/tmpl/edit.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/admin/views/manage/tmpl/edit.php):
+[`admin/views/manage/tmpl/edit.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/admin/views/manage/tmpl/edit.php):
 
 | Type | Meaning |
 |---|---|

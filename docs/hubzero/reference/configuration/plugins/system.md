@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/configuration/plugins/system.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/plugins/system/*/*.xml
 ---
@@ -222,6 +222,12 @@ Provides System Logging
 ## System - Logout (`plg_system_logout`) { #system-logout-plg-system-logout }
 
 The system logout plug-in enables the CMS to redirect the user to the home page if he chooses to logout while he is on a protected access page.
+
+This plugin has no parameters.
+
+## System - Mass Mail (`plg_system_massmail`) { #system-mass-mail-plg-system-massmail }
+
+Keeps the mass-mail delivery cron in sync with the component's sending switch.
 
 This plugin has no parameters.
 

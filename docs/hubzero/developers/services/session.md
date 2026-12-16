@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/04-services/04-session.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/services/session
 ---
 
 # Session
@@ -16,7 +15,7 @@ hubzero:
 A session holds a small amount of data for one visitor across several
 requests: who they are logged in as, the form token that guards their
 writes, the filters they left a list screen on. The `Session` facade
-resolves [`Hubzero\Session\Manager`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Session/Manager.php),
+resolves [`Hubzero\Session\Manager`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Session/Manager.php),
 which wraps PHP's session with a namespace scheme and a token.
 
 Reach for it only for something that belongs to **this visitor**, is

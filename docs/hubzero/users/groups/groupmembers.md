@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/11-groups/02-groupmembers.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
   screenshots: ok
-  source: https://help.hubzero.org/documentation/240/users/groups/groupmembers
-  source-id: '3305'
-  modified: '2011-11-04'
 ---
 
 # Member functions
@@ -155,7 +152,7 @@ The arrow points up for an ordinary member — select it to **Promote** them to
 manager. It points down for a manager — select it to **Demote** them. The
 change is saved immediately.
 
-![Promoting a member to group manager from the member list](/assets/images/hubzero/users/media/groupmembers-promotegroupmember.png)
+![A group's member list as a manager sees it: the Members, Managers, Pending and Invitees filters, and each member with the remove, promote or demote, and message buttons on their row, the two managers marked Managers](/assets/images/hubzero/users/media/groups-members.png)
 
 The last remaining manager cannot be demoted or removed, so a group is never
 left without one. Demote them from the administrator interface if you really

@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/events/oaipmh.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: Event::trigger('oaipmh.*') call sites and core/plugins/oaipmh/
 ---
@@ -17,9 +17,9 @@ Events in the `oaipmh` group. A plugin in `core/plugins/oaipmh/` receives an eve
 
 Fired from:
 
-- [`core/components/com_oaipmh/models/service.php:246`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_oaipmh/models/service.php#L246) with `[&$this]`
+- [`core/components/com_oaipmh/models/service.php:246`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_oaipmh/models/service.php#L246) with `[&$this]`
 
 Listeners:
 
-- `plg_oaipmh_publications` — [`onOaipmhProvider(&$service)`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/oaipmh/publications/publications.php)
-- `plg_oaipmh_resources` — [`onOaipmhProvider(&$service)`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/oaipmh/resources/resources.php)
+- `plg_oaipmh_publications` — [`onOaipmhProvider(&$service)`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/oaipmh/publications/publications.php)
+- `plg_oaipmh_resources` — [`onOaipmhProvider(&$service)`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/oaipmh/resources/resources.php)

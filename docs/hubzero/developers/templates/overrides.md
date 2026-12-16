@@ -4,13 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/09-overrides.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/overrides
-  source-id: '3512'
 ---
 
 # Output overrides
@@ -77,7 +75,7 @@ remember these.
 ## Rule 1: the template is searched first
 
 A component view resolves its layout through
-[`Hubzero\View\View::setPath()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/View/View.php),
+[`Hubzero\View\View::setPath()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/View/View.php),
 which builds the search list:
 
 ```php
@@ -177,7 +175,7 @@ That is the first thing to check when an override does nothing: a file named
 `default.php` in the right directory is simply never asked for.
 
 If the named layout is not found anywhere on the search path,
-[`loadTemplate()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/View/View.php) falls back to
+[`loadTemplate()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/View/View.php) falls back to
 `default.php` before giving up. That fallback is why components such as
 `com_login`, whose views ship only `tmpl/default.php`, render at all — and it
 is also why a `default.php` override sometimes *does* work, which makes the
@@ -220,7 +218,7 @@ template.
 
 ## Rule 4: plugin views have no fallback
 
-[`Hubzero\Plugin\View`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/View.php) builds
+[`Hubzero\Plugin\View`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/View.php) builds
 its own search list:
 
 ```php
@@ -271,7 +269,7 @@ sitting one level up, beside `tmpl/`, is never found.
 
 Every asset pushed with `$this->css()`, `$this->js()` or the
 `Hubzero\Document\Assets` statics goes through
-[`Hubzero\Document\Asset\File`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Asset/File.php),
+[`Hubzero\Document\Asset\File`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Asset/File.php),
 which checks the template before the extension:
 
 ```php
@@ -324,7 +322,7 @@ source paths these fall back to.
 
 Modules do not use a view object. `Hubzero\Module\Module::display()` requires
 one file, chosen by
-[`Hubzero\Module\Loader::getLayoutPath()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Module/Loader.php):
+[`Hubzero\Module\Loader::getLayoutPath()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Module/Loader.php):
 
 ```php
 	 * @return  string  The path to the module layout
@@ -433,7 +431,7 @@ Chrome is the markup wrapped around a module's own output. It is a set of
 plain functions named `modChrome_{style}`, and a template supplies them in a
 single file, `{template}/html/modules.php`.
 
-[`Hubzero\Module\Loader::render()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Module/Loader.php)
+[`Hubzero\Module\Loader::render()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Module/Loader.php)
 always includes `core/templates/system/html/modules.php` first, then the
 active template's `modules.php` if it has one. Both are included, so a
 template's file adds new styles and redefining an existing one is a fatal
@@ -471,16 +469,16 @@ icons.
 ## Pagination
 
 Pagination is rendered by
-[`Hubzero\Pagination\Paginator`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Pagination/Paginator.php)
+[`Hubzero\Pagination\Paginator`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Pagination/Paginator.php)
 through a view whose layout is
-[`Hubzero/Pagination/Views/paginator.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Pagination/Views/paginator.php).
+[`Hubzero/Pagination/Views/paginator.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Pagination/Views/paginator.php).
 
 !!! warning
     The pagination override does not work. `Hubzero\Pagination\View`
     adds `{override_path}/html/pagination/` to its search path only when an
     `override_path` was passed into its constructor, and `Paginator::render()`
     never passes one. A `html/pagination/paginator.php` in your template is
-    ignored. This is recorded with the project.
+    ignored. This is a known defect.
 
     The older mechanism — a `templates/{name}/html/pagination.php` defining
     `pagination_list_footer()`, `pagination_list_render()`,

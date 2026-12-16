@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/10-plugins/07-configuration.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/plugins/configuration
 ---
 
 # Configuration
@@ -124,7 +123,7 @@ touched its settings — which is most of them.
 ## Reading another plugin's parameters { #reading-another-plugin-s-parameters }
 
 The `Plugin` facade fronts
-[`Hubzero\Plugin\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/Loader.php), and
+[`Hubzero\Plugin\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/Loader.php), and
 `params()` takes the group and the plugin name, in that order, returning a
 `Registry`:
 
@@ -161,7 +160,7 @@ queries the table directly.
 
 Some plugins need different settings for each group, project, or member they
 run for, not one setting for the whole site. That is what
-[`Hubzero\Plugin\Params`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/Params.php)
+[`Hubzero\Plugin\Params`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/Params.php)
 provides, backed by the `#__plugin_params` table with `object_id`, `folder`,
 and `element` columns.
 

@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/tags.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_tags/api/controllers/
 ---
@@ -28,7 +28,7 @@ Endpoints under `/api/tags`, from the `com_tags` API controllers. Authenticate w
 
 Create an entry
 
-API version 1.0, task `create` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tags/api/controllers/entriesv1_0.php#L155).
+API version 1.0, task `create` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tags/api/controllers/entriesv1_0.php#L171).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ API version 1.0, task `create` in [`entriesv1_0.php`](https://github.com/hubzero
 
 Displays a list of tags
 
-API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tags/api/controllers/entriesv1_0.php#L40).
+API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tags/api/controllers/entriesv1_0.php#L40).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/h
 
 Retrieve tag's logs that preceeded the given log
 
-API version 2.0, task `previousLogs` in [`tagactivitylogsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tags/api/controllers/tagactivitylogsv2_0.php#L26).
+API version 2.0, task `previousLogs` in [`tagactivitylogsv2_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tags/api/controllers/tagactivitylogsv2_0.php#L29).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -71,7 +71,7 @@ API version 2.0, task `previousLogs` in [`tagactivitylogsv2_0.php`](https://gith
 
 Delete an entry
 
-API version 1.0, task `delete` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tags/api/controllers/entriesv1_0.php#L395).
+API version 1.0, task `delete` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tags/api/controllers/entriesv1_0.php#L428).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -81,7 +81,7 @@ API version 1.0, task `delete` in [`entriesv1_0.php`](https://github.com/hubzero
 
 Retrieve an entry
 
-API version 1.0, task `read` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tags/api/controllers/entriesv1_0.php#L260).
+API version 1.0, task `read` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tags/api/controllers/entriesv1_0.php#L287).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -91,7 +91,7 @@ API version 1.0, task `read` in [`entriesv1_0.php`](https://github.com/hubzero/h
 
 Update an entry
 
-API version 1.0, task `update` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tags/api/controllers/entriesv1_0.php#L292).
+API version 1.0, task `update` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tags/api/controllers/entriesv1_0.php#L319).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ API version 1.0, task `update` in [`entriesv1_0.php`](https://github.com/hubzero
 
 Add a tag to an item
 
-API version 1.0, task `add` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tags/api/controllers/entriesv1_0.php#L500).
+API version 1.0, task `add` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tags/api/controllers/entriesv1_0.php#L548).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -119,7 +119,7 @@ API version 1.0, task `add` in [`entriesv1_0.php`](https://github.com/hubzero/hu
 
 Remove tag from an item
 
-API version 1.0, task `remove` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tags/api/controllers/entriesv1_0.php#L434).
+API version 1.0, task `remove` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tags/api/controllers/entriesv1_0.php#L473).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

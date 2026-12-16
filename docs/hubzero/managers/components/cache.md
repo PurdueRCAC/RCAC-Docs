@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/05-cache.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  screenshots: none
+  screenshots: ok
 ---
 
 # Cache
@@ -81,6 +81,8 @@ is `site` for the front end and `admin` for the administrator interface.
 
 Open **Site → Maintenance → Clear Cache**.
 
+![Clear Cache: the cache groups for the site, each with its number of files and size](/assets/images/hubzero/managers/media/cache-clear.png)
+
 The table lists one row per cache group for the selected location:
 
 | Column | Meaning |
@@ -143,7 +145,7 @@ screen is about.
 The component has no options. The **Options** button opens the permissions
 grid and nothing else, and the grid it opens is the global one: the `rules`
 field in
-[`config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_cache/config/config.xml)
+[`config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_cache/config/config.xml)
 carries `component="com_config"` rather than `com_cache`, so what you set
 there is the site-wide rule, not a rule for the Cache Manager. That is
 deliberate — the component ships no `access.xml` of its own and is

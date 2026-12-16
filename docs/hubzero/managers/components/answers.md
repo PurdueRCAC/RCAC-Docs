@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/02-answers.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components/answers
+  screenshots: ok
 ---
 
 # Answers
@@ -74,7 +74,7 @@ against question subjects and bodies, or use **Filter by:** to show **Open
 Questions**, **Closed Questions**, or **All Questions**. **Clear** resets
 the search.
 
-![The Answers Manager questions list, with its sub-menu, search box, state filter, and column headings](/assets/images/hubzero/managers/media/answers-newquestion.png)
+![The Answers Manager questions list: its Questions and Answers sub-menu, the search box and state filter, and each question with its state, date, author and answer count](/assets/images/hubzero/managers/media/answers-questions.png)
 
 The toolbar offers:
 

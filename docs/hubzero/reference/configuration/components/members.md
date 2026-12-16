@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/configuration/components/members.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_members/config/config.xml
 ---
@@ -13,7 +13,7 @@ hubzero:
 
 Manage members
 
-Parameters from [`core/components/com_members/config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_members/config/config.xml), as shown on the component's **Options** screen in the administrator interface.
+Parameters from [`core/components/com_members/config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_members/config/config.xml), as shown on the component's **Options** screen in the administrator interface.
 
 ## Component
 
@@ -22,7 +22,6 @@ Parameters from [`core/components/com_members/config/config.xml`](https://github
 | `allowUserRegistration` | Allow User Registration | radio | `1 (Yes)` | If set to Yes, new Users allowed to self-register. Options: `0` No, `1` Yes. |
 | `new_usertype` | New User Registration Group | usergroup | `2` | The default group that will be applied to New Users Registering via the frontend. |
 | `guest_usergroup` | Guest Access Group | usergroup | `1` | The default Group that will be applied to guest (not logged-in) Users. |
-| `sendpassword` | Send Password | radio | `1 (Yes)` | If set to Yes the user's initial password will be emailed to the user as part of the registration mail. Options: `0` No, `1` Yes. |
 | `useractivation` | New User Account Activation | list | `1 (Self)` | If set to None, the user will be registered right away. If set to Self, the User will be emailed a link to activate their account before they can log in. If set to Admin, the user will be emailed a link to verify their email address, and an administrator must manually review and approve the new user account. Options: `0` None, `1` Self, `2` Admin. |
 | `useractivation_email` | Email On Account Activation | radio | `0 (No)` | Send an email to the user, notifying them that their account has been activated. Note: This only applies when 'New User Account Activation' is set to 'Admin'. Options: `0` No, `1` Yes. |
 | `simple_registration` | Simple Registration | radio | `0 (No)` | Allow simple registration for members coming in through 3rd party authentication providers.  WARNING: this will not allow users to choose their username or prompt them to link to an existing account.  If this is an issue, do not use this option.  This option typically only makes sense for new hubs, or hubs that do not use tools. Options: `0` No, `1` Yes. |

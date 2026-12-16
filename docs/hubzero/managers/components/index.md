@@ -3,12 +3,11 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/managers/09-components/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/managers/09-components/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components
 ---
 
 # Components
@@ -31,7 +30,8 @@ and media managers in [Content](../content/index.md), rather than here.
 
 ## Which of these does your hub actually use?
 
-Forty components ship with a hub. Almost no hub uses forty. A typical hub
+Nearly sixty components ship with a hub, and this book has a chapter for
+each one a manager is likely to meet. Almost no hub uses them all. A typical hub
 runs its resources or publications catalogue, groups, projects, support, and
 perhaps three or four others; the rest sit installed, empty, and out of the
 way. If you have inherited a hub, work out which are live before you read

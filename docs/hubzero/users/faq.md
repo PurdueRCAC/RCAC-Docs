@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/03-faq.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
   screenshots: ok
-  source: https://help.hubzero.org/documentation/240/users/fqas
-  source-id: '3293'
-  modified: '2014-11-07'
-  imported: '2026-09-09'
 ---
 
 # Frequently asked questions
@@ -61,9 +57,10 @@ account and the hub mails the username to it.
 
 Two things to know:
 
-- There is a limit on how often you may ask for a reset. Past it the page says
-    *Sorry, you have exceeded your reset request limit. Please wait and try again
-    later.* Wait rather than retrying.
+- There is a limit on how often you may ask for a reset. Past it the page
+    still says an email has been sent, but none is. If the email does not
+    arrive, wait before asking again — an hour, on a hub left at the default —
+    rather than retrying.
 - If you only ever sign in through an outside service — Google, ORCID, Globus
     and others are possible — there may be no hub password to reset. Set one from
     the **Account** tab of your member area, which is also where you link and
@@ -148,7 +145,7 @@ For a video file of your own, upload it first. Wherever the hub gives you an
 editor next to an **Uploaded files** area — a blog entry, for instance — you
 can attach a file and then refer to it by name:
 
-![Embedding an uploaded MP4](/assets/images/hubzero/users/media/faq-embedingmp4.png)
+![A blog entry with a Video macro in its text naming the file, and the Uploaded files area below the editor with its Choose File and Upload buttons](/assets/images/hubzero/users/media/faq-embed-video.png)
 
 1. Open the page you are writing.
 2. Under **Uploaded files**, select **Choose File**, pick the `.mp4` from your

@@ -3,15 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/managers/10-extensions/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/managers/10-extensions/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/extensions
-  source-id: '3405'
-  imported: '2026-09-09'
 ---
 
 # Extensions
@@ -65,7 +62,7 @@ A component is an application. It has its own controllers, models, views,
 database tables, administrator screens and access rules, and it renders the
 main body of the page. Exactly one component runs per request; a menu item is
 essentially a switch that decides which one. Components live in
-[`core/components/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components), and a hub's own components in
+[`core/components/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components), and a hub's own components in
 `app/components/`. Their names begin with `com_`: `com_resources`,
 `com_groups`, `com_publications`.
 
@@ -79,7 +76,7 @@ configured from their own **Options** button, and given menu items from the
 A module is a small block of output placed around the component, in a named
 position defined by the template: a login box, a breadcrumb trail, a site
 notice, a list of the newest resources. Modules live in
-[`core/modules/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/modules) and are named `mod_login`,
+[`core/modules/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/modules) and are named `mod_login`,
 `mod_breadcrumbs`, and so on. One hundred ship with the core, 78 for the site
 and 22 for the administrator interface.
 
@@ -92,7 +89,7 @@ and set of pages. That is what the [Module Manager](modules.md) edits.
 A plugin answers events. Something in the platform triggers an event —
 a user logs in, a resource is saved, a page of content is about to be
 rendered — and every enabled plugin that implements a handler for it runs, in
-order. Plugins live in [`core/plugins/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins), grouped into
+order. Plugins live in [`core/plugins/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins), grouped into
 folders by the kind of event they answer: `authentication`, `content`,
 `members`, `groups`, `cron`, `system`, and about thirty more.
 
@@ -105,7 +102,7 @@ group page, on a member profile and on a project are each a plugin in the
 A template controls presentation. It supplies `index.php` (the page
 skeleton), stylesheets, scripts, the list of module positions it offers, and
 optional overrides of any component or module layout. Templates live in
-[`core/templates/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/templates), and a hub's own in
+[`core/templates/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/templates), and a hub's own in
 `app/templates/`.
 
 A template is not the same thing as a *style*. One template can have several

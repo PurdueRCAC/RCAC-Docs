@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/08-modules/05-languages.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/modules/languages
 ---
 
 # Languages
@@ -56,7 +55,7 @@ unfinished.
 
 ## When they are loaded
 
-You do not load them. [`Hubzero\Module\Loader::render()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Module/Loader.php)
+You do not load them. [`Hubzero\Module\Loader::render()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Module/Loader.php)
 loads the module's language file immediately before including the entry file,
 trying two locations and stopping at the first that produces strings:
 

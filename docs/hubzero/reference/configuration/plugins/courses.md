@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/configuration/plugins/courses.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/plugins/courses/*/*.xml
 ---
@@ -46,13 +46,9 @@ Display and manage a forum for a specific course
 | `comments_depth` | Depth | text | `3` | The number of levels comments can be nested. 1 level would be just comments, no replies to comments. |
 | `default_discussions_category` | Asset Group Discussions | list | `0 (Off)` | Global default setting for allowing discussion threads on an asset group. Options: `0` Off, `1` On. |
 
-### 
-
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
 | `discussions_threads` | Show threads from | list | `section (This section only)` | Determine what threads to show to students in this section. NOTE: Sticky threads show across all sections regardless of this setting. Options: `all` All sections, `section` This section only. |
-
-### 
 
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
@@ -130,8 +126,6 @@ Handles course to store data
 | `some_thing` | Some thing | list | `1 (Enabled)` | Enable/Disable some thing. Options: `0` Disabled, `1` Enabled. |
 | `url` | PEC URL | text | `https://www.distance.purdue.edu/{{course}}` | The PEC URL for registration |
 
-### 
-
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
 | `pec_register` | PEC Registration | radio | `0 (No)` | Enable PEC registration?. Options: `0` No, `1` Yes. |
@@ -178,8 +172,6 @@ Handles course to store data
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|
 | `some_thing` | Some thing | list | `1 (Enabled)` | Enable/Disable some thing. Options: `0` Disabled, `1` Enabled. |
-
-### 
 
 | Parameter | Label | Type | Default | Description |
 |---|---|---|---|---|

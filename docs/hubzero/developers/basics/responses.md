@@ -4,17 +4,16 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/05-basics/02-responses.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/basics/responses
 ---
 
 # Responses
 
 Everything a hub sends back is attached to one object. The `Response`
-facade resolves [`Hubzero\Http\Response`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Http/Response.php),
+facade resolves [`Hubzero\Http\Response`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Http/Response.php),
 which extends Symfony's `Response` and adds output compression and a
 chainable `header()`. The application creates it during boot, the template
 fills its content, and the application sends it — so in the ordinary case
@@ -137,7 +136,7 @@ response object.
 ## Redirects
 
 A redirect is a response too, of a different class.
-[`Hubzero\Http\RedirectResponse`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Http/RedirectResponse.php)
+[`Hubzero\Http\RedirectResponse`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Http/RedirectResponse.php)
 extends Symfony's, and its `send()` resolves the target first: an
 `index.php`-relative URL is prefixed with `Request::base()`, line breaks
 are stripped, and a URL with no scheme is made absolute against the current

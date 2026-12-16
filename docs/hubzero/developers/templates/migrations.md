@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/01-migrations.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/migrations
-  source-id: '3504'
-  modified: '2019-03-13'
 ---
 
 # Migrations
@@ -24,7 +21,7 @@ A migration puts those rows there.
 
 Nothing scans the filesystem for templates. The administrator's template list
 is a query against `#__extensions`, and
-[`Hubzero\Template\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Template/Loader.php)
+[`Hubzero\Template\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Template/Loader.php)
 resolves a request to a directory by joining `#__template_styles` to that same
 table. A directory with no rows behind it is invisible: it does not appear in
 the administrator, it cannot be picked by a menu item, and `?templateStyle=`
@@ -55,12 +52,12 @@ app/templates/northgate/
     favicon.ico
 ```
 
-[`Hubzero\Content\Migration`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Content/Migration.php)
+[`Hubzero\Content\Migration`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Content/Migration.php)
 scans every directory under `core/templates` and `app/templates` for a
 `migrations` subdirectory, alongside the component, module and plugin trees.
 
 !!! note
-    See the [migrations chapter](../database.md#migrations) for
+    See the [migrations chapter](../database/migrations.md) for
     the file naming rules, the `up()`/`down()` contract and how to run them.
 
 ## The smallest one that works
@@ -186,7 +183,7 @@ someone chooses the switch-over.
 
 !!! warning
     The `$protected` argument is accepted but not used.
-    [`AddTemplateEntry`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Content/Migration/Macros/AddTemplateEntry.php)
+    [`AddTemplateEntry`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Content/Migration/Macros/AddTemplateEntry.php)
     writes a literal `'protected' => 0` into the `#__extensions` row, so the
     shipped templates that pass `1` are registered unprotected. Templates the
     CMS treats as protected are read from `core/templates`; unprotected ones
@@ -236,7 +233,7 @@ is there.
 ## Other macros
 
 The macros live in
-[`core/libraries/Hubzero/Content/Migration/Macros`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Content/Migration/Macros)
+[`core/libraries/Hubzero/Content/Migration/Macros`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Content/Migration/Macros)
 and are reached through `__call()` on the migration base class, so any file in
 that directory is callable as `$this->methodName()`.
 

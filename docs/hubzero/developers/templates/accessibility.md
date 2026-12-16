@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/14-accessibility.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
@@ -40,9 +40,9 @@ what to fix on the way, and what you cannot reach from a template at all.
 ## What the shipped templates do
 
 The three layouts worth reading are
-[`kimera/index.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/templates/kimera/index.php),
-[`lucent/index.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/templates/lucent/index.php) and
-[`kameleon/index.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/templates/kameleon/index.php).
+[`kimera/index.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/templates/kimera/index.php),
+[`lucent/index.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/templates/lucent/index.php) and
+[`kameleon/index.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/templates/kameleon/index.php).
 
 | | `kimera` | `lucent` | `kameleon` |
 |---|---|---|---|
@@ -130,12 +130,12 @@ Run every one of these through `Lang::txt()` in your own template. See
 ## What the framework emits for you
 
 A template author does not control the markup below. It comes out of
-[`Hubzero\Html`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Html) and out of the document
+[`Hubzero\Html`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Html) and out of the document
 renderers, and it sets the floor for anything built on top of it.
 
 ### Pagination
 
-[`core/libraries/Hubzero/Pagination/Views/paginator.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Pagination/Views/paginator.php)
+[`core/libraries/Hubzero/Pagination/Views/paginator.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Pagination/Views/paginator.php)
 is the best-behaved helper in the tree. It wraps the list in
 `<nav class="pagination" aria-label="Pagination">`, marks the current page with
 `<strong aria-current="page">`, hides the `…` separators with `aria-hidden`,
@@ -173,7 +173,7 @@ user makes while arrowing through the options.
 
 ### The grid helpers
 
-[`Hubzero\Html\Builder\Grid`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Html/Builder/Grid.php)
+[`Hubzero\Html\Builder\Grid`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Html/Builder/Grid.php)
 builds admin list tables. What it emits:
 
 - `Grid::sort()` returns `<a href="#" data-order="…" class="grid-order sort">`
@@ -213,7 +213,7 @@ builds admin list tables. What it emits:
 
 ### The toolbar
 
-[`Hubzero\Html\Toolbar`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Html/Toolbar.php)
+[`Hubzero\Html\Toolbar`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Html/Toolbar.php)
 renders `<div class="toolbar-list"><ul>` and each button as
 `<li class="button">`. Inside, every button type — `Standard`, `Confirm`,
 `Link`, `Popup`, `Help` — is an `<a href="#">` (or a real URL, for `Link` and
@@ -227,7 +227,7 @@ closes.
 
 ### Form labels
 
-[`Hubzero\Form\Field::getLabel()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Form/Field.php)
+[`Hubzero\Form\Field::getLabel()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Form/Field.php)
 emits `<label id="{id}-lbl" for="{id}">`, correctly associated, with the label
 text translated. A required field appends
 `<span class="required star">Required</span>` **inside** the label, so the word
@@ -238,7 +238,7 @@ form `Label::Description`, for the tooltip behaviour to split. It is never
 attached to the control with `aria-describedby`.
 
 And `required="true"` in a form XML file changes only the label. Look at
-[`Fields/Text.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Form/Fields/Text.php): the
+[`Fields/Text.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Form/Fields/Text.php): the
 attribute list it builds is `type`, `value`, `name`, `id`, `size`, `maxlength`,
 `class`, `autocomplete`, `readonly`, `disabled`, `onchange`. No `required`, no
 `aria-required`. If your view depends on a required field being announced as
@@ -275,7 +275,7 @@ control over a `.hasTip` tooltip in any view you write.
 ### Icons
 
 `Html::asset('icon', 'edit')` inlines an SVG from
-[`core/assets/icons`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/icons) wrapped in
+[`core/assets/icons`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/icons) wrapped in
 `<span class="icn icn-edit" aria-hidden="true" focusable="false">`. This one is
 right by default — the glyph is hidden and you supply the text. It is the safest
 of the three icon systems for that reason. See
@@ -283,7 +283,7 @@ of the three icon systems for that reason. See
 
 ### The content sanitizer
 
-[`Hubzero\Utility\Sanitize`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Utility/Sanitize.php)
+[`Hubzero\Utility\Sanitize`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Utility/Sanitize.php)
 runs user-submitted HTML through HTML Purifier, and its whitelist explicitly
 keeps ARIA:
 
@@ -315,7 +315,7 @@ System messages reach the page two ways, and the two do not produce the same
 markup.
 
 On a normal request, `<jdoc:include type="message" />` calls
-[`Hubzero\Document\Type\Html\Message`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Type/Html/Message.php):
+[`Hubzero\Document\Type\Html\Message`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Type/Html/Message.php):
 
 ```php
 		$buffer[] = '<div id="system-message-container">';
@@ -351,7 +351,7 @@ one `<dt>` per message type with the type name translated, and the messages in a
 heading. The container is always emitted, even with nothing in it.
 
 After the page has loaded, `Hubzero.renderMessages()` in
-[`core-uncompressed.js`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/assets/js/core-uncompressed.js) builds the
+[`core-uncompressed.js`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/assets/js/core-uncompressed.js) builds the
 same shape in JavaScript:
 
 ```javascript
@@ -433,13 +433,13 @@ Stated plainly, from the code above:
 - `lucent`'s accessible names are hardcoded English.
 - Live regions are close to absent, and none of them is the one every page has.
     A handful of component views declare `aria-live` — the upload list in
-    [`com_support`'s new-ticket view](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_support/site/views/tickets/tmpl/new.php)
+    [`com_support`'s new-ticket view](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_support/site/views/tickets/tmpl/new.php)
     is one — and each is a one-off written by whoever wrote that view. Nothing in
     a template, a module, or the framework's own markup declares one, so there is
     no region for a template to write into and nothing to inherit.
 
 One convention does exist and is worth following.
-[`Behavior.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Html/Builder/Behavior.php)
+[`Behavior.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Html/Builder/Behavior.php)
 marks its accessibility-motivated lines with an `[a11y]` comment, next to the
 MathJax configuration that enables `AssistiveMML.js` and hides the visual glyph
 spans. Follow that convention if you change something for this reason; it makes
@@ -516,7 +516,7 @@ right half of that; the SVG should carry `aria-hidden="true"` as well.
 [JavaScript](javascript.md#the-data-attribute-hooks) explains the pattern
 `core.js` uses: bind by class on `DOMContentLoaded`, read `data-` attributes off
 the element. Keep using it — it is the right pattern, and it is what survives the
-[`System - CSP`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/system/csp/csp.php) plugin. But it binds
+[`System - CSP`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/system/csp/csp.php) plugin. But it binds
 `click` and nothing else, which has consequences:
 
 - **Put the handler on an element that is already a control.** A `click` handler

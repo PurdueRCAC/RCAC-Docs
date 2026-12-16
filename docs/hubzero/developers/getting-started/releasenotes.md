@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/01-getting-started/01-releasenotes.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/index/releasenotes
-  source-id: '3423'
-  modified: '2014-03-18'
 ---
 
 # Release notes
@@ -32,17 +29,17 @@ authoritative record of what changed is the repository itself: the tags
 and commit history on
 [hubzero/hubzero-cms](https://github.com/hubzero/hubzero-cms). Each release
 line has its own `X.Y-main` branch; `2.4-main` is the current one, and a
-release is cut from it. Upgrade steps for a running hub are being
-rewritten alongside the new web installer; see
-[Installing a hub](../../managers/installing.md).
+release is cut from it. [Upgrading a hub](../../sysadmins/upgrading.md)
+brings a running hub up to the head of its branch;
+the [installation overview](../../sysadmins/installing.md) sets up a new one.
 
 The running version is the `HVERSION` constant, defined in
-[`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/app.php) and shown in
+[`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/app.php) and shown in
 the administrator's **System Information** screen and the `mod_version`
 module.
 
 ```php
-define('HVERSION', '2.4.1');
+define('HVERSION', '2.4.7');
 ```
 
 !!! warning
@@ -62,18 +59,18 @@ also moved, the new name is not a straight translation:
 
 | Removed | Now |
 |---|---|
-| `Hubzero_Group` | [`Hubzero\User\Group`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/User/Group.php) |
+| `Hubzero_Group` | [`Hubzero\User\Group`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/User/Group.php) |
 | `Hubzero_Group_Helper` | `Hubzero\User\Group\Helper` |
 | `Hubzero_Group_InviteEmail` | `Hubzero\User\Group\InviteEmail` |
-| `Hubzero_Geo` | [`Hubzero\Geocode\Geocode`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Geocode/Geocode.php) |
-| `Hubzero\ItemList` | [`Hubzero\Base\ItemList`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/ItemList.php) |
-| `Hubzero\Model` | [`Hubzero\Base\Model`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/Model.php) |
-| `Hubzero\Object` | [`Hubzero\Base\Obj`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/Obj.php) |
-| `Hubzero_Document` | [`Hubzero\Document\Assets`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Assets.php) |
+| `Hubzero_Geo` | [`Hubzero\Geocode\Geocode`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Geocode/Geocode.php) |
+| `Hubzero\ItemList` | [`Hubzero\Base\ItemList`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/ItemList.php) |
+| `Hubzero\Model` | [`Hubzero\Base\Model`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/Model.php) |
+| `Hubzero\Object` | [`Hubzero\Base\Obj`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/Obj.php) |
+| `Hubzero_Document` | [`Hubzero\Document\Assets`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Assets.php) |
 | `Hubzero_Component` | `Hubzero\Component\SiteController` or `Hubzero\Component\AdminController` |
-| `Hubzero_Api_Controller` | [`Hubzero\Component\ApiController`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/ApiController.php) |
-| `Hubzero_Browser` | [`Hubzero\Browser\Detector`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Browser/Detector.php) |
-| `Hubzero_Ldap` | [`Hubzero\Utility\Ldap`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Utility/Ldap.php) |
+| `Hubzero_Api_Controller` | [`Hubzero\Component\ApiController`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/ApiController.php) |
+| `Hubzero_Browser` | [`Hubzero\Browser\Detector`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Browser/Detector.php) |
+| `Hubzero_Ldap` | [`Hubzero\Utility\Ldap`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Utility/Ldap.php) |
 
 !!! note
     The 2.0 notes said the object base class became
@@ -95,10 +92,10 @@ The view helpers were split across three utility classes:
 
 !!! note
     The 2.0 notes named `Hubzero\Utility\String`. That class was
-    renamed to [`Hubzero\Utility\Str`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Utility/Str.php)
+    renamed to [`Hubzero\Utility\Str`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Utility/Str.php)
     when `String` became a reserved word in PHP 7. `timeAgo()` was documented
     as `JHTML::_('date.relative', $date)`; there is no `date` HTML builder, and
-    the method is [`Hubzero\Utility\Date::relative()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Utility/Date.php).
+    the method is [`Hubzero\Utility\Date::relative()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Utility/Date.php).
 
 The browser detector's accessors were shortened at the same time, and the
 short names are what the class has today:
@@ -128,13 +125,13 @@ These are all still current, and each has its own chapter:
 - **Asset helpers.** `$this->css()` and `$this->js()` push a stylesheet or
     script to the document from a view, and chain. The signature has changed
     since 2.0 — see [Component assets](../components/assets.md).
-- **Geocoding.** [`Hubzero\Geocode\Geocode`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Geocode/Geocode.php)
+- **Geocoding.** [`Hubzero\Geocode\Geocode`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Geocode/Geocode.php)
     fires a plugin event and any plugin in the `geocode` group may answer.
     Sixteen ship in `core/plugins/geocode`, several of which need an account
     with the service before they return anything.
 
 ## Older legacy names
 
-An extension written against the pre-Hubzero class names rather than against
-Hubzero 1.x needs a different table. That is the
+An extension written against the Joomla class names — `JFactory`, `JText`
+and the rest — rather than against Hubzero 1.x needs a different table. That is the
 [Upgrade guide](upgrade.md).

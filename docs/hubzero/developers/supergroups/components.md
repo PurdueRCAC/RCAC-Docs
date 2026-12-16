@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/13-supergroups/07-components.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/supergroups/components
-  source-id: '3526'
-  modified: '2014-09-10'
 ---
 
 # Components
@@ -55,7 +52,7 @@ With the option off, the group's `components/` directory is never looked at
 and requests fall through to PHP pages and group pages instead — silently, so
 a component that "does not exist" on a hub where it worked yesterday is worth
 checking here first. The option is `super_components` in
-[`config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/config/config.xml);
+[`config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/config/config.xml);
 see the [generated reference](../../reference/configuration/components/groups.md).
 
 ## The smallest thing that works
@@ -124,7 +121,7 @@ The second segment of the group URL becomes the component name:
 /groups/coastal/gauges          ->  components/com_gauges/gauges.php
 ```
 
-[`Components\Groups\Helpers\View::superGroupComponents()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/helpers/view.php)
+[`Components\Groups\Helpers\View::superGroupComponents()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/helpers/view.php)
 checks for the directory and the entry file, and gives up quietly if either is
 missing. It runs before PHP pages and before group pages, so a component
 shadows both.
@@ -169,12 +166,12 @@ That constant is also what several parts of the framework key off:
 
 | Behaviour | Where |
 |---|---|
-| `Assets::addComponentStylesheet()` and `addComponentScript()` resolve to the component's own `assets/css` and `assets/js` | [`Hubzero\Document\Assets`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Assets.php) |
-| The `css()` and `js()` view helpers do the same | [`Hubzero\View\Helper\Css`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/View/Helper/Css.php) |
-| A model extending `Hubzero\Base\Model` whose file sits under the component directory gets the group's database instead of the hub's | [`Hubzero\Base\Model::initDbo()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/Model.php) |
+| `Assets::addComponentStylesheet()` and `addComponentScript()` resolve to the component's own `assets/css` and `assets/js` | [`Hubzero\Document\Assets`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Assets.php) |
+| The `css()` and `js()` view helpers do the same | [`Hubzero\View\Helper\Css`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/View/Helper/Css.php) |
+| A model extending `Hubzero\Base\Model` whose file sits under the component directory gets the group's database instead of the hub's | [`Hubzero\Base\Model::initDbo()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/Model.php) |
 
 A controller extending
-[`Hubzero\Component\SiteController`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/SiteController.php)
+[`Hubzero\Component\SiteController`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/SiteController.php)
 needs no configuration: it takes its base path from its own file, two levels
 up, which is the component directory. Views therefore resolve to
 `views/<name>/tmpl`, helpers to `helpers/`, and the component's language file
@@ -199,7 +196,7 @@ level wrong, which shows as *Layout "display" not found*.
     [Models and the group connection](databases.md#models-and-the-group-connection).
 
 The component's output is then wrapped by
-[`site/views/pages/tmpl/_view_component.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_groups/site/views/pages/tmpl/_view_component.php):
+[`site/views/pages/tmpl/_view_component.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_groups/site/views/pages/tmpl/_view_component.php):
 
 ```php
 <div class="group-component">
@@ -216,7 +213,7 @@ URLs built inside a super group component come back prefixed with
 `/groups/<alias>/<component>/` automatically. Do not add the prefix yourself.
 
 Both halves are done by
-[`core/plugins/system/supergroup`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/system/supergroup/supergroup.php):
+[`core/plugins/system/supergroup`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/system/supergroup/supergroup.php):
 
 - **Building.** A rule appended to the router turns
     `Route::url('index.php?option=com_gauges&…')` into
@@ -273,8 +270,7 @@ release it does not work for a group: scaffolding resolves its install
 directory against `core/` rather than `app/`, so the files land in
 `core/site/groups/<id>/components/`, and the template it writes is a full CMS
 component with `admin/` and `site/` directories rather than the flat layout a
-group needs. The `@FIXME` on the path is in the source. Both problems are
-recorded in the review findings.
+group needs. The `@FIXME` on the path is in the source. Both problems are known defects.
 
 Build the directory by hand, or copy the `site/` directory of an existing
 component up one level and adjust. It is a small amount of typing compared

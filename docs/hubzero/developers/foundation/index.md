@@ -3,25 +3,26 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/developers/03-foundation/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/developers/03-foundation/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/foundation
 ---
 
 # Foundation
 
-How the framework underneath every extension is put together: what is on
-disk, what a request runs through, how your classes are found, how
-extensions reach each other, and the handful of names an extension uses
-constantly.
+This section shows how the framework under every extension is put
+together. It covers what is on disk, what a request runs through, and how
+your classes are found. It also covers how extensions reach each other, and
+the handful of names an extension uses constantly.
 
-Read this section once before you write an extension. Most of what goes
-wrong early — a class that will not load, a facade that fatals, a plugin
-nothing calls, a directory that is not an extension because no database row
-says so — is in here, and none of it is discoverable by reading a component.
+Start with [Structure](structure.md) to see the request lifecycle and
+where files belong. Then read [Extensions](extensions.md) for the four
+extension types and [Facades](facades.md) for calls such as
+`Request::getString()` and `Lang::txt()`. A **facade** is a short class name
+that forwards a call to a framework service. The remaining chapters explain
+how the framework finds classes, registers services, and calls plugins.
 
 ## In this section
 

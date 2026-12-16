@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/09-components/05-models.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/components/models
 ---
 
 # Models
@@ -52,7 +51,7 @@ $instrument->save();
 ## The ORM model
 
 New models extend
-[`Hubzero\Database\Relational`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Database/Relational.php).
+[`Hubzero\Database\Relational`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Database/Relational.php).
 The class declares what makes it different from every other model and inherits
 the rest. `com_kb`'s `Article` shows the full set:
 
@@ -228,7 +227,7 @@ Call the method to get the related rows,
 
 Lazily is the word to watch. Reading a relation as a property inside a loop
 over a list runs one query per row, and the page is slow for reasons the code
-does not show. See the [ORM](../database.md#orm) chapter for eager loading.
+does not show. See the [ORM](../database/orm.md) chapter for eager loading.
 
 ## Querying
 
@@ -254,7 +253,7 @@ state — which is why an administrator list controller passes
 straight into `ordered()` sorts by whatever request variable happens to carry
 that name, which is usually none, so the list comes back in the default order
 and nothing complains. Full details are in the
-[ORM](../database.md#orm) chapter.
+[ORM](../database/orm.md) chapter.
 
 ## Events a save fires
 
@@ -308,7 +307,7 @@ nothing answers, and `Event::trigger()` returns an empty array.
 ## Plain model classes
 
 Not everything that lives in `models/` is a `Relational`. `com_kb`'s
-[`Archive`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_kb/models/archive.php) is an ordinary
+[`Archive`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_kb/models/archive.php) is an ordinary
 class that assembles cross-model queries — the category list with article
 counts, the most popular articles — and has no table of its own. Controllers
 build one in `execute()` and hand it to the view.

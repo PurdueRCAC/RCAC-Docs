@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/29-resources.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components/resources
+  screenshots: ok
 ---
 
 # Resources
@@ -59,6 +59,8 @@ Open it under **Components > Resources**. The sub-menu across the top has
 This is the screen you live in. Its most useful setting is the **Status**
 filter set to **Pending**: those are the submissions members have made and
 nobody has looked at yet, and on a stock hub they sit there until you do.
+
+![The Resources list: each resource with its ID, title, status, access, last modification, licence, type, children and tags, the pending submissions first](/assets/images/hubzero/managers/media/resources-admin-list.png)
 
 The list shows *standalone* resources only — the ones that appear in
 searches and listings. Child resources are reached through their parent, or

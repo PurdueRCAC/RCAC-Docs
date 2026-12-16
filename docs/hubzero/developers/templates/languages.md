@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/02-languages.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/languages
-  source-id: '3505'
-  modified: '2019-02-26'
 ---
 
 # Languages
@@ -46,7 +43,7 @@ app/templates/northgate/
 The directory is `language`, singular. Inside it, one directory per language
 tag, and inside that a file named `{tag}.tpl_{template}.ini`. The `tpl_`
 prefix and the `.ini` extension are both required:
-[`Translator::load()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Language/Translator.php)
+[`Translator::load()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Language/Translator.php)
 builds the filename as `{basePath}/language/{tag}/{tag}.{extension}.ini`, and
 the extension it is given for a template is `tpl_` plus the template's
 directory name.
@@ -102,10 +99,10 @@ You do not need to load the template's own file. The document loads it while
 fetching the template:
 
 ```php
-		// Load the language file for the template
-		$lang = \App::get('language');
-		$lang->load('tpl_' . $template, PATH_APP . DS . 'bootstrap' . DS . \App::get('client')->name, null, false, true) ||
-		$lang->load('tpl_' . $template, $directory . DS . $template, null, false, true);
+	 * @param   string  $directory  The name of the template
+	 * @param   string  $filename   The actual filename
+	 * @return  string  The contents of the template
+	 */
 ```
 
 Note the pair of calls. The first looks under
@@ -178,12 +175,12 @@ same file.
 
 **Parameter labels.** The `label` and `description` attributes in the
 `<config>` block of [`templateDetails.xml`](packaging.md) are language keys.
-[`com_templates`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_templates/admin/controllers/styles.php)
+[`com_templates`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_templates/admin/controllers/styles.php)
 loads the template's **main** `tpl_{template}` file before it builds the
 style-editing form, so `TPL_NORTHGATE_FIELD_HEADER_LABEL` resolves there.
 
 **Module position names.** When
-[`com_modules`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_modules/admin/controllers/modules.php)
+[`com_modules`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_modules/admin/controllers/modules.php)
 builds the position list it reads `<positions>` from every installed template's
 manifest and, for each, loads only `tpl_{template}.sys` — the `.sys.ini` file,
 never the main one. It then looks for a key named

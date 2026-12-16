@@ -3,16 +3,12 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/managers/08-content/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/managers/08-content/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
   screenshots: ok
-  source: https://help.hubzero.org/documentation/240/managers/content
-  source-id: '3367'
-  modified: '2014-10-10'
-  imported: '2026-09-09'
 ---
 
 # Content
@@ -49,7 +45,7 @@ administrator interface a button with the same wording erases the row for
 good. [States, deleting and check-out](states.md) says which is which, and it
 is the chapter to read before you press a delete button anywhere on this hub.
 
-![The Content menu in the administrator interface, open over the control panel](/assets/images/hubzero/managers/media/content-backendcontent.png)
+![The Content menu in the administrator interface, open over the control panel: Article Manager, Category Manager and Media Manager](/assets/images/hubzero/managers/media/content-menu.png)
 
 ## What an article is not
 

@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/muse.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/libraries/Hubzero/Console/Command/
 ---
@@ -30,7 +30,7 @@ hubzero:
 | [`muse help`](#muse-help) | 0 | Help class for rendering utility-wide help documentation |
 | [`muse htmx`](#muse-htmx) | 2 | HTMX developer tooling command. |
 | [`muse inertia`](#muse-inertia) | 2 | Inertia developer tooling command. |
-| [`muse install`](#muse-install) | 9 | Install  - fresh HUBzero installation |
+| [`muse install`](#muse-install) | 10 | Install  - fresh Hubzero installation |
 | [`muse log:post`](#muse-log-post) | 0 | Post log class |
 | [`muse log:profile`](#muse-log-profile) | 0 | Profile log class |
 | [`muse log:sql`](#muse-log-sql) | 0 | Sql log class |
@@ -43,14 +43,15 @@ hubzero:
 | [`muse scaffolding`](#muse-scaffolding) | 2 | Scaffolding class for generating template extensions |
 | [`muse searchmigration`](#muse-searchmigration) | 1 | Migration class |
 | [`muse test`](#muse-test) | 2 | Test class |
+| [`muse upgrade`](#muse-upgrade) | 0 | Finish an upgrade once the hub's new code is in place |
 | [`muse user:terms`](#muse-user-terms) | 1 | User class for terms of use functions |
-| [`muse user`](#muse-user) | 4 | User class for general user functions |
+| [`muse user`](#muse-user) | 5 | User class for general user functions |
 
 ## `muse app:package` { #muse-app-package }
 
 Repository class for adding and removing composer packages.
 
-Implemented in [`Package.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/App/Package.php).
+Implemented in [`Package.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/App/Package.php).
 
 Run alone, `muse app:package` default (required) command - just call help
 
@@ -78,7 +79,7 @@ Removes a package
 
 Repository class for adding and removing composer package repositories.
 
-Implemented in [`Repository.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/App/Repository.php).
+Implemented in [`Repository.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/App/Repository.php).
 
 Run alone, `muse app:repository` default (required) command - just call help
 
@@ -98,7 +99,7 @@ Removes a repository
 
 Migration class.
 
-Implemented in [`App.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/App.php).
+Implemented in [`App.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/App.php).
 
 Run alone, `muse app` default (required) command - just executes run
 
@@ -106,7 +107,7 @@ Run alone, `muse app` default (required) command - just executes run
 
 Cache.
 
-Implemented in [`Css.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Cache/Css.php).
+Implemented in [`Css.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Cache/Css.php).
 
 Run alone, `muse cache:css` default (required) command - just executes run
 
@@ -118,7 +119,7 @@ No description available.
 
 Cache.
 
-Implemented in [`Cache.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Cache.php).
+Implemented in [`Cache.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Cache.php).
 
 Run alone, `muse cache` default (required) command - just executes run
 
@@ -130,7 +131,7 @@ Clears all cached items in document root cache directory
 
 Aliases configuration class for adding command aliases.
 
-Implemented in [`Aliases.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Configuration/Aliases.php).
+Implemented in [`Aliases.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Configuration/Aliases.php).
 
 Run alone, `muse configuration:aliases` default (required) command - just call help
 
@@ -142,7 +143,7 @@ No description available.
 
 Hooks configuration class for adding a new hook.
 
-Implemented in [`Hooks.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Configuration/Hooks.php).
+Implemented in [`Hooks.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Configuration/Hooks.php).
 
 Run alone, `muse configuration:hooks` default (required) command - just call help
 
@@ -154,7 +155,7 @@ No description available.
 
 Help class for rendering utility-wide help documentation.
 
-Implemented in [`Configuration.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Configuration.php).
+Implemented in [`Configuration.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Configuration.php).
 
 Run alone, `muse configuration` default (required) command
 
@@ -166,13 +167,13 @@ Sets the defined key/value pair and saves it into the user's configuration
 
 Database class.
 
-Implemented in [`Database.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Database.php).
+Implemented in [`Database.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Database.php).
 
 Run alone, `muse database` default (required) command - just executes run
 
 ### `muse database dump`
 
-Dumps the current site database into a file in the users home directory
+Dumps the hub's database into a file
 
 ### `muse database load`
 
@@ -182,7 +183,7 @@ Loads the provided database into the hubs currently configured database
 
 Environment class.
 
-Implemented in [`Environment.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Environment.php).
+Implemented in [`Environment.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Environment.php).
 
 Run alone, `muse environment` default (required) command
 
@@ -190,7 +191,7 @@ Run alone, `muse environment` default (required) command
 
 Extension class.
 
-Implemented in [`Extension.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Extension.php).
+Implemented in [`Extension.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Extension.php).
 
 Run alone, `muse extension` default (required) command - just executes run
 
@@ -200,7 +201,7 @@ Adds a new extension to the extensions table
 
 ### `muse extension delete`
 
-Deletes an existing entry from the extensions table
+Deletes an existing entry from the extensions table (for a template, its styles too)
 
 ### `muse extension install`
 
@@ -218,7 +219,7 @@ Disables an existing extension
 
 Group.
 
-Implemented in [`Group.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Group.php).
+Implemented in [`Group.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Group.php).
 
 Run alone, `muse group` default (required) command - just executes run
 
@@ -238,7 +239,7 @@ No description available.
 
 Help class for rendering utility-wide help documentation.
 
-Implemented in [`Help.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Help.php).
+Implemented in [`Help.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Help.php).
 
 Run alone, `muse help` default (required) command
 
@@ -246,7 +247,7 @@ Run alone, `muse help` default (required) command
 
 HTMX developer tooling command.
 
-Implemented in [`Htmx.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Htmx.php).
+Implemented in [`Htmx.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Htmx.php).
 
 ### `muse htmx scaffold`
 
@@ -260,7 +261,7 @@ No description available.
 
 Inertia developer tooling command.
 
-Implemented in [`Inertia.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Inertia.php).
+Implemented in [`Inertia.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Inertia.php).
 
 ### `muse inertia scaffold`
 
@@ -272,11 +273,11 @@ No description available.
 
 ## `muse install`
 
-Install  - fresh HUBzero installation.
+Install  - fresh Hubzero installation.
 
-Implemented in [`Install.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Install.php).
+Implemented in [`Install.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Install.php).
 
-Run alone, `muse install` run the full HUBzero installation process
+Run alone, `muse install` run the full Hubzero installation process
 
 ### `muse install vendor`
 
@@ -314,11 +315,15 @@ Run database migrations to update schema
 
 Create the initial admin user account
 
+### `muse install verify`
+
+Check that an installed hub is served, keeps its secrets and runs as it should
+
 ## `muse log:post` { #muse-log-post }
 
 Post log class.
 
-Implemented in [`Post.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Log/Post.php).
+Implemented in [`Post.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Log/Post.php).
 
 No documented tasks; run `muse log:post help` for its built-in help.
 
@@ -326,7 +331,7 @@ No documented tasks; run `muse log:post help` for its built-in help.
 
 Profile log class.
 
-Implemented in [`Profile.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Log/Profile.php).
+Implemented in [`Profile.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Log/Profile.php).
 
 No documented tasks; run `muse log:profile help` for its built-in help.
 
@@ -334,7 +339,7 @@ No documented tasks; run `muse log:profile help` for its built-in help.
 
 Sql log class.
 
-Implemented in [`Sql.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Log/Sql.php).
+Implemented in [`Sql.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Log/Sql.php).
 
 No documented tasks; run `muse log:sql help` for its built-in help.
 
@@ -342,7 +347,7 @@ No documented tasks; run `muse log:sql help` for its built-in help.
 
 Log class.
 
-Implemented in [`Log.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Log.php).
+Implemented in [`Log.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Log.php).
 
 Run alone, `muse log` default (required) command
 
@@ -354,7 +359,7 @@ No description available.
 
 Migration class.
 
-Implemented in [`Migration.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Migration.php).
+Implemented in [`Migration.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Migration.php).
 
 Run alone, `muse migration` default (required) command - just executes run
 
@@ -370,7 +375,7 @@ Shows a history of previously run migrations
 
 Repository flavor class.
 
-Implemented in [`Flavor.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Repository/Flavor.php).
+Implemented in [`Flavor.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Repository/Flavor.php).
 
 Run alone, `muse repository:flavor` default (required) command
 
@@ -382,7 +387,7 @@ No description available.
 
 Repository class.
 
-Implemented in [`Package.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Repository/Package.php).
+Implemented in [`Package.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Repository/Package.php).
 
 Run alone, `muse repository:package` default (required) command - just run check command
 
@@ -407,7 +412,7 @@ Arguments:
 
 Repository class.
 
-Implemented in [`Repository.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Repository.php).
+Implemented in [`Repository.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Repository.php).
 
 Run alone, `muse repository` default (required) command - just run check command
 
@@ -463,7 +468,7 @@ Updates the specified Custom Extension repository directory.
 
 Resources.
 
-Implemented in [`Resources.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Resources.php).
+Implemented in [`Resources.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Resources.php).
 
 Run alone, `muse resources` default (required) command - just executes run
 
@@ -483,7 +488,7 @@ No description available.
 
 Scaffolding class for generating template extensions.
 
-Implemented in [`Scaffolding.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Scaffolding.php).
+Implemented in [`Scaffolding.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Scaffolding.php).
 
 Run alone, `muse scaffolding` default (required) command
 
@@ -499,7 +504,7 @@ No description available.
 
 Migration class.
 
-Implemented in [`SearchMigration.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/SearchMigration.php).
+Implemented in [`SearchMigration.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/SearchMigration.php).
 
 Run alone, `muse searchmigration` default (required) command - just executes run
 
@@ -511,7 +516,7 @@ Adds components to solr index
 
 Test class.
 
-Implemented in [`Test.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/Test.php).
+Implemented in [`Test.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Test.php).
 
 Run alone, `muse test` default execute method
 
@@ -523,11 +528,19 @@ Runs available tests for the given extension
 
 Shows a list of extensions with available tests
 
+## `muse upgrade`
+
+Finish an upgrade once the hub's new code is in place.
+
+Implemented in [`Upgrade.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/Upgrade.php).
+
+Run alone, `muse upgrade` install the libraries, run the migrations and clear the cache the code now needs
+
 ## `muse user:terms` { #muse-user-terms }
 
 User class for terms of use functions.
 
-Implemented in [`Terms.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/User/Terms.php).
+Implemented in [`Terms.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/User/Terms.php).
 
 Run alone, `muse user:terms` default (required) command
 
@@ -539,7 +552,7 @@ No description available.
 
 User class for general user functions.
 
-Implemented in [`User.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Console/Command/User.php).
+Implemented in [`User.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Console/Command/User.php).
 
 Run alone, `muse user` default (required) command
 
@@ -554,6 +567,10 @@ Unmerges a previous merge, reenabling the source user
 ### `muse user disable`
 
 Disables a user completely, without deleting
+
+### `muse user create`
+
+Creates a confirmed user account (run as the web server's account)
 
 ### `muse user password`
 

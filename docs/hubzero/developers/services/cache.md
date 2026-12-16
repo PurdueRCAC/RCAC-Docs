@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/04-services/01-cache.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/services/cache
 ---
 
 # Cache
@@ -59,11 +58,11 @@ Two keys are registered, and they are not the same object:
 	}
 ```
 
-`cache` is the [`Hubzero\Cache\Manager`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Cache/Manager.php),
+`cache` is the [`Hubzero\Cache\Manager`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Cache/Manager.php),
 which resolves and caches storage instances. `cache.store` is one storage
 instance, chosen from the hub's configuration. **The `Cache` facade resolves
 `cache.store`** — so a call on the facade lands on a
-[`StorageInterface`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Cache/Storage/StorageInterface.php)
+[`StorageInterface`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Cache/Storage/StorageInterface.php)
 implementation, not on the manager.
 
 Note the two switches in the closure. With `caching` off in
@@ -90,17 +89,17 @@ That is the shape of nearly every use in the tree — write with a TTL, read
 back, recompute on a miss:
 
 ```php
-			}
+		{
+			// Caching
+			if (!($rendered = Cache::get('wiki.r' . $revision->get('id'))))
+			{
+				$rendered = $revision->content($this->page);
 
-			$this->view
-				->set('page', $this->page)
-				->set('version', ($version ? $version : $this->page->get('version_id')))
-				->set('book', $this->book)
-				->set('sub', $this->sub)
-				->setLayout('nosuchrevision')
-				->display();
-			return;
+				Cache::put('wiki.r' . $revision->get('id'), $rendered, intval($this->book->config('cache_time', 15)));
+			}
+			$revision->set('pagehtml', $rendered);
 		}
+		else
 ```
 
 | Method | What it does |
@@ -149,14 +148,14 @@ Components use their own name or a short label for the group — `wiki`,
 every key with it, or your entries end up in the root of the cache
 directory where only a full `clean()` reaches them.
 
-`all()` returns one [`Auditor`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Cache/Auditor.php)
+`all()` returns one [`Auditor`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Cache/Auditor.php)
 per group, carrying `group`, `count` and `size` (in kilobytes). The
 administrator's cache screen is built from it.
 
 ## Drivers
 
 The driver comes from `cache_handler` in `app/config/cache.php`. The classes
-live in [`core/libraries/Hubzero/Cache/Storage/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Cache/Storage):
+live in [`core/libraries/Hubzero/Cache/Storage/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Cache/Storage):
 `File` (the default), `Memcache`, `Memcached`, `Apc`, `WinCache`, `XCache`,
 `Memory` (per-request only) and `None`. Each has a static `isAvailable()`,
 and `Hubzero\Cache\Manager::getStores()` returns the lowercased names of the

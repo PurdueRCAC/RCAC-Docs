@@ -4,13 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/10-packaging.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/packaging
-  source-id: '3513'
 ---
 
 # Packaging
@@ -68,7 +66,7 @@ template with its own module positions should — see
 `template_thumbnail.png` is what the administrator's template list shows.
 206 pixels wide; `kimera`'s is 206×150 and `kameleon`'s 206×118, so the height
 is not fixed. PNG, and it must be that exact filename —
-[`TemplatesHelper::thumb()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_templates/helpers/utilities.php)
+[`TemplatesHelper::thumb()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_templates/helpers/utilities.php)
 looks for nothing else.
 
 Put an optional `template_preview.png` beside it and the thumbnail becomes a
@@ -204,7 +202,7 @@ this list. See
 ### Parameters
 
 The `<config>` block is an ordinary
-[`Hubzero\Form`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Form) fieldset definition, and
+[`Hubzero\Form`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Form) fieldset definition, and
 [Parameters](../extensions/parameters.md) covers the field types. Two
 things are specific to templates:
 
@@ -281,7 +279,7 @@ Installing a packaged template is:
 1. **Repositories** registers the source your package comes from. The screen
     edits the `repositories` block of the hub's `app/composer.json`.
 2. **Packages** installs it.
-    [`Hubzero\Utility\Composer`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Utility/Composer.php)
+    [`Hubzero\Utility\Composer`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Utility/Composer.php)
     runs Composer with `app/` as its working directory, so the require lands in
     `app/composer.json` and the files under `app/`.
 3. **Core Migrations** runs the template's `up()`, which writes the

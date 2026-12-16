@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/05-basics/08-debugging.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/basics/debugging
 ---
 
 # Debugging
@@ -93,7 +92,7 @@ ddie($row->toArray(), $params->toArray());
 ```
 
 They are thin wrappers over
-[`Hubzero\Debug\Dumper`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Debug/Dumper.php),
+[`Hubzero\Debug\Dumper`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Debug/Dumper.php),
 whose static `dump()`, `stop()` and `log()` do the same work if you would
 rather name the class. The dumper collects variables and hands them to a
 renderer, so output is formatted rather than a raw `print_r()`.
@@ -124,7 +123,7 @@ log instead — see below.
 ## Profiling
 
 `App::get('profiler')` is a
-[`Hubzero\Debug\Profiler`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Debug/Profiler.php).
+[`Hubzero\Debug\Profiler`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Debug/Profiler.php).
 `mark($label)` records a point in the request; `marks()`, `duration()`,
 `memory()` and `summary()` read the result. The application marks its own
 stages — `afterDispatch` and the rest — and the debug panel renders them.
@@ -144,7 +143,7 @@ if ($profiler = App::get('profiler'))
 ## Logs
 
 `App::get('log')` is a
-[`Hubzero\Log\Manager`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Log/Manager.php)
+[`Hubzero\Log\Manager`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Log/Manager.php)
 with three loggers registered at boot, writing to `/var/log/hubzero` where
 that exists and to the configured `log_path` otherwise:
 

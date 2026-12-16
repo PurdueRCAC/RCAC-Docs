@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/19-kb.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/managers/components/kb
+  screenshots: ok
 ---
 
 # Knowledge base
@@ -72,6 +72,8 @@ state, **Access** level, **Category**, and **Votes**. Click a column heading
 to sort by it; click again to reverse the order. Above the list, filter by
 a search term (matched against titles), a category, or an access level, and
 press **Go**.
+
+![The knowledge base's Articles list: each article with whether it is published, its access, category and votes](/assets/images/hubzero/managers/media/kb-admin-articles.png)
 
 The toolbar offers:
 
@@ -196,14 +198,17 @@ they carry. Every option is listed with its values in the
 
 The shipped values suit most hubs and are worth leaving alone: the modified
 date is shown, comments are allowed, and they close a year after the article
-was last touched. The one decision is comments. An article that invites comments turns into a small
+was last touched.
+
+The one decision is comments. An article that invites comments turns into a small
 discussion the moment anyone disagrees with it, and there is no
 administrator screen for knowledge base comments — the only way to deal with
 a bad one is through the support ticket a member files when they report it.
 On a hub with few staff, turning comments off component-wide and pointing
 readers at [Answers](answers.md) or [Support](support.md) instead is
-the quieter arrangement. **Close Comments** is the middle course, and the default already
-takes it: comments close a set time after the article was last modified, so
+the quieter arrangement.
+
+**Close Comments** is the middle course, and the default already takes it: comments close a set time after the article was last modified, so
 an article you keep current keeps its comments open and one you have not
 touched in a year does not.
 

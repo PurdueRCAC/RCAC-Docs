@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/07-extensions/04-deployext.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/extensions/deployext
-  source-id: '3470'
-  modified: '2020-12-29'
-  imported: '2026-09-09'
 ---
 
 # Deploying extensions
@@ -35,7 +31,7 @@ afternoon and a wasted day.
 
 Two ways remain, and they are the two below. Both of them put a directory
 where it belongs and stop; neither creates a table or a row. That second half
-is always a [migration](../database.md#migrations).
+is always a [migration](../database/migrations.md).
 
 Which to use:
 
@@ -97,7 +93,7 @@ into place yourself.
     php core/bin/muse migration -e=com_bookings -f   # actually run it
     ```
 
-    That runs the extension's own [migrations](../database.md#migrations),
+    That runs the extension's own [migrations](../database/migrations.md),
     creating its tables and its `#__extensions` row. Without `-f` the runner
     only reports; `-e` restricts it to the one extension.
 
@@ -175,5 +171,5 @@ from that screen, or on the command line:
 php core/bin/muse migration -f
 ```
 
-See [Migrations](../database.md#migrations) for what a migration can do and
+See [Migrations](../database/migrations.md) for what a migration can do and
 how the runner decides what is pending.

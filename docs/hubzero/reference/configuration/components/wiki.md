@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/configuration/components/wiki.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_wiki/config/config.xml
 ---
@@ -13,7 +13,7 @@ hubzero:
 
 Manage wiki pages
 
-Parameters from [`core/components/com_wiki/config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_wiki/config/config.xml), as shown on the component's **Options** screen in the administrator interface.
+Parameters from [`core/components/com_wiki/config/config.xml`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_wiki/config/config.xml), as shown on the component's **Options** screen in the administrator interface.
 
 ## Basic
 
@@ -26,6 +26,7 @@ Parameters from [`core/components/com_wiki/config/config.xml`](https://github.co
 | `comment_ratings` | Comment Ratings | radio | `0 (No)` | Allow ratings on comments?. Options: `0` No, `1` Yes. |
 | `automatic_toc` | Automatic table of contents | list | `inline (Inline (top of the page))` | Where to place a table of contents on pages that do not use a [[TableOfContents]] macro, once they reach the heading threshold. A macro on a page always overrides this. Options: `inline` Inline (top of the page), `sidebar` Sidebar, `off` Off. |
 | `toc_threshold` | TOC heading threshold | text | `4` | Minimum number of headings a page must have before an automatic table of contents appears. Does not apply to an explicit [[TableOfContents]] macro. |
+| `wiki_crumbs` | Show page crumbs | radio | `0 (No)` | List a sub-page's parent pages as links above its title. Leave off if the site template already shows breadcrumbs. A group may override this in its Wiki Settings. Options: `0` No, `1` Yes. |
 
 ## Files
 

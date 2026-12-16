@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/events.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_events/api/controllers/
 ---
@@ -22,7 +22,7 @@ Endpoints under `/api/events`, from the `com_events` API controllers. Authentica
 
 List active events
 
-API version 1.0, task `list` in [`eventsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_events/api/controllers/eventsv1_0.php#L19).
+API version 1.0, task `list` in [`eventsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_events/api/controllers/eventsv1_0.php#L19).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ API version 1.0, task `list` in [`eventsv1_0.php`](https://github.com/hubzero/hu
 
 Get user profile info
 
-API version 1.0, task `read` in [`eventsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_events/api/controllers/eventsv1_0.php#L66).
+API version 1.0, task `read` in [`eventsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_events/api/controllers/eventsv1_0.php#L66).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

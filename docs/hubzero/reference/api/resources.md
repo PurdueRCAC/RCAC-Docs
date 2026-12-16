@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/resources.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_resources/api/controllers/
 ---
@@ -27,7 +27,7 @@ Endpoints under `/api/resources`, from the `com_resources` API controllers. Auth
 
 A simple search on title and id for use with autocomplete
 
-API version 1.1, task `autocomplete` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_resources/api/controllers/entriesv1_1.php#L392).
+API version 1.1, task `autocomplete` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_resources/api/controllers/entriesv1_1.php#L393).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ API version 1.1, task `autocomplete` in [`entriesv1_1.php`](https://github.com/h
 
 Get a list of resources
 
-API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_resources/api/controllers/entriesv1_0.php#L28).
+API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_resources/api/controllers/entriesv1_0.php#L28).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -53,7 +53,7 @@ API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/h
 
 Get a list of resources
 
-API version 1.1, task `list` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_resources/api/controllers/entriesv1_1.php#L30).
+API version 1.1, task `list` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_resources/api/controllers/entriesv1_1.php#L30).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ API version 1.1, task `list` in [`entriesv1_1.php`](https://github.com/hubzero/h
 
 Render LaTeX expression
 
-API version 1.0, task `renderlatex` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_resources/api/controllers/entriesv1_0.php#L275).
+API version 1.0, task `renderlatex` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_resources/api/controllers/entriesv1_0.php#L281).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -77,7 +77,7 @@ API version 1.0, task `renderlatex` in [`entriesv1_0.php`](https://github.com/hu
 
 Render LaTeX expression
 
-API version 1.1, task `renderlatex` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_resources/api/controllers/entriesv1_1.php#L455).
+API version 1.1, task `renderlatex` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_resources/api/controllers/entriesv1_1.php#L483).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -87,7 +87,7 @@ API version 1.1, task `renderlatex` in [`entriesv1_1.php`](https://github.com/hu
 
 Get a list of new content for a given time period
 
-API version 1.0, task `whatsnew` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_resources/api/controllers/entriesv1_0.php#L223).
+API version 1.0, task `whatsnew` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_resources/api/controllers/entriesv1_0.php#L229).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -100,7 +100,7 @@ API version 1.0, task `whatsnew` in [`entriesv1_0.php`](https://github.com/hubze
 
 Get a list of new content for a given time period
 
-API version 1.1, task `whatsnew` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_resources/api/controllers/entriesv1_1.php#L340).
+API version 1.1, task `whatsnew` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_resources/api/controllers/entriesv1_1.php#L341).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

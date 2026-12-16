@@ -4,21 +4,20 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/05-basics/05-user.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/basics/user
 ---
 
 # Users & profiles
 
 The `User` facade resolves
-[`Hubzero\User\Manager`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/User/Manager.php),
+[`Hubzero\User\Manager`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/User/Manager.php),
 which hands out
-[`Hubzero\User\User`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/User/User.php)
+[`Hubzero\User\User`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/User/User.php)
 objects. `Hubzero\User\User` is a
-[`Relational`](../database.md#orm) model over `#__users`, so everything the
+[`Relational`](../database/orm.md) model over `#__users`, so everything the
 ORM offers — `get()`, `set()`, `save()`, relationships, query scopes — is
 available on it.
 
@@ -137,7 +136,7 @@ property yourself.
 Bio, gender, organisation, disability and the rest are **not** on
 `Hubzero\User\User`. They live in `#__user_profiles` as key/value rows and
 are reached through
-[`Components\Members\Models\Member`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_members/models/member.php),
+[`Components\Members\Models\Member`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_members/models/member.php),
 which extends `Hubzero\User\User` and loads them on first miss:
 
 ```php

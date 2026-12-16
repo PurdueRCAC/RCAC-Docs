@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/09-components/08-assets.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/components/assets
 ---
 
 # Assets
@@ -41,9 +40,9 @@ addressed with an explicit path.
 ## Attaching them
 
 `css()`, `js()`, and `img()` are available on every controller, through the
-[`AssetAware`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/Traits/AssetAware.php)
+[`AssetAware`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/Traits/AssetAware.php)
 trait, and in every view, through the
-[view helpers](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/View/Helper/AbstractHelper.php). They chain, and
+[view helpers](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/View/Helper/AbstractHelper.php). They chain, and
 the usual call sits at the top of a layout:
 
 ```php
@@ -97,7 +96,7 @@ in `site/` that the administrator client was asking for.
 ## How a file is found
 
 The name and extension are turned into a list of candidate paths by
-[`Hubzero\Document\Asset\File`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Document/Asset/File.php),
+[`Hubzero\Document\Asset\File`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Document/Asset/File.php),
 and the first that exists wins. For a component, with `{client}` being `site`
 or `admin`:
 

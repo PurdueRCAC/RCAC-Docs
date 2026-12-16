@@ -4,13 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/01-getting-started/02-fileaccess.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/index/fileaccess
-  source-id: '3424'
 ---
 
 # Accessing files
@@ -50,10 +48,13 @@ rest. `scp -r` and `rsync -a` are usually quicker for a whole directory.
 
 ## Finding the hub
 
-The web root is the hub's document root, conventionally `/www/<hubname>` on
-a Hubzero server. Many sites keep a second, development copy alongside it,
-often `/www/dev`. Both are ordinary directories; nothing in the CMS depends
-on the name.
+The hub's files live in the directory its installer was pointed at. The
+[installation guides](../../sysadmins/installing.md) use `/var/www/hub`,
+and many sites keep a second, development copy alongside it. Ask whoever
+installed the hub which directory it is; nothing in the CMS depends on the
+name. In the [Docker development setup](devenvironment.md#developing-in-docker)
+the hub's files are your own checkout, and you edit them directly with no
+SSH involved.
 
 Underneath, the layout is the one described in
 [Structure](../foundation/structure.md): `core/` holds the platform,
@@ -62,8 +63,9 @@ Underneath, the layout is the one described in
 
 Two things to know before you edit anything in place:
 
-- Files must stay readable by the web server user, `apache` on Enterprise
-    Linux. A file you create over sFTP is owned by you.
+- Files must stay readable by the account the web server runs as:
+    `www-data` on Debian and Ubuntu, `apache` on Enterprise Linux. A file you
+    create over sFTP is owned by you, so check its permissions afterwards.
 - Everything under `app/` is a running hub's state and is not in the
     repository. Everything under `core/` is, so an edit there is a change you
     will have to carry forward or contribute back.
@@ -76,7 +78,7 @@ and so uploads are virus-scanned and paths are normalised on the way
 through.
 
 The entry point is the `Filesystem` facade, which resolves to
-[`Hubzero\Filesystem\Filesystem`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Filesystem/Filesystem.php):
+[`Hubzero\Filesystem\Filesystem`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Filesystem/Filesystem.php):
 
 ```php
 use Filesystem;
@@ -104,7 +106,7 @@ adapters, the macro mechanism, the safe-path rules, and the archive types.
 
 What it looks like when it goes wrong: `Filesystem::read()` on a path that
 is not there throws
-[`FileNotFoundException`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Filesystem/Exception/FileNotFoundException.php),
+[`FileNotFoundException`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Filesystem/Exception/FileNotFoundException.php),
 so an unguarded read of a missing upload takes the whole page down. A file
 that exists but that the web server user cannot read is worse: PHP's
 `file_get_contents()` warns and returns `false`, which `read()` casts to a

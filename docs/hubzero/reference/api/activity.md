@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/activity.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_activity/api/controllers/
 ---
@@ -30,7 +30,7 @@ Endpoints under `/api/activity`, from the `com_activity` API controllers. Authen
 
 Create an entry
 
-API version 1.0, task `create` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_activity/api/controllers/entriesv1_0.php#L141).
+API version 1.0, task `create` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_activity/api/controllers/entriesv1_0.php#L141).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ API version 1.0, task `create` in [`entriesv1_0.php`](https://github.com/hubzero
 
 Create an entry
 
-API version 1.1, task `create` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_activity/api/controllers/entriesv1_1.php#L354).
+API version 1.1, task `create` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_activity/api/controllers/entriesv1_1.php#L353).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -68,7 +68,7 @@ API version 1.1, task `create` in [`entriesv1_1.php`](https://github.com/hubzero
 
 Display a list of entries
 
-API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_activity/api/controllers/entriesv1_0.php#L27).
+API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_activity/api/controllers/entriesv1_0.php#L27).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -84,7 +84,7 @@ API version 1.0, task `list` in [`entriesv1_0.php`](https://github.com/hubzero/h
 
 Display a list of entries
 
-API version 1.1, task `list` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_activity/api/controllers/entriesv1_1.php#L27).
+API version 1.1, task `list` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_activity/api/controllers/entriesv1_1.php#L27).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -107,7 +107,7 @@ API version 1.1, task `list` in [`entriesv1_1.php`](https://github.com/hubzero/h
 
 Delete an entry
 
-API version 1.0, task `delete` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_activity/api/controllers/entriesv1_0.php#L595).
+API version 1.0, task `delete` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_activity/api/controllers/entriesv1_0.php#L618).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -117,7 +117,7 @@ API version 1.0, task `delete` in [`entriesv1_0.php`](https://github.com/hubzero
 
 Delete an entry
 
-API version 1.1, task `delete` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_activity/api/controllers/entriesv1_1.php#L837).
+API version 1.1, task `delete` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_activity/api/controllers/entriesv1_1.php#L859).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -127,7 +127,7 @@ API version 1.1, task `delete` in [`entriesv1_1.php`](https://github.com/hubzero
 
 Retrieve an entry
 
-API version 1.0, task `read` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_activity/api/controllers/entriesv1_0.php#L350).
+API version 1.0, task `read` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_activity/api/controllers/entriesv1_0.php#L361).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -137,7 +137,7 @@ API version 1.0, task `read` in [`entriesv1_0.php`](https://github.com/hubzero/h
 
 Retrieve an entry
 
-API version 1.1, task `read` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_activity/api/controllers/entriesv1_1.php#L572).
+API version 1.1, task `read` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_activity/api/controllers/entriesv1_1.php#L582).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -147,7 +147,7 @@ API version 1.1, task `read` in [`entriesv1_1.php`](https://github.com/hubzero/h
 
 Update an entry
 
-API version 1.0, task `update` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_activity/api/controllers/entriesv1_0.php#L384).
+API version 1.0, task `update` in [`entriesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_activity/api/controllers/entriesv1_0.php#L395).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -167,7 +167,7 @@ API version 1.0, task `update` in [`entriesv1_0.php`](https://github.com/hubzero
 
 Update an entry
 
-API version 1.1, task `update` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_activity/api/controllers/entriesv1_1.php#L615).
+API version 1.1, task `update` in [`entriesv1_1.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_activity/api/controllers/entriesv1_1.php#L625).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

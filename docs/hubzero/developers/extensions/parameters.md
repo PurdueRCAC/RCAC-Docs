@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/07-extensions/02-parameters.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/extensions/parameters
-  source-id: '3468'
-  imported: '2026-09-09'
-  source-state: unpublished
 ---
 
 # Parameters
@@ -136,14 +132,14 @@ text is also a language key:
 ## Field types
 
 A `type` is resolved to a class in
-[`Hubzero\Form\Fields`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Form/Fields) by
+[`Hubzero\Form\Fields`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Form/Fields) by
 `Hubzero\Form\Helper::loadFieldType()`: `type="calendar"` loads
 `Fields\Calendar`. Two things are worth knowing about that lookup:
 
 - `type="list"` is special-cased to `Fields\Select`, because `List` cannot be
     a PHP class name. Most of the tree writes `list`.
 - **An unrecognised type silently becomes a text box.**
-    [`Form::loadField()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Form/Form.php) calls
+    [`Form::loadField()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Form/Form.php) calls
     `loadFieldType('text')` when the named class is not found. There is no error
     and no log line, so a typo in `type` costs you the widget and nothing tells
     you — and an administrator then types free text where a drop-down should
@@ -188,10 +184,11 @@ These are the types that exist:
 | `cachehandler`, `sessionhandler`, `databaseconnection` | The configured handlers |
 
 !!! note
-    The old version of this page listed `editors`, `languages`,
-    `timezones`, `menu` and `helpsites`. None of those exist. The singular
-    forms — `editor`, `language`, `timezone` — are the real names, there is no
-    menu-picker field, and `helpsites` went with the help system it belonged to.
+    Older manifests and instructions sometimes name `editors`,
+    `languages`, `timezones`, `menu` and `helpsites` as field types. None of
+    those exist. The singular forms — `editor`, `language`, `timezone` — are
+    the real names, there is no menu-picker field, and `helpsites` went with
+    the help system it belonged to.
 
 ## Permissions
 

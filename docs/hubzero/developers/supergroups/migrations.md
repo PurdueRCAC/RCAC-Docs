@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/13-supergroups/06-migrations.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/supergroups/migrations
-  source-id: '3525'
-  modified: '2014-09-10'
 ---
 
 # Migrations
@@ -26,7 +23,7 @@ straight afterwards.
 ## The same runner, pointed somewhere else
 
 There is no separate group migration system. `muse group migrate` reaches
-[`Hubzero\Content\Migration`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Content/Migration.php),
+[`Hubzero\Content\Migration`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Content/Migration.php),
 the same class `muse migration` runs against the hub, with two of its
 constructor arguments filled in:
 
@@ -37,7 +34,7 @@ constructor arguments filled in:
 
 Everything else — the file naming, the class shape, `up()` and `down()`, the
 dry run, the `#__migrations` log — is the hub's machinery unchanged. Read
-[Migrations](../database.md#migrations) first; this chapter is only what
+[Migrations](../database/migrations.md) first; this chapter is only what
 the two substituted arguments change.
 
 Both consequences follow from that table and are worth holding on to: only one
@@ -207,5 +204,4 @@ that arrive with a merge are applied as part of the merge.
     fails. It decides by looking for the word `ineligble` in the update output —
     misspelled, and in any case a word muse never prints. The test therefore
     always passes and migrations run even after a failed update. Read the
-    output of a merge rather than trusting that it stopped itself. This is
-    recorded in the review findings.
+    output of a merge rather than trusting that it stopped itself. This is a known defect.

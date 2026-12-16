@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/09-components/03-controllers.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/components/controllers
 ---
 
 # Controllers
@@ -16,9 +15,9 @@ hubzero:
 A controller answers a request. It reads the incoming variables, asks a model
 for data or tells it to change, and either hands the result to a view or
 redirects. There are three base classes —
-[`SiteController`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/SiteController.php),
-[`AdminController`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/AdminController.php),
-and [`ApiController`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/ApiController.php) —
+[`SiteController`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/SiteController.php),
+[`AdminController`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/AdminController.php),
+and [`ApiController`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/ApiController.php) —
 and all three implement `Hubzero\Component\ControllerInterface`, whose single
 method is `execute()`.
 
@@ -122,14 +121,14 @@ The failure is worth picturing, because it is the most common one in this
 tree: the file parses, the page loads, and one branch — the error path, the
 "you already have a reservation" path — dies with
 `Class "Components\Bookings\Site\Controllers\Lang" not found`. Run
-`php docs/_tools/lint/missing-facade-imports.php` rather than waiting to find out.
+`php core/bin/lint/missing-facade-imports.php` rather than waiting to find out.
 
 !!! warning
     Not every facade exists in every client. `Toolbar` and
     `Submenu` are declared only in
-    [`core/bootstrap/Administrator/aliases.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/Administrator/aliases.php);
+    [`core/bootstrap/Administrator/aliases.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/Administrator/aliases.php);
     `Pathway` only in
-    [`core/bootstrap/Site/aliases.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/Site/aliases.php).
+    [`core/bootstrap/Site/aliases.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/Site/aliases.php).
     The API client has neither, and no `Notify`, `Document` or `Html` either.
     Importing `Toolbar` into a site controller is a correct-looking `use`
     statement for a class that is never registered.
@@ -317,28 +316,28 @@ Tasks are documented in their docblock, and the base `indexTask()` reads those
 docblocks back with reflection to publish the endpoint list:
 
 ```php
+
+// article.php brings com_categories' nested model with it, which the
+// category writes below save through
+require_once Component::path('com_kb') . '/models/article.php';
+require_once Component::path('com_kb') . '/models/category.php';
+
+/**
+ * API controller for the knowledge base
+ *
+ * For a caller who is not a Super User this is read-only, with the
+ * visibility the site applies: a published article, in a published
+ * category, at an access level the caller holds. A guest therefore sees
+ * public articles only, and an authenticated caller sees what they could
+ * read on the site.
+ *
+ * A Super User may additionally ask for unpublished content, and may
+ * create, change and remove both articles and the categories they sit in.
+ */
+class Entriesv1_0 extends ApiController
+{
 	/**
-	 * Get a list of Knowledge Base Articles 
-	 *
-	 * @apiMethod GET
-	 * @apiUri    /kb/list
-	 * @apiParameter {
-	 * 		"name":          "limit",
-	 * 		"description":   "Number of result to return.",
-	 * 		"type":          "integer",
-	 * 		"required":      false,
-	 * 		"default":       25
-	 * }
-	 * @apiParameter {
-	 * 		"name":          "limitstart",
-	 * 		"description":   "Number of where to start returning results.",
-	 * 		"type":          "integer",
-	 * 		"required":      false,
-	 * 		"default":       0
-	 * }
-	 * @return    void
-	 */
-	public function listTask()
+	 * Date format for timestamps in responses
 ```
 
 That means the docblock is the API documentation, not a comment about it. An

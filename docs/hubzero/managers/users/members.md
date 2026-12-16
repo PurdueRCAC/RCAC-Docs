@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/06-users/01-members.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: stale
-  source: https://help.hubzero.org/documentation/240/managers/users/members
-  source-id: '3355'
-  modified: '2014-11-06'
+  screenshots: ok
 ---
 
 # Members
@@ -54,7 +51,7 @@ in.
 
 A row of links sits above every Members screen. Which links appear depends on
 your permissions and on one configuration setting; the menu is built in
-[`core/components/com_members/admin/helpers/members.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_members/admin/helpers/members.php).
+[`core/components/com_members/admin/helpers/members.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_members/admin/helpers/members.php).
 
 | Link | Opens | Shown when |
 |---|---|---|
@@ -285,6 +282,24 @@ User unless you are one yourself. For each checked account it calls `destroy()`
 on the member model:
 
 ```php
+					return false;
+				}
+			}
+
+			$i++;
+		}
+
+		// Fire the onUserAfterSaveProfile event
+		Event::trigger('user.onUserAfterSaveProfile', array($user, $profile, $access));
+
+		return true;
+	}
+
+	/**
+	 * Delete the record and all associated data
+	 *
+	 * @return  boolean  False if error, True on success
+	 */
 	public function destroy()
 	{
 		$data = $this->toArray();
@@ -316,24 +331,6 @@ on the member model:
 		{
 			if (!$host->destroy())
 			{
-				$this->addError($host->getError());
-				return false;
-			}
-		}
-
-		// Remove tags
-		$this->tag('');
-
-		// Attempt to delete the record
-		$result = parent::destroy();
-
-		if ($result)
-		{
-			Event::trigger('user.onUserAfterDelete', array($data, true, $this->getError()));
-		}
-
-		return $result;
-	}
 ```
 
 So the account's own profile field values, notes, hosts and tags go with it,
@@ -476,12 +473,7 @@ these seven:
 Fill in **Points**, **Alias** and **Description** on a row and press **Save
 Configuration**.
 
-![The points configuration screen, a numbered table of Points, Alias and Description rows](/assets/images/hubzero/managers/media/members-points-config.png)
-
-!!! note
-    That screenshot is from an older release. Its sub-menu shows an
-    **Export** tab, which no longer exists — export is a toolbar button on the
-    account list.
+![The points configuration screen: numbered rows of Points, Alias and Description, the seven Answers actions filled in and the rest empty](/assets/images/hubzero/managers/media/members-points-config.png)
 
 ## Passwords
 

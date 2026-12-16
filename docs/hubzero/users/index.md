@@ -3,8 +3,8 @@ tags:
 - HUBzero
 render_macros: false
 hubzero:
-  upstream: docs/users/README.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  upstream: docs/users/index.md
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
@@ -32,10 +32,16 @@ which are private workspaces where a team prepares files and data before
 releasing any of it.
 
 What a hub publishes is a **resource**: a tool, a dataset, a presentation,
-a course. A **publication** is a versioned, citable resource that has been
-through a curation workflow and carries a DOI. A **tool** is a program
-that runs on the hub's own machines and appears in your browser, without
-you installing anything.
+a course. A **publication** is a versioned research output released through
+a publishing workflow; it can carry a digital object identifier (**DOI**)
+for citation. Whether review or DOI registration is required depends on the
+hub. A **tool** is a program that runs through the hub's execution platform
+and appears in your browser, without you installing it on your computer.
+
+Paths such as `/members/myaccount` are on your own hub. Add them to its
+address, or follow the corresponding menu link. Your account and these
+instructions apply to that hub; this documentation website does not create
+an account for you.
 
 ## Start with what you came to do
 
@@ -47,7 +53,7 @@ is laid out before you start clicking.
 
 **"I need to work with other people."** A [group](groups/index.md) is a
 standing community space — a lab, a course cohort, a working committee — with
-its own pages, forum, calendar and files. A [project](projects.md) is a
+its own pages, forum, calendar and files. A [project](projects/index.md) is a
 private workspace for one piece of research, where a team keeps files and data
 while the work is still in progress. Most members end up in both.
 
@@ -74,7 +80,7 @@ and the [Forum](forum.md) are where members talk;
 [Blog](blog.md), [Wiki](wiki.md), and
 [Knowledge base](knowledgebase.md) are where they write things down.
 [Events](events.md), [Newsletters](newsletters.md), and
-[Courses](courses.md) cover the scheduled and taught parts of a hub.
+[Courses](courses/index.md) cover the scheduled and taught parts of a hub.
 
 **"Something is wrong, or I am stuck."** The
 [frequently asked questions](faq.md) answer the common ones. Anything else

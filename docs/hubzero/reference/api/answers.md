@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/answers.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_answers/api/controllers/
 ---
@@ -25,7 +25,7 @@ Endpoints under `/api/answers`, from the `com_answers` API controllers. Authenti
 
 Create a new question
 
-API version 1.0, task `create` in [`questionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_answers/api/controllers/questionsv1_0.php#L133).
+API version 1.0, task `create` in [`questionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_answers/api/controllers/questionsv1_0.php#L133).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ API version 1.0, task `create` in [`questionsv1_0.php`](https://github.com/hubze
 
 Display a list of questions
 
-API version 1.0, task `list` in [`questionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_answers/api/controllers/questionsv1_0.php#L27).
+API version 1.0, task `list` in [`questionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_answers/api/controllers/questionsv1_0.php#L27).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@ API version 1.0, task `list` in [`questionsv1_0.php`](https://github.com/hubzero
 
 Delete a question
 
-API version 1.0, task `delete` in [`questionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_answers/api/controllers/questionsv1_0.php#L403).
+API version 1.0, task `delete` in [`questionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_answers/api/controllers/questionsv1_0.php#L431).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ API version 1.0, task `delete` in [`questionsv1_0.php`](https://github.com/hubze
 
 Retrieve a question
 
-API version 1.0, task `read` in [`questionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_answers/api/controllers/questionsv1_0.php#L246).
+API version 1.0, task `read` in [`questionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_answers/api/controllers/questionsv1_0.php#L265).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -77,7 +77,7 @@ API version 1.0, task `read` in [`questionsv1_0.php`](https://github.com/hubzero
 
 Update a question
 
-API version 1.0, task `update` in [`questionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_answers/api/controllers/questionsv1_0.php#L276).
+API version 1.0, task `update` in [`questionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_answers/api/controllers/questionsv1_0.php#L295).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

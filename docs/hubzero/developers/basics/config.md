@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/05-basics/03-config.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/basics/config
 ---
 
 # Config
@@ -16,7 +15,7 @@ hubzero:
 Four kinds of configuration exist on a hub, and each is reached a different
 way: the global settings, and the parameters belonging to a component, a
 plugin, or a module. All four end up as a
-[`Hubzero\Config\Registry`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Config/Registry.php)
+[`Hubzero\Config\Registry`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Config/Registry.php)
 with the same `get()` on it.
 
 Which one you want depends on who is meant to set the value:
@@ -59,7 +58,7 @@ return array(
 ```
 
 `Hubzero\Base\Application` builds a
-[`Hubzero\Config\Repository`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Config/Repository.php)
+[`Hubzero\Config\Repository`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Config/Repository.php)
 for the current client during boot — before any service provider runs,
 because the providers read it — and binds it as `config`. Its file loader
 globs every file in `app/config/` and keys the result by filename. Read it

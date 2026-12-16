@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/10-courses.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
   screenshots: ok
-  source: https://help.hubzero.org/documentation/240/managers/components/courses
-  source-id: '3377'
-  modified: '2016-07-12'
-  imported: '2026-09-09'
 ---
 
 # Courses
@@ -96,7 +92,7 @@ clicking anything else publishes it. The **Cert.** cell goes to the
 certificate screen for that course, and says **Certificate set** or **No
 certificate set**.
 
-![The Cert. column showing a course with no certificate](/assets/images/hubzero/managers/media/courses-210course.png)
+![The Courses list, each course with its state, Cert. cell, managers, offerings and pages](/assets/images/hubzero/managers/media/courses-list.png)
 
 ## Creating a course
 
@@ -390,7 +386,7 @@ student's progress page:
     most people expect.
 
 Eligibility is decided in
-[`gradebook.php:758`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_courses/models/gradebook.php).
+[`gradebook.php:758`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_courses/models/gradebook.php).
 The section's grading policy gives each of the three grade categories —
 exam, quiz, homework — a weight. For **every category with a weight above
 zero**, the student must have a score or an override on **every published,
@@ -452,11 +448,12 @@ A role's edit form asks for an **Offering**, a **Title** and an **Alias**.
 
 ## Options
 
-![The Options button in the toolbar](/assets/images/hubzero/managers/media/courses-210options.png)
-
 Press **Options** in the toolbar of the course list. `core.admin` is
 required. The full list is in the
 [generated parameter reference](../../reference/configuration/components/courses.md).
+
+![The Courses component's options open on the Defaults tab: upload path, template, default asset groups, default enrollment, whether section owners may edit the grading policy, and what progress is calculated from](/assets/images/hubzero/managers/media/courses-options.png)
+
 The ones worth knowing:
 
 | Option | Default | Effect |
@@ -473,15 +470,14 @@ To show enrolment numbers on the course pages, set **Show Enrollment
 Numbers** to **Yes** on the **Basic** tab and save.
 
 !!! note
-    The old version of this page put this setting on a **Defaults**
-    tab. There is no such tab. The Options pop-up has **Basic**, then two
+    There is no **Defaults** tab, whatever older instructions say.
+    The Options pop-up has **Basic**, then two
     fieldsets — the Passport badge keys and the Unity key — whose tab titles
     render as raw language keys because `config.xml` gives them no label.
 
 ## Presentations
 
-The old version of this page ended with a section on HUB Presenter, the
-slide-and-video presentation format. That belongs to
+HUB Presenter, the slide-and-video presentation format, belongs to
 [Resources](resources.md), not to Courses: a presentation is a resource of
 an online-presentation type, whose files are assembled on the hub's file
 system and described by a `presentation.json` manifest. Nothing about it is

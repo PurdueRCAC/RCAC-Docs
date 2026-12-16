@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/03-foundation/05-extensions.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/foundation/extensions
-  source-id: '3442'
-  modified: '2015-07-06'
-  imported: '2026-09-09'
 ---
 
 # Extensions
@@ -57,7 +53,7 @@ tables, its own routes, its own views, and up to three faces — `site/`,
 by `option`, and it renders into the template's main content area. A menu is
 in effect a switch between components.
 
-[`Hubzero\Component\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Component/Loader.php)
+[`Hubzero\Component\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Component/Loader.php)
 does the work. `render($option)`:
 
 1. Reads the component's row from `#__extensions` — cached for `cachetime`
@@ -86,7 +82,7 @@ the CMS is a plugin group, and the
 [events reference](../../reference/events/index.md) lists what the tree
 triggers. [Events](events.md) covers how a trigger reaches a group.
 
-[`Hubzero\Plugin\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/Loader.php)
+[`Hubzero\Plugin\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/Loader.php)
 builds its list once per request, from `#__extensions`:
 
 ```sql
@@ -113,15 +109,16 @@ positions, with different parameters.
 That is why modules are the one kind with a second table.
 `#__extensions` registers the module *type*; `#__modules` holds the
 instances, and `#__modules_menu` says which menu items each appears on.
-[`Hubzero\Module\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Module/Loader.php)
+[`Hubzero\Module\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Module/Loader.php)
 loads the published instances for the current client whose access level the
 user holds and whose menu assignment matches, ordered by `ordering`;
 `byPosition($position)` filters that list, and the template asks for a
 position at a time.
 
 Rendering a module is an `include` of `mod_{name}.php` with output buffering
-on, wrapped in a *chrome* function from the template's
-`html/modules.php` that supplies the surrounding markup.
+on, wrapped in a *chrome* function from the template's `html/modules.php`.
+Chrome is the template's name for the markup around a module's output: the
+box, its heading and its CSS classes.
 
 !!! note
     On this release a module's `mod_{name}.php` is a stub that
@@ -136,7 +133,7 @@ It is not the site design and not a website — it is the frame the content is
 dropped into.
 
 Two providers share the work.
-[`Hubzero\Template\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Template/Loader.php),
+[`Hubzero\Template\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Template/Loader.php),
 bound as `template` by `TemplateServiceProvider`, picks the style marked
 `home` for the current client out of `#__template_styles` joined against
 `#__extensions`, and caches the result for `cachetime` minutes.
@@ -161,8 +158,7 @@ See [Overrides](../templates/overrides.md).
 
 A language is not an extension. It is a set of INI files and an XML metadata
 file, loaded by `Hubzero\Language\Translator`, and Hubzero ships `en-GB`
-only. Earlier versions of this page called languages a fifth extension type;
-they are not one. See [Languages](../basics/languages.md).
+only. See [Languages](../basics/languages.md).
 
 ## Nothing scans the filesystem
 
@@ -170,6 +166,6 @@ Worth saying plainly, because it is the first thing that trips people up: a
 directory on disk is not an extension. Every loader above reads a database
 table. Copy a component into `app/components/` and visit its URL and you get
 a 404, because there is no `#__extensions` row; copy a plugin in and no
-event ever reaches it. A [migration](../database.md#migrations) writes that
+event ever reaches it. A [migration](../database/migrations.md) writes that
 row, which is why every extension ships one. See
 [Deploying extensions](../extensions/deployext.md).

@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/06-users/02-registration.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 35f103b1b3
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/users/registration
-  source-id: '3357'
-  modified: '2014-11-20'
+  screenshots: ok
 ---
 
 # Registration
@@ -56,6 +53,8 @@ To stop visitors creating their own accounts, open **Users > Members**, press
 **Options** in the toolbar, and set **Allow User Registration** — the first
 setting on the **Component** tab — to **No**. Administrators can still create
 accounts from the Members list.
+
+![The Members Configuration window open on its Component tab, with Allow User Registration as the first setting](/assets/images/hubzero/managers/media/registration-options.png)
 
 The change is immediate and reversible: turn it back on and registration
 resumes. Existing accounts are untouched. What actually happens is that the
@@ -138,6 +137,8 @@ time, and changing the option later does not revisit anyone.
 2. Click **Registration** in the sub-menu. It opens on **Config**.
 3. Set each field's state in each of the four columns.
 4. Press **Save**. Changes take effect immediately.
+
+![The registration fields table: one row per field, and a Required, Optional, Read only or Hide choice in each of the four columns](/assets/images/hubzero/managers/media/registration-fields.png)
 
 Each row is one field, and each column is one situation in which the hub might
 ask for it.
@@ -229,7 +230,7 @@ directory and edit the copy. That keeps your wording out of the core tree,
 where an upgrade would overwrite it.
 
 The originals live in
-[`core/components/com_members/site/views/emails/tmpl/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_members/site/views/emails/tmpl).
+[`core/components/com_members/site/views/emails/tmpl/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_members/site/views/emails/tmpl).
 The ones that matter for registration are:
 
 | Layout | Sent when |

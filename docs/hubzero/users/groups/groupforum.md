@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/11-groups/05-groupforum.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/users/groups/groupforum
-  source-id: '3308'
-  modified: '2015-12-04'
+  screenshots: ok
 ---
 
 # Group forum
@@ -43,6 +40,8 @@ used.* A manager has to make the first section before anyone can use it.
 
 Anyone who can reach the tab can read. Posting needs group membership, so
 this is where a member starts.
+
+![A group's Forum tab: its section and two categories with their counts of discussions and posts, and the Statistics and Last Post panels beside them](/assets/images/hubzero/users/media/groups-forum.png)
 
 The tab opens on the list of sections, each with its categories and a count
 of the discussions and posts in each. **Statistics** and **Last Post**

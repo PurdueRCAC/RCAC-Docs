@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/01-getting-started/05-browsersupport.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/index/browsersupport
-  source-id: '3427'
-  modified: '2012-04-09'
 ---
 
 # Browser support
@@ -28,11 +25,6 @@ current Chrome, Edge, Firefox and Safari, write ES2020 and modern CSS, and
 feature-detect anything newer.** The rest of the page is where that number
 comes from, because nobody in this repository will tell you if you get it
 wrong.
-
-The page this replaces carried a table of supported versions written in
-2012: Internet Explorer 7 through 9, Firefox 3 to 5, Safari 5, Android 2
-WebKit, Opera 10. None of it is meaningful now. The code in this tree cannot
-run in any of those browsers, and no part of the repository checks.
 
 ## What the repository does not contain
 
@@ -53,7 +45,7 @@ LESS does no prefixing and no transformation for older engines. The CMS's own
 JavaScript is shipped as written; nothing transpiles it.
 
 The exception is
-[`core/plugins/editors/ckeditor5/build/`](https://github.com/hubzero/hubzero-cms/tree/9c1a8c678002bdfb41860f90915a3589ab60339e/core/plugins/editors/ckeditor5/build),
+[`core/plugins/editors/ckeditor5/build/`](https://github.com/hubzero/hubzero-cms/tree/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/plugins/editors/ckeditor5/build),
 which bundles CKEditor 5 with esbuild. Its `build.mjs` sets
 `target: ['es2020']`, and that is the only browser-facing language level
 declared anywhere in the repository. The bundle it produces,
@@ -79,7 +71,7 @@ The floor is set by what the framework loads, not by a policy:
 | CKEditor 5 | `core/plugins/editors/ckeditor5/assets/js/ckeditor.js` | Built to ES2020 |
 
 Bootstrap, htmx, and Alpine are opt-in: an extension asks for them through
-[`Behavior`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Html/Builder/Behavior.php) —
+[`Behavior`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Html/Builder/Behavior.php) —
 `Behavior::bootstrap()`, `Behavior::htmx()`, `Behavior::alpinejs()`,
 `Behavior::htmxalpine()`. jQuery comes in with `Behavior::framework()` and is
 on nearly every page.
@@ -121,7 +113,7 @@ weight, not as evidence of a support target.
 ## Browser detection, and what it is used for
 
 The framework has a user-agent parser,
-[`Hubzero\Browser\Detector`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Browser/Detector.php).
+[`Hubzero\Browser\Detector`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Browser/Detector.php).
 It recognises about forty browser names, including several — Palm, Avantgo,
 Xiino, imode, HotJava — that have not existed for a long time.
 
@@ -222,10 +214,7 @@ And the rules that go with it:
     parses a string the browser is free to lie about, and it is not maintained
     against current user agents.
 - Progressive enhancement — a usable page first, richness layered on — is
-    still the right approach, and is the one idea worth keeping from the
-    "graded browser support" material this page used to reproduce. That
-    material was Yahoo!'s, written in the mid-2000s, and described a testing
-    programme Hubzero does not run.
+    still the right approach.
 
 ## Next
 

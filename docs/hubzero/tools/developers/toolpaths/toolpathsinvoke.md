@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/tools/developers/07-toolpaths/02-toolpathsinvoke.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: reviewed
   reviewed-against: 2.4-main @ e097e0236d
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/platform_2_4/tooldevs/toolpaths/toolpathsinvoke
-  source-id: '3550'
-  modified: '2015-02-19'
-  imported: '2026-09-09'
 ---
 
 # Passing path variables with the invoke script

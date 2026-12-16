@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/wiki.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_wiki/api/controllers/
 ---
@@ -25,7 +25,7 @@ Endpoints under `/api/wiki`, from the `com_wiki` API controllers. Authenticate w
 
 Create a page
 
-API version 1.0, task `create` in [`pagesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_wiki/api/controllers/pagesv1_0.php#L130).
+API version 1.0, task `create` in [`pagesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_wiki/api/controllers/pagesv1_0.php#L131).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -44,7 +44,7 @@ API version 1.0, task `create` in [`pagesv1_0.php`](https://github.com/hubzero/h
 
 Display a list of pages
 
-API version 1.0, task `list` in [`pagesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_wiki/api/controllers/pagesv1_0.php#L30).
+API version 1.0, task `list` in [`pagesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_wiki/api/controllers/pagesv1_0.php#L30).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ API version 1.0, task `list` in [`pagesv1_0.php`](https://github.com/hubzero/hub
 
 Delete a page
 
-API version 1.0, task `delete` in [`pagesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_wiki/api/controllers/pagesv1_0.php#L482).
+API version 1.0, task `delete` in [`pagesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_wiki/api/controllers/pagesv1_0.php#L516).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -70,7 +70,7 @@ API version 1.0, task `delete` in [`pagesv1_0.php`](https://github.com/hubzero/h
 
 Display info for a page
 
-API version 1.0, task `read` in [`pagesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_wiki/api/controllers/pagesv1_0.php#L212).
+API version 1.0, task `read` in [`pagesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_wiki/api/controllers/pagesv1_0.php#L213).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -81,7 +81,7 @@ API version 1.0, task `read` in [`pagesv1_0.php`](https://github.com/hubzero/hub
 
 Update a page
 
-API version 1.0, task `update` in [`pagesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_wiki/api/controllers/pagesv1_0.php#L271).
+API version 1.0, task `update` in [`pagesv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_wiki/api/controllers/pagesv1_0.php#L275).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|

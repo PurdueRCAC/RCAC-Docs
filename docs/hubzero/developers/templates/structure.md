@@ -4,14 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/11-templates/03-structure.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/240/webdevs/templates/structure
-  source-id: '3506'
-  modified: '2015-08-24'
 ---
 
 # Structure
@@ -32,7 +29,7 @@ them in place — copy one into `app/templates` instead, as the
 [overview](index.md#where-to-start) describes. Nothing under `app/` is part of
 the distribution.
 
-[`Hubzero\Template\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Template/Loader.php)
+[`Hubzero\Template\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Template/Loader.php)
 resolves a style to a directory, checking `app/` before `core/`. A template in
 `app/templates/kimera` therefore shadows the shipped `kimera` entirely.
 
@@ -103,7 +100,7 @@ parameters to edit and contributes no module positions. See
 | `{tmpl}.php` | The document, when the request carries `tmpl={name}`. `tmpl=component` gives modal windows and popups their bare frame; `com_help` sets `tmpl=help`, `com_cpanel` sets `tmpl=cpanel`, `com_login` sets `tmpl=login`, and `com_groups` sets `tmpl=group` for super group pages. |
 | `error.php` | The error document. |
 | `offline.php` | Rendered when the site is switched offline and the visitor lacks `core.login.offline`. |
-| `email.php` | [`Hubzero\Mail\Template`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Mail/Template.php), for HTML mail. |
+| `email.php` | [`Hubzero\Mail\Template`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Mail/Template.php), for HTML mail. |
 | `templateDetails.xml` | `com_templates` for parameters and metadata, `com_modules` for the position list. |
 | `language/{tag}/{tag}.tpl_{name}.ini` | Loaded automatically. See [Languages](languages.md). |
 | `migrations/` | `muse migration`. See [Migrations](migrations.md). |

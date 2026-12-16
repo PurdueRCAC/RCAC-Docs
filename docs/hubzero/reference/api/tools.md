@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/reference/api/tools.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: generated
   source: core/components/com_tools/api/controllers/
 ---
@@ -21,10 +21,18 @@ Endpoints under `/api/tools`, from the `com_tools` API controllers. Authenticate
 | `POST` | [`/tools/run`](#post-tools-run) | Runs a rappture job. |
 | `GET` | [`/tools/screenshots/{user_id}`](#get-tools-screenshots-user-id) | Method to take session screenshots for user |
 | `GET` | [`/tools/status`](#get-tools-status) | Gets the status of the session identified |
+| `DELETE` | [`/tools/storage/delete`](#delete-tools-storage-delete) | Delete one file or folder from the member's storage. |
+| `GET` | [`/tools/storage/files`](#get-tools-storage-files) | List the folders and files in one directory of the member's storage. |
+| `POST` | [`/tools/storage/mkdir`](#post-tools-storage-mkdir) | Create a new folder in the member's storage. |
+| `POST` | [`/tools/storage/rename`](#post-tools-storage-rename) | Rename a file or folder in the member's storage. |
+| `POST` | [`/tools/storage/upload`](#post-tools-storage-upload) | Upload one or more files into a directory of the member's storage. |
+| `GET` | [`/tools/storage/usage`](#get-tools-storage-usage) | Current disk-usage / quota for the authenticated member (read-only). |
 | `GET` | [`/tools/{sessionid}/fileshare`](#get-tools-sessionid-fileshare) | Method to setup Windows filesharing connection |
 | `GET` | [`/tools/{sessionid}/screenshot`](#get-tools-sessionid-screenshot) | Method to return session screenshot |
 | `DELETE` | [`/tools/{session}`](#delete-tools-session) | Method to stop tool session |
 | `GET` | [`/tools/{session}`](#get-tools-session) | Method to view tool session |
+| `GET` | [`/tools/{session}/state`](#get-tools-session-state) | Report the launch/connection state of a tool session using ONLY the middleware database -- it never calls out to the middleware (maxwell). |
+| `GET` | [`/tools/{session}/timeout`](#get-tools-session-timeout) | Report the timeout window for a tool session (DB-only; no middleware call). |
 | `GET` | [`/tools/{session}/unshare`](#get-tools-session-unshare) | Method to disconnect from shared tool session |
 | `GET` | [`/tools/{tool}`](#get-tools-tool) | Method to get tool information |
 | `GET` | [`/tools/{tool}/invoke`](#get-tools-tool-invoke) | Method to invoke new tools session |
@@ -36,7 +44,7 @@ Endpoints under `/api/tools`, from the `com_tools` API controllers. Authenticate
 
 Method to get list of tools
 
-API version 1.0, task `list` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L85).
+API version 1.0, task `list` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L86).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -46,13 +54,13 @@ API version 1.0, task `list` in [`sessionsv1_0.php`](https://github.com/hubzero/
 
 Method to get list of tools
 
-API version 1.0, task `listAll` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L32).
+API version 1.0, task `listAll` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L32).
 
 ## GET /tools/output { #get-tools-output }
 
 Grabs the output from a tool session
 
-API version 1.0, task `output` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L1115).
+API version 1.0, task `output` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L1142).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -63,7 +71,7 @@ API version 1.0, task `output` in [`sessionsv1_0.php`](https://github.com/hubzer
 
 Runs a rappture job.
 
-API version 1.0, task `run` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L784).
+API version 1.0, task `run` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L811).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -75,7 +83,7 @@ API version 1.0, task `run` in [`sessionsv1_0.php`](https://github.com/hubzero/h
 
 Method to take session screenshots for user
 
-API version 1.0, task `screenshots` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L292).
+API version 1.0, task `screenshots` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L297).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -85,17 +93,63 @@ API version 1.0, task `screenshots` in [`sessionsv1_0.php`](https://github.com/h
 
 Gets the status of the session identified
 
-API version 1.0, task `status` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L1022).
+API version 1.0, task `status` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L1049).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
 | `session_num` | string | yes | 0 | a valid hub tool session number |
 
+## DELETE /tools/storage/delete { #delete-tools-storage-delete }
+
+Delete one file or folder from the member's storage.
+
+API version 1.0, task `delete` in [`storagev1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/storagev1_0.php#L172).
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `dir` | string | no | — | Directory the item lives in, relative to the storage root |
+| `name` | string | yes | — | File or folder name to delete |
+| `type` | string | no | file | file or folder |
+
+## GET /tools/storage/files { #get-tools-storage-files }
+
+List the folders and files in one directory of the member's storage.
+
+API version 1.0, task `files` in [`storagev1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/storagev1_0.php#L78).
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `dir` | string | no | — | Directory relative to the member's storage root |
+
+## POST /tools/storage/mkdir { #post-tools-storage-mkdir }
+
+Create a new folder in the member's storage.
+
+API version 1.0, task `mkdir` in [`storagev1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/storagev1_0.php#L264).
+
+## POST /tools/storage/rename { #post-tools-storage-rename }
+
+Rename a file or folder in the member's storage.
+
+API version 1.0, task `rename` in [`storagev1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/storagev1_0.php#L308).
+
+## POST /tools/storage/upload { #post-tools-storage-upload }
+
+Upload one or more files into a directory of the member's storage.
+
+API version 1.0, task `upload` in [`storagev1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/storagev1_0.php#L367).
+
+## GET /tools/storage/usage { #get-tools-storage-usage }
+
+Current disk-usage / quota for the authenticated member (read-only).
+
+API version 1.0, task `usage` in [`storagev1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/storagev1_0.php#L26).
+
 ## GET /tools/{sessionid}/fileshare { #get-tools-sessionid-fileshare }
 
 Method to setup Windows filesharing connection
 
-API version 1.0, task `fileshare` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L1568).
+API version 1.0, task `fileshare` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L1866).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -108,7 +162,7 @@ API version 1.0, task `fileshare` in [`sessionsv1_0.php`](https://github.com/hub
 
 Method to return session screenshot
 
-API version 1.0, task `screenshot` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L335).
+API version 1.0, task `screenshot` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L340).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -120,25 +174,46 @@ API version 1.0, task `screenshot` in [`sessionsv1_0.php`](https://github.com/hu
 
 Method to stop tool session
 
-API version 1.0, task `delete` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L1302).
+API version 1.0, task `delete` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L1600).
 
 ## GET /tools/{session} { #get-tools-session }
 
 Method to view tool session
 
-API version 1.0, task `read` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L1195).
+API version 1.0, task `read` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L1222).
+
+## GET /tools/{session}/state { #get-tools-session-state }
+
+Report the launch/connection state of a tool session using ONLY the middleware database -- it never calls out to the middleware (maxwell).
+
+API version 1.0, task `state` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L1332).
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `session` | integer | yes | 0 | A valid hub tool session number |
+| `mode` | string | no | vnc | Connection style to evaluate readiness for: 'vnc' or 'redirect' |
+
+## GET /tools/{session}/timeout { #get-tools-session-timeout }
+
+Report the timeout window for a tool session (DB-only; no middleware call).
+
+API version 1.0, task `timeout` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L1510).
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `session` | integer | yes | 0 | A valid hub tool session number |
 
 ## GET /tools/{session}/unshare { #get-tools-session-unshare }
 
 Method to disconnect from shared tool session
 
-API version 1.0, task `unshare` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L1387).
+API version 1.0, task `unshare` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L1685).
 
 ## GET /tools/{tool} { #get-tools-tool }
 
 Method to get tool information
 
-API version 1.0, task `info` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L147).
+API version 1.0, task `info` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L148).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -149,13 +224,13 @@ API version 1.0, task `info` in [`sessionsv1_0.php`](https://github.com/hubzero/
 
 Method to invoke new tools session
 
-API version 1.0, task `invoke` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L591).
+API version 1.0, task `invoke` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L603).
 
 ## GET /tools/{tool}/rappturexml { #get-tools-tool-rappturexml }
 
 Method to get the Rappture definition file for a tool
 
-API version 1.0, task `rapptureXML` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L469).
+API version 1.0, task `rapptureXML` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L474).
 
 | Parameter | Type | Required | Default | Description |
 |---|---|---|---|---|
@@ -165,10 +240,10 @@ API version 1.0, task `rapptureXML` in [`sessionsv1_0.php`](https://github.com/h
 
 Method to purge users storage
 
-API version 1.0, task `purge` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L1487).
+API version 1.0, task `purge` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L1785).
 
 ## GET /tools/{user_id} { #get-tools-user-id }
 
 Method to return users storage results
 
-API version 1.0, task `storage` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/components/com_tools/api/controllers/sessionsv1_0.php#L1441).
+API version 1.0, task `storage` in [`sessionsv1_0.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/components/com_tools/api/controllers/sessionsv1_0.php#L1739).

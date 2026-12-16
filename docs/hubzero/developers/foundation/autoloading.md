@@ -4,7 +4,7 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/03-foundation/03-autoloading.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
@@ -36,8 +36,8 @@ They are registered in this order and PHP tries them in this order.
 | Order | Loader | Covers |
 |---|---|---|
 | 1 | Composer's PSR-4 map | `Hubzero\` and `Bootstrap\` only |
-| 2 | [`Hubzero\Base\ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Base/ClassLoader.php) | `Components\`, `Modules\`, `Plugins\`, `Templates\`, `Migrations\`, and a fallback for the first two |
-| 3 | [`Hubzero\Facades\Facade::loadAliases`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Facades/Facade.php) | The root-namespace facade aliases. See [Facades](facades.md) |
+| 2 | [`Hubzero\Base\ClassLoader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Base/ClassLoader.php) | `Components\`, `Modules\`, `Plugins\`, `Templates\`, `Migrations\`, and a fallback for the first two |
+| 3 | [`Hubzero\Facades\Facade::loadAliases`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Facades/Facade.php) | The root-namespace facade aliases. See [Facades](facades.md) |
 
 Composer's map is two entries and no more:
 
@@ -57,7 +57,7 @@ template class load, and adding your extension to `core/composer.json` is
 not how it is done. Extension classes are the class loader's job.
 
 The class loader is registered in
-[`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/bootstrap/app.php), before anything
+[`core/bootstrap/app.php`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/bootstrap/app.php), before anything
 else runs:
 
 ```php

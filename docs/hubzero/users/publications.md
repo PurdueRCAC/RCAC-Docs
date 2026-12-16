@@ -4,11 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/18-publications.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/users/publications
+  screenshots: ok
 ---
 
 # Publications
@@ -20,7 +20,7 @@ it a permanent page and a DOI so other people can cite it. Published work
 lives at `/publications` on the hub.
 
 You publish when you need someone outside your team to be able to point at
-the exact thing you used. The soil lab from [Projects](projects.md) has
+the exact thing you used. The soil lab from [Projects](projects/index.md) has
 spent a year measuring nitrate in field samples; the paper is nearly
 written, and the journal wants the data available. The lab publishes the
 cleaned dataset from its project, gets back a DOI, and puts that DOI in the
@@ -65,6 +65,8 @@ the **Popular Tags** list beside the results. Tags stack: each one you add
 appears above the results with an `x` that removes it. Sort with **Title**,
 **Published**, and, where the hub shows rankings, **Ranking**.
 
+![Browse Publications: the search box, the Category list and the Ranking, Published and Title sorts, each publication with its date, category and contributors, and the Popular Tags cloud beside them](/assets/images/hubzero/users/media/publications-browse.png)
+
 Every publication has a permanent address you can share:
 `https://<your hub>/publications/<id>`. Adding a version number reaches one
 particular release, as in `/publications/42/3`.
@@ -76,6 +78,8 @@ and the category it is listed in. To the right sits the download or launch
 button and, under it, the version and license lines. The version line reads
 something like *Version 1.2 - published on 12 Mar 2026* and, where the work
 has a DOI, shows `doi:` followed by the identifier and a **cite this** link.
+
+![A dataset's publication page: its authors and their affiliations, the summary, the Download Bundle button with the version and licence lines under it, the ranking and links to citations, questions, reviews and wishes beside them, and the About, Citations, Questions, Reviews, Supporting Docs, Versions and Wishlist tabs](/assets/images/hubzero/users/media/publications-page.png)
 
 The **About** tab below holds the full description, the image gallery, the
 list of what is in the publication, any extra metadata the hub collects, the
@@ -284,7 +288,7 @@ Each row ends with up to three controls:
 
 | Control | What it does |
 |---|---|
-| **Assign** | Opens **Assign a Curator**. Type a name and pick the member from the drop-down, then **Save**. Once someone is assigned the cell reads *Assigned to <name>*; clicking the name reopens the box to **Change assignment**. |
+| **Assign** | Opens **Assign a Curator**. Type a name and pick the member from the drop-down, then **Save**. Once someone is assigned the cell reads *Assigned to &lt;name&gt;*; clicking the name reopens the box to **Change assignment**. |
 | **Review** | Opens the review screen. It appears only while the publication is pending curator review. |
 | **History** | Opens **Curation History**, a dated log of every review action and author reply, each entry marked *curator* or *author*. |
 

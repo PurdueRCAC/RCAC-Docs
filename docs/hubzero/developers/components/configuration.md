@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/09-components/10-configuration.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/components/configuration
 ---
 
 # Configuration
@@ -95,7 +94,7 @@ are language keys too.
 
 !!! note
     A `type` the form cannot resolve falls back to `text` silently.
-    [`Form::loadField()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Form/Form.php) calls
+    [`Form::loadField()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Form/Form.php) calls
     `loadFieldType('text')` when the named class is not found, so a misspelled
     type shows up as a plain text box, not as an error — and an administrator
     then types free text into what should have been a drop-down. Check the name

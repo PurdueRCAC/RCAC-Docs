@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/10-plugins/09-loading.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/plugins/loading
 ---
 
 # Loading
@@ -32,7 +31,7 @@ That requires and constructs every enabled plugin registered in the `bookings`
 group — taking each one's directory from `app/plugins` when it exists there
 and `core/plugins` otherwise — and registers each instance with the
 application's dispatcher. The `Plugin` facade fronts
-[`Hubzero\Plugin\Loader`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Plugin/Loader.php),
+[`Hubzero\Plugin\Loader`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Plugin/Loader.php),
 whose other useful methods are:
 
 | Call | Result |
@@ -91,7 +90,7 @@ $results = Event::trigger('bookings.onReservationCreate', array($reservation));
 ```
 
 `Event` is the facade for
-[`Hubzero\Events\Dispatcher`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Events/Dispatcher.php).
+[`Hubzero\Events\Dispatcher`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Events/Dispatcher.php).
 `trigger()` takes an event name — or an `Event` object — and an array of
 arguments, calls every registered listener, and returns an array of their
 return values.

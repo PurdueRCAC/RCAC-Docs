@@ -4,12 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/08-modules/03-controllers.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/modules/controllers
-  source-state: unpublished
 ---
 
 # Controllers
@@ -60,7 +58,7 @@ with(new Helper($params, $module))->display();
 ```
 
 That stub-plus-`helper.php` pair is not one style among several. It is what
-[`Loader::render()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Module/Loader.php) is
+[`Loader::render()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Module/Loader.php) is
 built around:
 
 ```php
@@ -87,7 +85,7 @@ and still have one.
 
 ## What is in scope
 
-[`Hubzero\Module\Loader::render()`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Module/Loader.php)
+[`Hubzero\Module\Loader::render()`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Module/Loader.php)
 includes the entry file inside an output buffer, from inside a method, so the
 file inherits that method's local variables. Two of them matter:
 

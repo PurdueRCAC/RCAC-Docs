@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/users/22-tools.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 42a7a5b5c7
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/users/tools
-  source-id: '3326'
-  modified: '2011-11-04'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Tools
@@ -45,9 +41,13 @@ and wants to put it on the hub. Running one is
 
 ## Running a tool
 
+![A tool's page: its name and summary, the Launch Tool button with the tool's licence under it, the reviews, usage and sharing links beside it, and the About tab open on its category, publication date and abstract](/assets/images/hubzero/users/media/tools-page.png)
+
 Select **Launch Tool** on the tool's page. The hub allocates a session on an
 execution host and shows it in a frame on the session page. What you see
 inside the frame is the tool's own interface — the CMS only delivers it.
+
+![A running session: the tool's own desktop, here a workspace with a terminal and two small windows, inside the session frame on the hub's page](/assets/images/hubzero/users/media/tools-session.png)
 
 Across the top of the session page:
 
@@ -67,6 +67,8 @@ you to close one first.
 Where the hub shows a storage meter, it sits under the session and reports how
 much of your disk quota you have used. Filling it stops the tool writing
 files.
+
+![The My Sessions module on the dashboard: a running session with its thumbnail, when it was last used, Open and Terminate buttons, and the storage meter below](/assets/images/hubzero/users/media/tools-my-sessions.png)
 
 Where a hub runs sessions in more than one zone, the session page names the
 zone you landed in and offers to relaunch elsewhere.

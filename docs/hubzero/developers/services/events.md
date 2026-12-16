@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/04-services/05-events.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 348f0057c2
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/services/events
 ---
 
 # Events
@@ -31,7 +30,7 @@ plugin listening is silent. Trigger where an extension point is genuinely
 wanted; call the code directly where it is not.
 
 The `Event` facade resolves the `dispatcher` binding, which is a
-[`Hubzero\Events\Dispatcher`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Events/Dispatcher.php)
+[`Hubzero\Events\Dispatcher`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Events/Dispatcher.php)
 — wrapped in a `TraceableDispatcher` when the hub is in debug mode, so the
 debug bar can list what fired.
 
@@ -128,7 +127,7 @@ xmessage plugins.
 A plugin extending `Hubzero\Plugin\Plugin` is a listener already: name a
 method after the event and it is called. The dispatcher wraps a plain
 object in a
-[`WrappedListener`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Events/WrappedListener.php),
+[`WrappedListener`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Events/WrappedListener.php),
 which sets `$this->event` on the plugin and unpacks the event arguments
 into the method's parameters.
 
@@ -183,7 +182,7 @@ Listeners with the same priority run in the order they were added.
 
 ## The event object
 
-[`Hubzero\Events\Event`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Events/Event.php)
+[`Hubzero\Events\Event`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Events/Event.php)
 carries the name, the group, the arguments, and the collected responses.
 
 | Method | What it does |

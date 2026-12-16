@@ -4,15 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/managers/09-components/09-collections.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 009ec973b7
   reviewed: '2026-09-10'
-  screenshots: none
-  source: https://help.hubzero.org/documentation/240/managers/components/collections
-  source-id: '3376'
-  modified: '2016-07-12'
-  imported: '2026-09-09'
+  screenshots: ok
 ---
 
 # Collections
@@ -71,6 +67,8 @@ Use this screen to take a board off the site. Setting **State** to
 unpublished is the reversible way to do it, and it is what to reach for when
 a complaint arrives and you have not yet decided whether it is justified.
 **Delete** is not reversible and takes the posts with it.
+
+![The Collections list sorted by number of posts: each collection with its state, access, owner and posts](/assets/images/hubzero/managers/media/collections-admin-list.png)
 
 The list shows **ID**, **Title**, **State**, **Access**, **Owner**, and
 **Posts**, all sortable. Filters above it are a **Search** box, a **State**

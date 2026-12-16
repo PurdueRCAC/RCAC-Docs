@@ -4,11 +4,10 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/developers/08-modules/04-helpers.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ 91d03d0a23
   reviewed: '2026-09-10'
-  source: https://help.hubzero.org/documentation/240/webdevs/modules/helpers
 ---
 
 # Helpers
@@ -16,7 +15,7 @@ hubzero:
 The helper class is where a module does its work. It gathers whatever data the
 layout needs, exposes it as properties, and requires the layout. By convention
 it lives in `helper.php` beside the entry file and is named `Helper`, and it
-extends [`Hubzero\Module\Module`](https://github.com/hubzero/hubzero-cms/blob/9c1a8c678002bdfb41860f90915a3589ab60339e/core/libraries/Hubzero/Module/Module.php).
+extends [`Hubzero\Module\Module`](https://github.com/hubzero/hubzero-cms/blob/cb28d5e87fb71b3c414835b4e473ba54049c6f01/core/libraries/Hubzero/Module/Module.php).
 
 It exists for a reason that has nothing to do with tidiness. The loader
 `include`s the entry file once per *instance*, so anything declared at that

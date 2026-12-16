@@ -4,17 +4,11 @@ tags:
 render_macros: false
 hubzero:
   upstream: docs/tools/developers/prerequisites.md
-  commit: 9c1a8c678002bdfb41860f90915a3589ab60339e
+  commit: cb28d5e87fb71b3c414835b4e473ba54049c6f01
   status: rewritten
   reviewed-against: 2.4-main @ e097e0236d
   reviewed: '2026-09-10'
   screenshots: none
-  source: https://help.hubzero.org/documentation/22/toolsnewdocs/prerequisites
-  source-id: '2847'
-  modified: '2025-01-31'
-  imported: '2026-09-09'
-  merged-from: '2.2'
-  source-state: unpublished
 ---
 
 # Prerequisites
@@ -43,6 +37,18 @@ Two pages outside this section are worth reading first:
 You also need an account on the hub you are publishing to, and that account
 has to be allowed to register a tool. Hubs are normally configured to let any
 member register one.
+
+Before registering, confirm these details with the hub's tool administrators:
+
+- Which publishing styles and runtimes it supports for your program.
+- How you get a workspace or test session on its execution hosts.
+- Where your source repository should live and how dependencies are installed.
+- Who handles installation and publication requests in the contribution
+    pipeline.
+
+CMS development access and tool development access are different. A local
+checkout of the CMS alone cannot run the platform commands below.
+
 ## Environment
 
 The container a tool session runs in, and the environment variables a tool
