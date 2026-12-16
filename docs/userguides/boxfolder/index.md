@@ -13,4 +13,5 @@ A Box Research Lab Folder is a managed storage solution built on top of the Box.
 
 - [**Box Research Lab Folder Overview**](overview.md)
 - [**Accounts**](accounts.md)
+- [**Downloading Data with Rclone**](box-rclone.md)
 - [**Frequently Asked Questions**](faqs.md)
