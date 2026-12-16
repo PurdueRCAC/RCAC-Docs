@@ -20,10 +20,15 @@ To effectively use Anvil Object Storage, it is essential to understand how it di
 |--------|---------------------------|-------------------|-----------------|-------------|
 | **Primary Protocol** | REST API (HTTP/HTTPS) | POSIX (File System) | POSIX (File System) | POSIX (File System) |
 | **Best For** | Archival, ML datasets, large shared datasets | High-speed temporary computation | Shared project data and collaboration | Code, config files, small scripts |
-| **Retention** | Persistent (no purge) | 30-day purge | Persistent (protected with snapshots) | Persistent (protected with snapshots) |
+| **Retention** | Persistent (no purge); no snapshots or backup | 30-day purge | Persistent (protected with snapshots) | Persistent (protected with snapshots) |
 | **Access Method** | Tools (`rclone`, `boto3`, `s3cmd`) | Native OS commands (`cd`, `ls`) | Native OS commands | Native OS commands |
 | **Metadata** | Customizable, searchable | Fixed (system attributes) | Fixed | Fixed |
 | **Typical Use Case** | Data lakes, ML training datasets | Running jobs and temporary job outputs | Long-term shared data for a research group | Personal configs and scripts |
+
+!!! warning "No backups"
+    Anvil Object Storage buckets have no snapshots and are not backed up. Unless you [turn on versioning](usertools.md#turn-on-versioning) for a bucket, objects that you delete or overwrite cannot be recovered. Keep a separate copy of any data you cannot afford to lose.
+
+    **Versioning** is an optional S3 feature that you can turn on for a bucket. It keeps earlier versions of an object when the object is overwritten or deleted, so you can recover from mistakes. Versioning is **not a backup**: earlier versions are stored in the same bucket on the same system, and each version is a full copy that uses storage space. To turn it on, see [Turn on versioning](usertools.md#turn-on-versioning). For background, see [Ceph's versioning and object lock overview](https://ceph.io/en/news/blog/2025/rgw-deep-dive-3/).
 
 ---
 

@@ -615,6 +615,35 @@
     "Data Depot User Guide",
     "Frequently Asked Questions"
   ],
+  "/userguides/depot/object/": [
+    "Home",
+    "Depot Object Storage"
+  ],
+  "/userguides/depot/object/overview/": [
+    "Home",
+    "Depot Object Storage",
+    "Overview"
+  ],
+  "/userguides/depot/object/concepts/": [
+    "Home",
+    "Depot Object Storage",
+    "Object Storage Concepts"
+  ],
+  "/userguides/depot/object/access/": [
+    "Home",
+    "Depot Object Storage",
+    "Getting Access and Connecting"
+  ],
+  "/userguides/depot/object/acl/": [
+    "Home",
+    "Depot Object Storage",
+    "Credentials and Access Control"
+  ],
+  "/userguides/depot/object/usertools/": [
+    "Home",
+    "Depot Object Storage",
+    "User Tools"
+  ],
   "/userguides/fortress/": [
     "Home",
     "Fortress User Guide"
