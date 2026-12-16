@@ -1478,10 +1478,10 @@
     "Purdue GenAI Studio",
     "MCP Integration"
   ],
-  "/services/genai/user-tool-servers/": [
+  "/services/genai/tether/": [
     "Home",
     "Purdue GenAI Studio",
-    "Personal Tool Servers"
+    "Personal Tools (Tether)"
   ],
   "/hubzero/": [
     "Home",
