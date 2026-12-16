@@ -35,7 +35,6 @@ can be used if the data will be stored in Depot.
 
 | Cluster | ThinLinc instructions | Open OnDemand desktop instructions |
 | --- | --- | --- |
-| Bell | [ThinLinc](../bell/accounts.md#thinlinc) | [Compute Node Desktop](../bell/gateway/interactive/desktop.md) |
 | Gautschi | [ThinLinc](../gautschi/accounts.md#thinlinc) | [Compute Node Desktop](../gautschi/gateway/interactive_apps.md#compute-node-desktop) |
 | Gilbreth | [ThinLinc](../gilbreth/accounts.md#thinlinc) | [Compute Node Desktop](../gilbreth/gateway/interactive/desktop.md) |
 | Negishi | [ThinLinc](../negishi/accounts.md#thinlinc) | [Compute Node Desktop](../negishi/gateway/interactive/desktop.md) |
