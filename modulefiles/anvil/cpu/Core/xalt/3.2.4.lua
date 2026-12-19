@@ -29,4 +29,4 @@ setenv("APPTAINERENV_LD_PRELOAD", pathJoin(base,"xalt_container_lib/lib64/libxal
 
 -- ------------------------------------------------------------
 -- -- Only set this in production not for testing!!!
--- setenv("XALT_SAMPLING",  "yes")
+setenv("XALT_SAMPLING",  "yes")

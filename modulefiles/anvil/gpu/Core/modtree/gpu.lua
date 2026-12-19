@@ -28,4 +28,4 @@ end
 load("gcc/8.4.1")
 load("openmpi/4.0.6")
 load("cuda/11.2.2")
--- load("xalt")
+load("xalt")
